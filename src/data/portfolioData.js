@@ -17,7 +17,7 @@ export const projectsData = [
       "/images/portfolio/tablo/self-ordering/final/self-ordering-workflow.jpg",
       "/images/portfolio/tablo/self-ordering/final/self-ordering-alternate-showcase.jpg"
     ],
-    website: "https://tablo.neorizsolutions.com/#self-ordering",
+    website: "https://tabloself.neorizsolutions.com/",
     ctaLabel: "View Product Overview",
     featured: true,
     tagline: "Mobile digital ordering, secure online checkout, and validated counter collection for express dining.",
