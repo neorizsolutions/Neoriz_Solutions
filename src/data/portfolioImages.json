@@ -89,65 +89,65 @@
     "width": 1376,
     "height": 768
   },
-  "/images/portfolio/tablo-pos/final/tablo-pos-hero.jpg": {
-    "src": "/images/portfolio/tablo-pos/final/tablo-pos-hero.webp",
-    "srcSet": "/images/portfolio/tablo-pos/final/tablo-pos-hero-320w.webp 320w, /images/portfolio/tablo-pos/final/tablo-pos-hero-480w.webp 480w, /images/portfolio/tablo-pos/final/tablo-pos-hero-640w.webp 640w, /images/portfolio/tablo-pos/final/tablo-pos-hero-960w.webp 960w, /images/portfolio/tablo-pos/final/tablo-pos-hero.webp 1280w",
-    "width": 1280,
-    "height": 720
+  "/images/portfolio/tablo-pos/mockups/tablo-pos-hero.png": {
+    "src": "/images/portfolio/tablo-pos/mockups/tablo-pos-hero.webp",
+    "srcSet": "/images/portfolio/tablo-pos/mockups/tablo-pos-hero-320w.webp 320w, /images/portfolio/tablo-pos/mockups/tablo-pos-hero-480w.webp 480w, /images/portfolio/tablo-pos/mockups/tablo-pos-hero-640w.webp 640w, /images/portfolio/tablo-pos/mockups/tablo-pos-hero-960w.webp 960w, /images/portfolio/tablo-pos/mockups/tablo-pos-hero.webp 1672w",
+    "width": 1672,
+    "height": 941
   },
-  "/images/portfolio/tablo-pos/final/tablo-pos-billing.jpg": {
-    "src": "/images/portfolio/tablo-pos/final/tablo-pos-billing.webp",
-    "srcSet": "/images/portfolio/tablo-pos/final/tablo-pos-billing-320w.webp 320w, /images/portfolio/tablo-pos/final/tablo-pos-billing-480w.webp 480w, /images/portfolio/tablo-pos/final/tablo-pos-billing-640w.webp 640w, /images/portfolio/tablo-pos/final/tablo-pos-billing-960w.webp 960w, /images/portfolio/tablo-pos/final/tablo-pos-billing.webp 1280w",
-    "width": 1280,
-    "height": 720
+  "/images/portfolio/tablo-pos/mockups/tablo-pos-tablet.png": {
+    "src": "/images/portfolio/tablo-pos/mockups/tablo-pos-tablet.webp",
+    "srcSet": "/images/portfolio/tablo-pos/mockups/tablo-pos-tablet-320w.webp 320w, /images/portfolio/tablo-pos/mockups/tablo-pos-tablet-480w.webp 480w, /images/portfolio/tablo-pos/mockups/tablo-pos-tablet-640w.webp 640w, /images/portfolio/tablo-pos/mockups/tablo-pos-tablet-960w.webp 960w, /images/portfolio/tablo-pos/mockups/tablo-pos-tablet.webp 1672w",
+    "width": 1672,
+    "height": 941
   },
-  "/images/portfolio/tablo-pos/final/tablo-pos-kitchen.jpg": {
-    "src": "/images/portfolio/tablo-pos/final/tablo-pos-kitchen.webp",
-    "srcSet": "/images/portfolio/tablo-pos/final/tablo-pos-kitchen-320w.webp 320w, /images/portfolio/tablo-pos/final/tablo-pos-kitchen-480w.webp 480w, /images/portfolio/tablo-pos/final/tablo-pos-kitchen-640w.webp 640w, /images/portfolio/tablo-pos/final/tablo-pos-kitchen-960w.webp 960w, /images/portfolio/tablo-pos/final/tablo-pos-kitchen.webp 1280w",
-    "width": 1280,
-    "height": 720
+  "/images/portfolio/tablo-pos/mockups/tablo-pos-mobile.png": {
+    "src": "/images/portfolio/tablo-pos/mockups/tablo-pos-mobile.webp",
+    "srcSet": "/images/portfolio/tablo-pos/mockups/tablo-pos-mobile-320w.webp 320w, /images/portfolio/tablo-pos/mockups/tablo-pos-mobile-480w.webp 480w, /images/portfolio/tablo-pos/mockups/tablo-pos-mobile-640w.webp 640w, /images/portfolio/tablo-pos/mockups/tablo-pos-mobile-960w.webp 960w, /images/portfolio/tablo-pos/mockups/tablo-pos-mobile.webp 1672w",
+    "width": 1672,
+    "height": 941
   },
-  "/images/portfolio/tablo-pos/final/tablo-pos-inventory.jpg": {
-    "src": "/images/portfolio/tablo-pos/final/tablo-pos-inventory.webp",
-    "srcSet": "/images/portfolio/tablo-pos/final/tablo-pos-inventory-320w.webp 320w, /images/portfolio/tablo-pos/final/tablo-pos-inventory-480w.webp 480w, /images/portfolio/tablo-pos/final/tablo-pos-inventory-640w.webp 640w, /images/portfolio/tablo-pos/final/tablo-pos-inventory-960w.webp 960w, /images/portfolio/tablo-pos/final/tablo-pos-inventory.webp 1280w",
-    "width": 1280,
-    "height": 720
+  "/images/portfolio/tablo-pos/mockups/tablo-pos-laptop.png": {
+    "src": "/images/portfolio/tablo-pos/mockups/tablo-pos-laptop.webp",
+    "srcSet": "/images/portfolio/tablo-pos/mockups/tablo-pos-laptop-320w.webp 320w, /images/portfolio/tablo-pos/mockups/tablo-pos-laptop-480w.webp 480w, /images/portfolio/tablo-pos/mockups/tablo-pos-laptop-640w.webp 640w, /images/portfolio/tablo-pos/mockups/tablo-pos-laptop-960w.webp 960w, /images/portfolio/tablo-pos/mockups/tablo-pos-laptop.webp 1672w",
+    "width": 1672,
+    "height": 941
   },
-  "/images/portfolio/tablo-pos/final/tablo-pos-pricing.jpg": {
-    "src": "/images/portfolio/tablo-pos/final/tablo-pos-pricing.webp",
-    "srcSet": "/images/portfolio/tablo-pos/final/tablo-pos-pricing-320w.webp 320w, /images/portfolio/tablo-pos/final/tablo-pos-pricing-480w.webp 480w, /images/portfolio/tablo-pos/final/tablo-pos-pricing-640w.webp 640w, /images/portfolio/tablo-pos/final/tablo-pos-pricing-960w.webp 960w, /images/portfolio/tablo-pos/final/tablo-pos-pricing.webp 1280w",
-    "width": 1280,
-    "height": 720
+  "/images/portfolio/tablo-pos/mockups/tablo-pos-inventory.png": {
+    "src": "/images/portfolio/tablo-pos/mockups/tablo-pos-inventory.webp",
+    "srcSet": "/images/portfolio/tablo-pos/mockups/tablo-pos-inventory-320w.webp 320w, /images/portfolio/tablo-pos/mockups/tablo-pos-inventory-480w.webp 480w, /images/portfolio/tablo-pos/mockups/tablo-pos-inventory-640w.webp 640w, /images/portfolio/tablo-pos/mockups/tablo-pos-inventory-960w.webp 960w, /images/portfolio/tablo-pos/mockups/tablo-pos-inventory.webp 1672w",
+    "width": 1672,
+    "height": 941
   },
-  "/images/portfolio/cafe-serenity/current/cafe-serenity-hero.jpg": {
-    "src": "/images/portfolio/cafe-serenity/current/cafe-serenity-hero.webp",
-    "srcSet": "/images/portfolio/cafe-serenity/current/cafe-serenity-hero-320w.webp 320w, /images/portfolio/cafe-serenity/current/cafe-serenity-hero-480w.webp 480w, /images/portfolio/cafe-serenity/current/cafe-serenity-hero-640w.webp 640w, /images/portfolio/cafe-serenity/current/cafe-serenity-hero-960w.webp 960w, /images/portfolio/cafe-serenity/current/cafe-serenity-hero.webp 1265w",
-    "width": 1265,
-    "height": 712
+  "/images/portfolio/cafe-serenity/mockups/cafe-serenity-hero.png": {
+    "src": "/images/portfolio/cafe-serenity/mockups/cafe-serenity-hero.webp",
+    "srcSet": "/images/portfolio/cafe-serenity/mockups/cafe-serenity-hero-320w.webp 320w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-hero-480w.webp 480w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-hero-640w.webp 640w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-hero-960w.webp 960w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-hero.webp 1672w",
+    "width": 1672,
+    "height": 941
   },
-  "/images/portfolio/cafe-serenity/current/cafe-serenity-menu.jpg": {
-    "src": "/images/portfolio/cafe-serenity/current/cafe-serenity-menu.webp",
-    "srcSet": "/images/portfolio/cafe-serenity/current/cafe-serenity-menu-320w.webp 320w, /images/portfolio/cafe-serenity/current/cafe-serenity-menu-480w.webp 480w, /images/portfolio/cafe-serenity/current/cafe-serenity-menu-640w.webp 640w, /images/portfolio/cafe-serenity/current/cafe-serenity-menu-960w.webp 960w, /images/portfolio/cafe-serenity/current/cafe-serenity-menu.webp 1265w",
-    "width": 1265,
-    "height": 712
+  "/images/portfolio/cafe-serenity/mockups/cafe-serenity-tablet.png": {
+    "src": "/images/portfolio/cafe-serenity/mockups/cafe-serenity-tablet.webp",
+    "srcSet": "/images/portfolio/cafe-serenity/mockups/cafe-serenity-tablet-320w.webp 320w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-tablet-480w.webp 480w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-tablet-640w.webp 640w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-tablet-960w.webp 960w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-tablet.webp 1672w",
+    "width": 1672,
+    "height": 941
   },
-  "/images/portfolio/cafe-serenity/current/cafe-serenity-about.jpg": {
-    "src": "/images/portfolio/cafe-serenity/current/cafe-serenity-about.webp",
-    "srcSet": "/images/portfolio/cafe-serenity/current/cafe-serenity-about-320w.webp 320w, /images/portfolio/cafe-serenity/current/cafe-serenity-about-480w.webp 480w, /images/portfolio/cafe-serenity/current/cafe-serenity-about-640w.webp 640w, /images/portfolio/cafe-serenity/current/cafe-serenity-about-960w.webp 960w, /images/portfolio/cafe-serenity/current/cafe-serenity-about.webp 1265w",
-    "width": 1265,
-    "height": 712
+  "/images/portfolio/cafe-serenity/mockups/cafe-serenity-mobile.png": {
+    "src": "/images/portfolio/cafe-serenity/mockups/cafe-serenity-mobile.webp",
+    "srcSet": "/images/portfolio/cafe-serenity/mockups/cafe-serenity-mobile-320w.webp 320w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-mobile-480w.webp 480w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-mobile-640w.webp 640w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-mobile-960w.webp 960w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-mobile.webp 1672w",
+    "width": 1672,
+    "height": 941
   },
-  "/images/portfolio/cafe-serenity/current/cafe-serenity-food-guide.jpg": {
-    "src": "/images/portfolio/cafe-serenity/current/cafe-serenity-food-guide.webp",
-    "srcSet": "/images/portfolio/cafe-serenity/current/cafe-serenity-food-guide-320w.webp 320w, /images/portfolio/cafe-serenity/current/cafe-serenity-food-guide-480w.webp 480w, /images/portfolio/cafe-serenity/current/cafe-serenity-food-guide-640w.webp 640w, /images/portfolio/cafe-serenity/current/cafe-serenity-food-guide-960w.webp 960w, /images/portfolio/cafe-serenity/current/cafe-serenity-food-guide.webp 1265w",
-    "width": 1265,
-    "height": 712
+  "/images/portfolio/cafe-serenity/mockups/cafe-serenity-laptop.png": {
+    "src": "/images/portfolio/cafe-serenity/mockups/cafe-serenity-laptop.webp",
+    "srcSet": "/images/portfolio/cafe-serenity/mockups/cafe-serenity-laptop-320w.webp 320w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-laptop-480w.webp 480w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-laptop-640w.webp 640w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-laptop-960w.webp 960w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-laptop.webp 1672w",
+    "width": 1672,
+    "height": 941
   },
-  "/images/portfolio/cafe-serenity/current/cafe-serenity-contact.jpg": {
-    "src": "/images/portfolio/cafe-serenity/current/cafe-serenity-contact.webp",
-    "srcSet": "/images/portfolio/cafe-serenity/current/cafe-serenity-contact-320w.webp 320w, /images/portfolio/cafe-serenity/current/cafe-serenity-contact-480w.webp 480w, /images/portfolio/cafe-serenity/current/cafe-serenity-contact-640w.webp 640w, /images/portfolio/cafe-serenity/current/cafe-serenity-contact-960w.webp 960w, /images/portfolio/cafe-serenity/current/cafe-serenity-contact.webp 1265w",
-    "width": 1265,
-    "height": 712
+  "/images/portfolio/cafe-serenity/mockups/cafe-serenity-guide.png": {
+    "src": "/images/portfolio/cafe-serenity/mockups/cafe-serenity-guide.webp",
+    "srcSet": "/images/portfolio/cafe-serenity/mockups/cafe-serenity-guide-320w.webp 320w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-guide-480w.webp 480w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-guide-640w.webp 640w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-guide-960w.webp 960w, /images/portfolio/cafe-serenity/mockups/cafe-serenity-guide.webp 1672w",
+    "width": 1672,
+    "height": 941
   },
   "/images/portfolio/emblingo-learning-app/final/emblingo-hero.jpg": {
     "src": "/images/portfolio/emblingo-learning-app/final/emblingo-hero.webp",
