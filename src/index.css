@@ -2706,6 +2706,7 @@ h6 {
 
 .nr-works-grid {
   display: grid;
+  grid-auto-rows: 1fr;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
   width: 100%;
@@ -3361,10 +3362,17 @@ h6 {
 .nr-showcase-info-col {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
+  min-width: 0;
 }
+
+/* Measure every slide in the same grid cell, so text changes never resize the stage.
+   The invisible guides contain no images and are inert and hidden from assistive tech. */
+.nr-showcase-size-guide,
+.nr-showcase-active-content { grid-area: 1 / 1; display: grid; min-width: 0; }
+.nr-showcase-size-guide { visibility: hidden; pointer-events: none; }
+.nr-showcase-size-panel { grid-area: 1 / 1; }
+.nr-showcase-active-content > .nr-showcase-text-wrap { height: 100%; }
 
 .nr-showcase-text-wrap {
   display: flex;
@@ -3377,6 +3385,7 @@ h6 {
   gap: 16px;
   margin-bottom: 22px;
   flex-wrap: wrap;
+  min-height: 36px;
 }
 
 .nr-showcase-meta-industry {
@@ -3394,6 +3403,7 @@ h6 {
   line-height: 1.15;
   letter-spacing: -0.025em;
   margin-bottom: 20px;
+  min-height: 2.3em;
 }
 
 .nr-showcase-project-title a {
@@ -3412,12 +3422,15 @@ h6 {
   line-height: 1.65;
   margin-bottom: 32px;
   max-width: 500px;
+  min-height: 4.95em;
 }
 
 /* Capability Tags */
 .nr-showcase-tags-wrap {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(34px, auto));
+  justify-items: start;
+  align-items: start;
   gap: 8px;
   margin-bottom: 36px;
 }
@@ -3432,15 +3445,33 @@ h6 {
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.02em;
+  max-width: 100%;
 }
 
 /* Actions Row */
 .nr-showcase-actions-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  flex-direction: column;
   gap: 16px;
   flex-wrap: wrap;
+  margin-top: auto;
 }
+
+.nr-showcase-actions-row > a {
+  width: 100%;
+  max-width: 260px;
+  min-height: 52px;
+  height: 56px;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Keep the full website screenshots visible in the same gallery frames. */
+.theme-tablo-pos .nr-showcase-img,
+.theme-cafe-serenity .nr-showcase-img { object-fit: contain; }
+.theme-tablo-pos .nr-showcase-img-holder { background: #f6f7f1; }
+.theme-cafe-serenity .nr-showcase-img-holder { background: #14170f; }
 
 .nr-showcase-cta-primary {
   display: inline-flex;
@@ -3898,11 +3929,11 @@ h6 {
     width: 100%;
     gap: 14px;
   }
-  
+
   .btn-contact-final,
   .btn-contact-whatsapp {
     width: 100%;
     justify-content: center;
     padding: 12px 28px;
   }
-}
+}

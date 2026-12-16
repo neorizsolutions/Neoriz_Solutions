@@ -1,3 +1,4 @@
+import ProjectShowcaseContent from "./ProjectShowcaseContent";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -7,10 +8,20 @@ import PortfolioImage from "./PortfolioImage";
 import optimizedImages from "../../data/portfolioImages.json";
 
 const AUTOPLAY_INTERVAL = 6000; // 6 seconds per project
-const activeProjects = projectsData.filter((project) => project.id !== "cafe-serenity");
+const activeProjects = projectsData;
 
 // Coordinated project-specific visual palettes derived from actual assets and brand identity
 const projectThemeMap = {
+  "tablo-pos": {
+    themeClass: "theme-tablo-pos",
+    bgGradient: "linear-gradient(135deg, #24583E 0%, #0F766E 100%)",
+    accentLight: "rgba(36, 88, 62, 0.12)"
+  },
+  "cafe-serenity": {
+    themeClass: "theme-cafe-serenity",
+    bgGradient: "linear-gradient(135deg, #9C6B3C 0%, #5D7045 100%)",
+    accentLight: "rgba(93, 112, 69, 0.12)"
+  },
   "tablo-self-ordering": {
     themeClass: "theme-tablo-self-ordering",
     bgGradient: "linear-gradient(135deg, #10B981 0%, #059669 100%)",
@@ -50,12 +61,13 @@ export default function ProjectShowcaseSlider({
   title = "Proprietary Products & Engineered Experiences",
   subtitle = "Explore our digital platforms and custom architectures built for operational performance."
 }) {
-  // Ensure Cafe Serenity is strictly filtered out and only active projects are present
+  // All approved projects share the same showcase stage.
   const totalSlides = activeProjects.length;
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(1); // 1 = next, -1 = prev
   const [isPaused, setIsPaused] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [isNearby, setIsNearby] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -134,7 +146,7 @@ export default function ProjectShowcaseSlider({
 
   // Autoplay management
   useEffect(() => {
-    if (isPaused || !isVisible || shouldReduceMotion) return;
+    if (isPaused || isFocused || !isVisible || shouldReduceMotion) return;
 
     timerRef.current = setInterval(() => {
       const nextIdx = (currentIndex + 1) % totalSlides;
@@ -145,7 +157,7 @@ export default function ProjectShowcaseSlider({
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPaused, isVisible, shouldReduceMotion, currentIndex, totalSlides]);
+  }, [isPaused, isFocused, isVisible, shouldReduceMotion, currentIndex, totalSlides]);
 
   // Keyboard navigation within the showcase
   const handleKeyDown = (e) => {
@@ -212,6 +224,10 @@ export default function ProjectShowcaseSlider({
       ref={showcaseRef}
       className="nr-showcase-section"
       onKeyDown={handleKeyDown}
+      onFocusCapture={() => setIsFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsFocused(false);
+      }}
       aria-roledescription="carousel"
       aria-label="Featured Projects Showcase"
     >
@@ -253,6 +269,14 @@ export default function ProjectShowcaseSlider({
 
           {/* Left Information Panel */}
           <div className="nr-showcase-info-col">
+            <div className="nr-showcase-size-guide" aria-hidden="true" inert>
+              {activeProjects.map((project) => (
+                <div className="nr-showcase-text-wrap nr-showcase-size-panel" key={project.id}>
+                  <ProjectShowcaseContent project={project} />
+                </div>
+              ))}
+            </div>
+            <div className="nr-showcase-active-content">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={currentProject.id}
@@ -263,64 +287,10 @@ export default function ProjectShowcaseSlider({
                 exit="exit"
                 className="nr-showcase-text-wrap"
               >
-                {/* Meta row: Industry / Scope only */}
-                {currentProject.industry && (
-                  <div className="nr-showcase-meta-row">
-                    <span className="nr-showcase-meta-industry">
-                      {currentProject.industry}
-                    </span>
-                  </div>
-                )}
-
-                {/* Project Title */}
-                <h3 className="nr-showcase-project-title">
-                  <Link to={`/project/${currentProject.slug}`}>
-                    {currentProject.name}
-                  </Link>
-                </h3>
-
-                {/* Project Tagline or Concise Overview */}
-                <p className="nr-showcase-project-desc">
-                  {currentProject.tagline || currentProject.description}
-                </p>
-
-                {/* Capability & Tech Highlights */}
-                {currentProject.techStack && currentProject.techStack.length > 0 && (
-                  <div className="nr-showcase-tags-wrap" aria-label="Project capabilities">
-                    {currentProject.techStack.slice(0, 4).map((tech, i) => (
-                      <span key={i} className="nr-showcase-tech-tag">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {/* Action Links */}
-                <div className="nr-showcase-actions-row">
-                  <Link
-                    to={`/project/${currentProject.slug}`}
-                    className="nr-showcase-cta-primary"
-                    aria-label={`View full case study for ${currentProject.name}`}
-                  >
-                    <span>View Case Study</span>
-                    <span className="nr-showcase-arrow" aria-hidden="true">→</span>
-                  </Link>
-
-                  {currentProject.website && currentProject.website !== "#" && (
-                    <a
-                      href={currentProject.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="nr-showcase-cta-secondary"
-                      aria-label={`Open live project for ${currentProject.name} in a new tab`}
-                    >
-                      <span>{currentProject.ctaLabel || "Live Demo"}</span>
-                      <span className="nr-showcase-ext" aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                </div>
+                <ProjectShowcaseContent project={currentProject} />
               </motion.div>
             </AnimatePresence>
+            </div>
           </div>
 
           {/* Right Visual Panel: 5-Image Collage */}

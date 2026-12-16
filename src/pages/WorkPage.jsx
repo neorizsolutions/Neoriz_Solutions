@@ -24,7 +24,7 @@ export default function WorkPage() {
 
   useSEO({
     title: "Portfolio & Selected Works | Neoriz Solutions",
-    description: "Explore the Neoriz Solutions portfolio: TABLO Self-Ordering, TABLO Table QR, NOX Fight Club, Neoriz WhatsApp Automation, Cafe Serenity, Emblingo Learning App, and Felora Dress Rental.",
+    description: "Explore the Neoriz Solutions portfolio: TABLO POS, TABLO Self-Ordering, TABLO Table QR, NOX Fight Club, Neoriz WhatsApp Automation, Cafe Serenity, Emblingo Learning App, and Felora Dress Rental.",
     url: "https://neorizsolutions.com/work"
   });
 
@@ -32,9 +32,8 @@ export default function WorkPage() {
     window.scrollTo(0, 0);
   }, []);
 
-  // Filter projects according to the active category (strictly excluding hidden Cafe Serenity)
+  // Filter the approved portfolio by category.
   const filteredProjects = projectsData.filter((project) => {
-    if (project.id === "cafe-serenity") return false;
     if (activeCategory === "All") return true;
     return project.category === activeCategory;
   });

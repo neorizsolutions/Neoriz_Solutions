@@ -35,7 +35,7 @@ function generateSitemap() {
     xml += `  </url>\n`;
   });
 
-  // Add dynamic canonical project routes (6 verified projects)
+  // Add dynamic canonical project routes.
   projectsData.forEach((project) => {
     if (project.slug) {
       xml += `  <url>\n`;

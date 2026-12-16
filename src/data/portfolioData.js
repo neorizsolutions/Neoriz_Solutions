@@ -1,4 +1,5 @@
-// Active curated portfolio containing the 6 approved projects
+import { additionalProjects } from "./additionalPortfolioData.js";
+// Active curated portfolio
 export const projectsData = [
   {
     id: "tablo-self-ordering",
@@ -352,91 +353,7 @@ export const projectsData = [
       ]
     }
   },
-  /* ==========================================================================
-     TEMPORARILY HIDDEN: Cafe Serenity project is under development.
-     Restore by uncommenting this complete block when approved.
-     ==========================================================================
-  {
-    id: "cafe-serenity",
-    name: "Cafe Serenity",
-    slug: "cafe-serenity",
-    category: "Client Projects",
-    industry: "Hospitality / Healthy Lifestyle Cafe & Breakfast Favourites",
-    projectType: "client",
-    description: "Modern, health-conscious culinary web portal for Kakkanad's premier wellness cafe, featuring daily balanced meal plans, traditional Kerala breakfast menus, and direct WhatsApp ordering.",
-    image: null,
-    gallery: [],
-    website: "https://cafeserenity.neorizsolutions.com/",
-    ctaLabel: "View Live Website",
-    featured: true,
-    tagline: "Good food, made for everyday — healthy choices and cafe favourites in Kakkanad, Kochi.",
-    overview: "Café Serenity is a healthy lifestyle café and everyday dining spot situated near Civil Station, Kakkanad, Kochi. Designed with an inviting culinary presentation, the digital flagship is structured around two complementary dining experiences: specialized portion-controlled healthy meal plans (Weight Loss, High Protein, Diabetic Friendly, Balanced, Corporate) and cherished morning café breakfast classics (steamed puttu, idli vada, ghee roast dosa, filter coffee) starting from 5:00 AM daily.",
-    challenge: {
-      requirements: "Deliver an appetizing, responsive web presence showcasing macro-nutrient balanced dietary plans and traditional breakfast items, paired with instant WhatsApp meal subscriptions and location discovery.",
-      businessProblem: "Corporate professionals and fitness-minded residents in Kakkanad often struggle to find reliable, freshly prepared dietary meals with transparent macro profiles alongside everyday budget-friendly breakfast options.",
-      userChallenges: "Diners want clear calorie and protein breakdowns for diet meal plans, scannable breakfast pricing, and a quick, frictionless channel to order or subscribe via WhatsApp.",
-      industryChallenges: "Harmonizing two distinct customer journeys on one platform: subscription-focused wellness meal plans and fast-turnaround morning cafe dine-in/takeaway."
-    },
-    strategy: {
-      uxPlanning: "Engineered a dual-focus menu experience: Hero Value Proposition → Dietary Health Plans Grid → Everyday Morning Cafe Menu → Chef Philosophy & FSSAI Standards → One-Tap WhatsApp Ordering.",
-      infoArchitecture: "Separation between Healthy Choices (Weight Loss ₹199, High Protein ₹249, Diabetic Friendly ₹219, Corporate ₹199) and Everyday Cafe Favourites (Breakfast combos, Kerala meals, snacks, and beverages).",
-      wireframes: "Clean, card-based meal item layouts with dietary badges (Veg / Non-Veg / Calorie-Controlled), price chips, and persistent floating WhatsApp order triggers.",
-      designDecisions: "A serene, botanical color palette featuring warm cream backgrounds, natural olive/sage green accents (#3F6212), and crisp slate typography, creating an aura of wellness and freshness."
-    },
-    designSystem: {
-      typography: "Outfit for warm, modern hospitality headlines; Inter for nutritional breakdowns, menu pricing, and ingredient details.",
-      spacing: "Generous, breathable section spacing (80px-100px) that gives culinary photography room to breathe and inspires appetite.",
-      philosophy: "Calm nourishment. Every screen reflects health, transparency, natural ingredients, and everyday culinary comfort.",
-      components: "Nutritional meal plan cards, dietary filter pills, FSSAI certified badges, and interactive WhatsApp order connectors.",
-      hierarchy: "Fresh food hero presentation leading to healthy choice meal tiers, morning cafe menus, and direct WhatsApp contact."
-    },
-    process: {
-      planning: "Menu taxonomy design, dietary macro analysis, corporate subscription mapping, and Kakkanad local SEO setup.",
-      design: "Clean culinary UI wireframing, botanical color palette crafting, and mobile-first menu card layouts.",
-      development: "Interactive digital menu presentation, nutritional meal tier catalog, and direct messaging order integration.",
-      testing: "Cross-device responsive testing across iOS and Android browsers, touch target accessibility, and WhatsApp direct links.",
-      launch: "High-performance production deployment, automated sitemap indexing, and Google Maps location discovery."
-    },
-    features: [
-      {
-        title: "Targeted Dietary Meal Plans",
-        desc: "Structured meal plans for Weight Loss (₹199), High Protein (₹249), Diabetic Friendly (₹219), Balanced, and Corporate subscribers with transparent calorie guidance."
-      },
-      {
-        title: "Everyday Morning Cafe Menu",
-        desc: "Affordable authentic Kerala breakfast favorites starting daily at 5:00 AM, including Idli Vada combos, Ghee Roast Dosa, Puttu, and freshly brewed Filter Coffee."
-      },
-      {
-        title: "Direct WhatsApp Ordering & Subscription",
-        desc: "Instant click-to-chat WhatsApp ordering connecting customers directly to the kitchen with pre-formatted meal requests."
-      },
-      {
-        title: "Certified Food Safety & Transparency",
-        desc: "Verified FSSAI license display (21324005000123) and ingredient freshness commitments guaranteeing clean, safe meal preparation."
-      },
-      {
-        title: "Local Kakkanad Hub Discovery",
-        desc: "Interactive Google Maps integration and location details near Civil Station, Echamuku, Kakkanad for swift dine-in and takeaway pickups."
-      }
-    ],
-    techStack: [
-      "Dietary Meal Plan Subscriptions",
-      "Morning Cafe & Breakfast Catalog",
-      "Direct WhatsApp Ordering",
-      "Nutritional Macro Profiles",
-      "FSSAI Certified Safety Details"
-    ],
-    intendedOutcomes: {
-      title: "Intended Business Benefits",
-      description: "Operational and brand objectives engineered for the cafe:",
-      points: [
-        { title: "Subscription Conversion", desc: "Drives recurring dietary meal plan inquiries directly into WhatsApp without third-party commission overhead." },
-        { title: "Menu Clarity & Speed", desc: "Allows working professionals to quickly browse early-morning breakfast items and order ahead." },
-        { title: "Neighborhood Brand Presence", desc: "Establishes Cafe Serenity as Kakkanad's trusted destination for both fitness meals and everyday comfort food." }
-      ]
-    }
-  },
-  ========================================================================== */
+  ...additionalProjects,
   {
     id: "emblingo",
     name: "Emblingo Learning App",
