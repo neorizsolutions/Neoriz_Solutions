@@ -1,4 +1,4 @@
-.offer-banner { position: fixed; inset: 0 0 auto; height: 44px; z-index: 1001; background: var(--nr-deep-navy); color: #fff; }
+.offer-banner { position: fixed; inset: 0 0 auto; height: 44px; z-index: 1001; background: #000; color: #fff; }
 .offer-banner-spacer { height: 44px; }
 .offer-banner-inner { width: 100%; max-width: 1280px; height: 100%; margin: 0 auto; padding: 0 5vw; display: flex; align-items: center; justify-content: center; gap: 24px; }
 .offer-banner-message { display: flex; align-items: center; gap: 16px; margin: 0; font-size: 12px; line-height: 1.3; white-space: nowrap; }
