@@ -1,0 +1,36 @@
+.year-end-offer { padding: 100px 0; background: #0a192f; color: #fff; scroll-margin-top: 100px; }
+.offer-heading-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: end; margin-bottom: 44px; }
+.offer-eyebrow { display: flex; align-items: center; gap: 10px; color: #73e6d6; font-size: 12px; font-weight: 700; letter-spacing: .12em; margin-bottom: 20px; }
+.offer-dot { width: 7px; height: 7px; border-radius: 50%; background: #73e6d6; }
+.year-end-offer h2 { color: #fff; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.15; margin-bottom: 18px; }
+.year-end-offer h2 span { color: #aebdd2; }
+.offer-intro, .offer-expired > p:not(.offer-eyebrow) { color: #bcc9db; font-size: 15px; }
+.offer-deadline { justify-self: end; }
+.offer-deadline > p { font-size: 13px; margin-bottom: 12px; }
+.offer-countdown { display: flex; gap: 10px; }
+.offer-countdown > div { background: #152840; border: 1px solid #2e4057; border-radius: 8px; padding: 10px; min-width: 65px; text-align: center; }
+.offer-countdown strong { display: block; font-size: 27px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.offer-countdown span { color: #bcc9db; font-size: 10px; }
+.offer-deadline small { display: block; color: #bcc9db; font-size: 11px; margin-top: 10px; }
+.offer-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.offer-plan { display: flex; flex-direction: column; border: 1px solid #344359; border-radius: 16px; background: #102139; padding: 30px; }
+.offer-plan-featured { border-color: #73e6d6; background: #17323e; }
+.offer-plan-label { color: #73e6d6; font-size: 10px; font-weight: 700; letter-spacing: .1em; margin-bottom: 16px; }
+.offer-plan h3 { color: #fff; font-size: 26px; margin-bottom: 8px; }
+.offer-plan-description { color: #bcc9db; font-size: 14px; min-height: 48px; margin-bottom: 24px; }
+.offer-regular { color: #bcc9db; font-size: 12px; }
+.offer-regular s { margin-left: 5px; }
+.offer-price { font-family: var(--nr-font-display); font-size: 44px; font-weight: 600; line-height: 1.3; letter-spacing: -.04em; margin: 3px 0 24px; }
+.offer-plan ul { display: grid; gap: 13px; margin-bottom: 30px; }
+.offer-plan li { display: flex; gap: 10px; font-size: 14px; }
+.offer-plan li > span { color: #73e6d6; }
+.offer-button { display: flex; justify-content: space-between; align-items: center; gap: 14px; border-radius: 7px; background: #fff; color: #0a192f; padding: 14px 16px; font-size: 13px; font-weight: 700; margin-top: auto; transition: background .2s; }
+.offer-plan-featured .offer-button { background: #73e6d6; }
+.offer-button:hover { background: #c8f5ed; }
+.offer-button:focus-visible, .hero-offer-link:focus-visible { outline: 3px solid #73e6d6; outline-offset: 5px; }
+.offer-inclusions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 28px; margin-top: 30px; font-size: 12px; color: #d6e2ef; }
+.offer-note { margin: 20px auto 0; text-align: center; color: #bcc9db; font-size: 12px; max-width: 800px; }
+.offer-expired .offer-button { display: inline-flex; margin-top: 24px; }
+.hero-offer-link { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; border: 1px solid #cbd5e1; border-radius: 20px; padding: 7px 16px; margin-bottom: 24px; font-size: 12px; font-weight: 600; color: #0a192f; background: #f0fdfa; }
+@media (max-width: 1000px) { .offer-heading-row { grid-template-columns: 1fr; gap: 24px; } .offer-deadline { justify-self: start; } .offer-plan { padding: 22px; } }
+@media (max-width: 700px) { .year-end-offer { padding: 64px 0; } .offer-plans { grid-template-columns: 1fr; } .offer-plan-description { min-height: 0; } .offer-heading-row { margin-bottom: 30px; } .offer-countdown { gap: 8px; } .offer-countdown > div { min-width: 56px; padding: 9px; } .offer-inclusions { flex-direction: column; align-items: center; } }

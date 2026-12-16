@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import logo from "../assets/brand/neoriz-logo-horizontal.svg";
+import useYearEndOffer from "../hooks/useYearEndOffer";
+import "./OfferBanner.css";
 
 export default function Navbar({ onToggleMenu, isMenuOpen }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const { active: offerActive } = useYearEndOffer();
   const isHome = location.pathname === "/";
 
   useEffect(() => {
@@ -58,7 +61,28 @@ export default function Navbar({ onToggleMenu, isMenuOpen }) {
   };
 
   return (
-    <nav className={`nav-premium ${isScrolled ? "scrolled" : ""}`}>
+    <>
+    {offerActive && (
+      <>
+        <aside className="offer-banner" aria-label="Year-end website offer">
+          <div className="offer-banner-window">
+            <div className="offer-banner-track">
+              {[0, 1].map((copy) => (
+                <span className="offer-banner-message" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                  <span>EXCLUSIVE YEAR-END OFFER 2026</span><span aria-hidden="true">✦</span>
+                  Websites from ₹3,499 <span aria-hidden="true">✦</span>
+                  Lifetime free hosting <span aria-hidden="true">✦</span>
+                  Ends 31 December <span aria-hidden="true">✦</span>
+                </span>
+              ))}
+            </div>
+          </div>
+          <Link to="/offers" className="offer-banner-link"><span>Unlock your offer</span><span aria-hidden="true">↗</span></Link>
+        </aside>
+        <div className="offer-banner-spacer" aria-hidden="true" />
+      </>
+    )}
+    <nav className={`nav-premium ${isScrolled ? "scrolled" : ""}`} style={offerActive ? { top: "44px" } : undefined}>
       <div className="container nav-inner-premium">
         {/* LOGO */}
         {isHome ? (
@@ -99,5 +123,6 @@ export default function Navbar({ onToggleMenu, isMenuOpen }) {
         </div>
       </div>
     </nav>
+    </>
   );
 }

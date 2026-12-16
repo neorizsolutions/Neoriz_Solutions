@@ -12,6 +12,7 @@ const BASE_URL = 'https://neorizsolutions.com';
 const staticRoutes = [
   '/',
   '/about',
+  '/offers',
   '/process',
   '/work',
   '/careers',

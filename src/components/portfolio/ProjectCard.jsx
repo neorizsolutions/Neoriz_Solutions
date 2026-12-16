@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { createSmoothSpotlight } from "../../hooks/useSmoothSpotlight";
+import PortfolioImage from "./PortfolioImage";
 
 /**
  * ProjectCard — Modern, distinctive, premium portfolio card template.
@@ -24,7 +25,7 @@ export default function ProjectCard({ project, index = 0, showImageSlot = false 
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
+      viewport={{ once: true, margin: "300px" }}
       transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
       className="nr-project-card"
     >
@@ -39,10 +40,12 @@ export default function ProjectCard({ project, index = 0, showImageSlot = false 
           >
             {hasImage ? (
               <Link to={`/project/${project.slug}`} tabIndex={-1} aria-hidden="true" className="nr-card-media-link">
-                <img
+                <PortfolioImage
                   src={project.image}
+                  sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
                   alt={project.name}
                   loading="lazy"
+                  decoding="async"
                   className="nr-card-img"
                 />
               </Link>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import PortfolioImage from "../components/portfolio/PortfolioImage";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { projectsData } from "../data/portfolioData";
@@ -107,7 +108,7 @@ export default function CaseStudy() {
           <section style={{ padding: "60px 0 80px 0" }}>
             <div className="container">
               <div className="nr-project-media-container" style={{ borderRadius: "24px", overflow: "hidden", background: "var(--nr-light-gray)", border: "1px solid var(--nr-light-gray)", boxShadow: "0 20px 50px rgba(0,0,0,0.06)", position: "relative" }}>
-                <img 
+                <PortfolioImage
                   src={project.image} 
                   alt={`${project.name} primary interface screenshot`} 
                   className="nr-project-media-img"
@@ -139,7 +140,9 @@ export default function CaseStudy() {
                       position: "relative"
                     }}
                   >
-                    <img 
+                    <PortfolioImage
+                      sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                      loading="lazy"
                       src={screenshot} 
                       alt={`${project.name} interface view ${sIdx + 2}`} 
                       className="nr-project-media-img"

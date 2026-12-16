@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Home from "./pages/Home";
+import OffersPage from "./pages/OffersPage";
 import CaseStudy from "./pages/CaseStudy";
 import ContactPage from "./pages/ContactPage";
 import AboutPage from "./pages/AboutPage";
@@ -19,6 +20,7 @@ export default function App() {
       <Router>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/offers" element={<OffersPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/solutions" element={<Navigate to="/#services" replace />} />
           <Route path="/services" element={<Navigate to="/#services" replace />} />

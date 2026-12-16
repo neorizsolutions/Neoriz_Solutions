@@ -3,8 +3,11 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { projectsData } from "../../data/portfolioData";
 import { createSmoothSpotlight } from "../../hooks/useSmoothSpotlight";
+import PortfolioImage from "./PortfolioImage";
+import optimizedImages from "../../data/portfolioImages.json";
 
 const AUTOPLAY_INTERVAL = 6000; // 6 seconds per project
+const activeProjects = projectsData.filter((project) => project.id !== "cafe-serenity");
 
 // Coordinated project-specific visual palettes derived from actual assets and brand identity
 const projectThemeMap = {
@@ -48,19 +51,62 @@ export default function ProjectShowcaseSlider({
   subtitle = "Explore our digital platforms and custom architectures built for operational performance."
 }) {
   // Ensure Cafe Serenity is strictly filtered out and only active projects are present
-  const activeProjects = projectsData.filter((p) => p.id !== "cafe-serenity");
   const totalSlides = activeProjects.length;
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(1); // 1 = next, -1 = prev
   const [isPaused, setIsPaused] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [isNearby, setIsNearby] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const showcaseRef = useRef(null);
 
   const shouldReduceMotion = useReducedMotion();
   const timerRef = useRef(null);
 
   const currentProject = activeProjects[currentIndex] || activeProjects[0];
   const currentTheme = projectThemeMap[currentProject.id] || projectThemeMap["tablo-self-ordering"];
+
+  useEffect(() => {
+    const element = showcaseRef.current;
+    if (!("IntersectionObserver" in window)) return;
+    const nearby = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsNearby(true);
+        nearby.disconnect();
+      }
+    }, { rootMargin: "1200px 0px" });
+    const visible = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting);
+    });
+    nearby.observe(element);
+    visible.observe(element);
+    return () => { nearby.disconnect(); visible.disconnect(); };
+  }, []);
+
+  // Warm only the current and next slide instead of downloading the full portfolio.
+  useEffect(() => {
+    if (!isNearby) return;
+    const images = new Map();
+    [currentIndex, (currentIndex + 1) % totalSlides].forEach((index) => {
+      const project = activeProjects[index];
+      images.set(project.image, "(max-width: 900px) 100vw, 50vw");
+      (project.gallery || []).slice(1, 5).forEach((src) => images.set(src, "(max-width: 900px) 45vw, 22vw"));
+    });
+    const preloads = [...images].map(([src, sizes]) => {
+      const image = new Image();
+      image.decoding = "async";
+      image.fetchPriority = "low";
+      const optimized = optimizedImages[src];
+      if (optimized) {
+        image.sizes = sizes;
+        image.srcset = optimized.srcSet;
+      }
+      image.src = optimized?.src || src;
+      return image;
+    });
+    return () => { preloads.forEach((image) => { image.onload = null; image.onerror = null; }); };
+  }, [isNearby, currentIndex, totalSlides]);
 
   const goToSlide = useCallback((index, newDirection = 1) => {
     if (index === currentIndex || isAnimating) return;
@@ -87,7 +133,7 @@ export default function ProjectShowcaseSlider({
 
   // Autoplay management
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || !isVisible || shouldReduceMotion) return;
 
     timerRef.current = setInterval(() => {
       const nextIdx = (currentIndex + 1) % totalSlides;
@@ -98,7 +144,7 @@ export default function ProjectShowcaseSlider({
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPaused, currentIndex, totalSlides]);
+  }, [isPaused, isVisible, shouldReduceMotion, currentIndex, totalSlides]);
 
   // Keyboard navigation within the showcase
   const handleKeyDown = (e) => {
@@ -162,6 +208,7 @@ export default function ProjectShowcaseSlider({
 
   return (
     <section 
+      ref={showcaseRef}
       className="nr-showcase-section"
       onKeyDown={handleKeyDown}
       aria-roledescription="carousel"
@@ -298,11 +345,13 @@ export default function ProjectShowcaseSlider({
                 >
                   <div className="nr-showcase-card-sweep" aria-hidden="true" />
                   <div className="nr-showcase-img-holder">
-                    <img
+                    <PortfolioImage
                       src={currentProject.image}
+                      sizes="(max-width: 900px) 100vw, 50vw"
                       alt={currentProject.name}
                       className="nr-showcase-img"
                       loading="eager"
+                      decoding="async"
                     />
                     <div className="nr-showcase-img-overlay" />
                   </div>
@@ -323,11 +372,13 @@ export default function ProjectShowcaseSlider({
                       >
                         <div className="nr-showcase-card-sweep" aria-hidden="true" />
                         <div className="nr-showcase-img-holder">
-                          <img
+                          <PortfolioImage
                             src={galleryImg}
+                            sizes="(max-width: 900px) 45vw, 22vw"
                             alt={`${currentProject.name} supporting screenshot ${idx + 1}`}
                             className="nr-showcase-img nr-showcase-thumb-img"
-                            loading="lazy"
+                            loading="eager"
+                            decoding="async"
                           />
                           <div className="nr-showcase-img-overlay" />
                         </div>
