@@ -1,14 +1,19 @@
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
 
 export default function MagneticButton({ children, className = "", onClick, ...props }) {
   const containerRef = useRef(null);
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let engine;
+    let disposed = false;
+    import("gsap").then(({ default: gsap }) => {
+      if (!disposed) engine = gsap;
+    }).catch(() => { /* The button remains usable if its optional animation cannot load. */ });
 
     const onMouseMove = (e) => {
+      if (!engine) return;
       const rect = container.getBoundingClientRect();
       const x = e.clientX - rect.left - rect.width / 2;
       const y = e.clientY - rect.top - rect.height / 2;
@@ -16,7 +21,7 @@ export default function MagneticButton({ children, className = "", onClick, ...p
       // Pull strength factor
       const strength = 0.35;
 
-      gsap.to(container, {
+      engine.to(container, {
         x: x * strength,
         y: y * strength,
         duration: 0.3,
@@ -25,7 +30,8 @@ export default function MagneticButton({ children, className = "", onClick, ...p
     };
 
     const onMouseLeave = () => {
-      gsap.to(container, {
+      if (!engine) return;
+      engine.to(container, {
         x: 0,
         y: 0,
         duration: 0.5,
@@ -37,6 +43,8 @@ export default function MagneticButton({ children, className = "", onClick, ...p
     container.addEventListener("mouseleave", onMouseLeave);
 
     return () => {
+      disposed = true;
+      engine?.killTweensOf(container);
       container.removeEventListener("mousemove", onMouseMove);
       container.removeEventListener("mouseleave", onMouseLeave);
     };
