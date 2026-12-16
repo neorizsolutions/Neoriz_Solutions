@@ -27,11 +27,6 @@ const projectThemeMap = {
     bgGradient: "linear-gradient(135deg, #10B981 0%, #059669 100%)",
     accentLight: "rgba(16, 185, 129, 0.12)"
   },
-  "tablo-table-qr": {
-    themeClass: "theme-tablo-table-qr",
-    bgGradient: "linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)",
-    accentLight: "rgba(14, 165, 233, 0.12)"
-  },
   "nox-fight-club": {
     themeClass: "theme-nox-fight-club",
     bgGradient: "linear-gradient(135deg, #E11D48 0%, #991B1B 100%)",

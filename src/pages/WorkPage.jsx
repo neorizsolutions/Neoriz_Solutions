@@ -24,7 +24,7 @@ export default function WorkPage() {
 
   useSEO({
     title: "Portfolio & Selected Works | Neoriz Solutions",
-    description: "Explore the Neoriz Solutions portfolio: TABLO POS, TABLO Self-Ordering, TABLO Table QR, NOX Fight Club, Neoriz WhatsApp Automation, Cafe Serenity, Emblingo Learning App, and Felora Dress Rental.",
+    description: "Explore the Neoriz Solutions portfolio: TABLO POS, TABLO Self-Ordering, NOX Fight Club, Neoriz WhatsApp Automation, Cafe Serenity, Emblingo Learning App, and Felora Dress Rental.",
     url: "https://neorizsolutions.com/work"
   });
 
