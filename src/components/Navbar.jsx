@@ -65,19 +65,14 @@ export default function Navbar({ onToggleMenu, isMenuOpen }) {
     {offerActive && (
       <>
         <aside className="offer-banner" aria-label="Year-end website offer">
-          <div className="offer-banner-window">
-            <div className="offer-banner-track">
-              {[0, 1].map((copy) => (
-                <span className="offer-banner-message" key={copy} aria-hidden={copy === 1 ? true : undefined}>
-                  <span>EXCLUSIVE YEAR-END OFFER 2026</span><span aria-hidden="true">✦</span>
-                  Websites from ₹3,499 <span aria-hidden="true">✦</span>
-                  Lifetime free hosting <span aria-hidden="true">✦</span>
-                  Ends 31 December <span aria-hidden="true">✦</span>
-                </span>
-              ))}
-            </div>
+          <div className="offer-banner-inner">
+            <p className="offer-banner-message">
+              <span className="offer-banner-label">Year-end offer</span>
+              <span>Websites from <strong>₹3,499</strong></span>
+              <span className="offer-banner-expiry">Ends 31 Dec</span>
+            </p>
+            <Link to="/offers" className="offer-banner-link">View offer <span aria-hidden="true">↗</span></Link>
           </div>
-          <Link to="/offers" className="offer-banner-link"><span>Unlock your offer</span><span aria-hidden="true">↗</span></Link>
         </aside>
         <div className="offer-banner-spacer" aria-hidden="true" />
       </>
