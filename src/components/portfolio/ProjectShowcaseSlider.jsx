@@ -88,10 +88,11 @@ export default function ProjectShowcaseSlider({
   useEffect(() => {
     if (!isNearby) return;
     const images = new Map();
-    [currentIndex, (currentIndex + 1) % totalSlides].forEach((index) => {
+    const indices = isVisible ? [currentIndex, (currentIndex + 1) % totalSlides] : [currentIndex];
+    indices.forEach((index) => {
       const project = activeProjects[index];
-      images.set(project.image, "(max-width: 900px) 100vw, 50vw");
-      (project.gallery || []).slice(1, 5).forEach((src) => images.set(src, "(max-width: 900px) 45vw, 22vw"));
+      images.set(project.image, "(max-width: 520px) calc(100vw - 82px), (max-width: 1100px) 80vw, 42vw");
+      (project.gallery || []).slice(1, 5).forEach((src) => images.set(src, "(max-width: 520px) calc((100vw - 90px) / 2), (max-width: 1100px) 20vw, 10vw"));
     });
     const preloads = [...images].map(([src, sizes]) => {
       const image = new Image();
@@ -106,7 +107,7 @@ export default function ProjectShowcaseSlider({
       return image;
     });
     return () => { preloads.forEach((image) => { image.onload = null; image.onerror = null; }); };
-  }, [isNearby, currentIndex, totalSlides]);
+  }, [isNearby, isVisible, currentIndex, totalSlides]);
 
   const goToSlide = useCallback((index, newDirection = 1) => {
     if (index === currentIndex || isAnimating) return;
@@ -346,8 +347,9 @@ export default function ProjectShowcaseSlider({
                   <div className="nr-showcase-card-sweep" aria-hidden="true" />
                   <div className="nr-showcase-img-holder">
                     <PortfolioImage
+                      enabled={isNearby}
                       src={currentProject.image}
-                      sizes="(max-width: 900px) 100vw, 50vw"
+                      sizes="(max-width: 520px) calc(100vw - 82px), (max-width: 1100px) 80vw, 42vw"
                       alt={currentProject.name}
                       className="nr-showcase-img"
                       loading="eager"
@@ -373,8 +375,9 @@ export default function ProjectShowcaseSlider({
                         <div className="nr-showcase-card-sweep" aria-hidden="true" />
                         <div className="nr-showcase-img-holder">
                           <PortfolioImage
+                            enabled={isNearby}
                             src={galleryImg}
-                            sizes="(max-width: 900px) 45vw, 22vw"
+                            sizes="(max-width: 520px) calc((100vw - 90px) / 2), (max-width: 1100px) 20vw, 10vw"
                             alt={`${currentProject.name} supporting screenshot ${idx + 1}`}
                             className="nr-showcase-img nr-showcase-thumb-img"
                             loading="eager"

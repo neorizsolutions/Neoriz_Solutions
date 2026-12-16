@@ -1,23 +1,25 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Home from "./pages/Home";
-import OffersPage from "./pages/OffersPage";
-import CaseStudy from "./pages/CaseStudy";
-import ContactPage from "./pages/ContactPage";
-import AboutPage from "./pages/AboutPage";
-import ProcessPage from "./pages/ProcessPage";
-import WorkPage from "./pages/WorkPage";
-import CareersPage from "./pages/CareersPage";
-import JobDetailPage from "./pages/JobDetailPage";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsOfUse from "./pages/TermsOfUse";
-import CookiePolicy from "./pages/CookiePolicy";
-import NotFound from "./pages/NotFound";
+const OffersPage = lazy(() => import("./pages/OffersPage"));
+const CaseStudy = lazy(() => import("./pages/CaseStudy"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const ProcessPage = lazy(() => import("./pages/ProcessPage"));
+const WorkPage = lazy(() => import("./pages/WorkPage"));
+const CareersPage = lazy(() => import("./pages/CareersPage"));
+const JobDetailPage = lazy(() => import("./pages/JobDetailPage"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsOfUse = lazy(() => import("./pages/TermsOfUse"));
+const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 import ErrorBoundary from "./components/ErrorBoundary";
 
 export default function App() {
   return (
     <ErrorBoundary>
       <Router>
+        <Suspense fallback={<div role="status" aria-label="Loading page" style={{ minHeight: "100vh" }} />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/offers" element={<OffersPage />} />
@@ -43,6 +45,7 @@ export default function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </Router>
     </ErrorBoundary>
   );

@@ -12,7 +12,7 @@ export default function Hero() {
   ];
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     show: {
       opacity: 1,
       transition: { 
@@ -33,21 +33,6 @@ export default function Hero() {
       opacity: 1, 
       transition: { 
         duration: shouldReduceMotion ? 0.01 : 0.85, 
-        ease: [0.16, 1, 0.3, 1] 
-      } 
-    }
-  };
-
-  const fadeUpVariants = {
-    hidden: { 
-      opacity: shouldReduceMotion ? 1 : 0, 
-      y: shouldReduceMotion ? 0 : 18 
-    },
-    show: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { 
-        duration: shouldReduceMotion ? 0.01 : 0.8, 
         ease: [0.16, 1, 0.3, 1] 
       } 
     }
@@ -82,12 +67,12 @@ export default function Hero() {
           </h1>
           
           {/* Concise, readable description */}
-          <motion.p variants={fadeUpVariants} className="hero-desc-white">
+          <p className="hero-desc-white">
             Neoriz Solutions creates thoughtful digital products, brands, platforms and experiences designed for real business growth.
-          </motion.p>
+          </p>
           
           {/* Action CTAs */}
-          <motion.div variants={fadeUpVariants} className="hero-actions-white">
+          <div className="hero-actions-white">
             <Link to="/contact" className="btn-primary-white">
               Start a Project
             </Link>
@@ -108,7 +93,7 @@ export default function Hero() {
             >
               Explore Our Services
             </a>
-          </motion.div>
+          </div>
         </motion.div>
         
       </div>

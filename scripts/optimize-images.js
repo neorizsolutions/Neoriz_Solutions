@@ -12,10 +12,12 @@ for (const source of sources) {
   const metadata = await sharp(input).metadata();
   const stem = source.replace(/\.[^.]+$/, "");
   const variants = [];
-  for (const width of [...new Set([480, 960, metadata.width].filter(width => width <= metadata.width))].sort((a, b) => a - b)) {
+  for (const width of [...new Set([320, 480, 640, 960, metadata.width].filter(width => width <= metadata.width))].sort((a, b) => a - b)) {
     const url = width === metadata.width ? `${stem}.webp` : `${stem}-${width}w.webp`;
     const output = path.join("public", url);
-    await sharp(input).resize({ width, withoutEnlargement: true }).webp({ lossless: true, effort: 6 }).toFile(output);
+    try { await fs.access(output); } catch {
+      await sharp(input).resize({ width, withoutEnlargement: true }).webp({ lossless: true, effort: 6 }).toFile(output);
+    }
     const expected = await sharp(input).resize({ width, withoutEnlargement: true }).raw().toBuffer();
     const actual = await sharp(output).raw().toBuffer();
     assert.ok(expected.equals(actual), `Pixel mismatch: ${url}`);
