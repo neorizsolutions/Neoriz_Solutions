@@ -207,7 +207,7 @@ export default function Footer() {
               </svg>
             </a>
             <a 
-              href="https://www.linkedin.com/company/noeriz-solutions/posts/?viewAsMember=true" 
+              href="https://www.linkedin.com/company/neoriz-solutions/" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="footer-social-btn" 
