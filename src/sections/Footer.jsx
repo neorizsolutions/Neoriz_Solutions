@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import logoPrimary from "../assets/brand/neoriz-logo-primary.svg";
+import logoPrimary from "../assets/brand/neoriz-logo-horizontal-dark.svg";
 import { servicesData } from "../data/portfolioData";
 import { getActiveJobs } from "../data/careersData";
 import { useCookieConsent } from "../context/CookieConsentContext";
@@ -240,7 +240,7 @@ export default function Footer() {
         .footer-col { display: flex; flex-direction: column; }
         .footer-brand-logo-link { display: inline-block; margin-bottom: 24px; outline: none; }
         .footer-brand-logo-link:focus-visible { outline: 2px solid var(--nr-blue); outline-offset: 4px; border-radius: 4px; }
-        .footer-brand-logo { height: 42px; width: auto; max-width: 190px; object-fit: contain; filter: brightness(0) invert(1); }
+        .footer-brand-logo { height: 42px; width: auto; max-width: 190px; object-fit: contain; }
         .footer-brand-tagline { color: #94A3B8; font-size: 0.9375rem; line-height: 1.65; margin: 0; max-width: 300px; }
         .footer-col-title { font-family: var(--nr-font-display); font-size: 1rem; font-weight: 700; color: #FFFFFF; margin: 0 0 22px 0; letter-spacing: -0.01em; }
         .footer-contact-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; }

@@ -44,7 +44,7 @@ export default function WorkPage() {
       <Navbar onToggleMenu={() => setIsMenuOpen(!isMenuOpen)} isMenuOpen={isMenuOpen} />
       <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
-      <main style={{ paddingTop: "100px", background: "var(--nr-soft-white)", minHeight: "100vh" }}>
+      <main style={{ paddingTop: "100px", background: "var(--nr-surface-alt, var(--nr-soft-white))", minHeight: "100vh" }}>
 
         {/* 1. Works Introduction / Hero */}
         <section className="bg-grid-pattern bg-radial-gradient" style={{ padding: "40px 0 30px 0" }}>
@@ -53,11 +53,11 @@ export default function WorkPage() {
               <div style={{ color: "var(--nr-blue)", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "20px", fontSize: "0.8125rem" }}>
                 Selected Portfolio
               </div>
-              <h1 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(3.25rem, 6.5vw, 5.5rem)", fontWeight: 700, color: "var(--nr-deep-navy)", lineHeight: 1.05, letterSpacing: "-0.035em", marginBottom: "28px" }}>
+              <h1 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(3.25rem, 6.5vw, 5.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", lineHeight: 1.05, letterSpacing: "-0.035em", marginBottom: "28px" }}>
                 PROPRIETARY PRODUCTS.<br />
                 ENGINEERED EXPERIENCES.
               </h1>
-              <p style={{ fontSize: "1.25rem", color: "var(--nr-medium-gray)", lineHeight: 1.7, maxWidth: "680px" }}>
+              <p style={{ fontSize: "1.25rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, maxWidth: "680px" }}>
                 Explore our proprietary platforms, custom client web architectures, and digital services engineered for high operational performance and fluid user journeys.
               </p>
             </motion.div>
@@ -81,7 +81,7 @@ export default function WorkPage() {
                 <div style={{ fontSize: "0.8125rem", textTransform: "uppercase", letterSpacing: "0.15em", color: "var(--nr-blue)", fontWeight: 700, marginBottom: "8px" }}>
                   Browse Work
                 </div>
-                <h2 style={{ fontSize: "clamp(2rem, 3.5vw, 2.75rem)", fontWeight: 700, color: "var(--nr-deep-navy)", margin: 0, letterSpacing: "-0.02em" }}>
+                <h2 style={{ fontSize: "clamp(2rem, 3.5vw, 2.75rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", margin: 0, letterSpacing: "-0.02em" }}>
                   Active Engagements
                 </h2>
               </div>
@@ -108,7 +108,7 @@ export default function WorkPage() {
                     ))}
                   </div>
                 ) : (
-                  <div style={{ padding: "80px 0", textAlign: "center", color: "var(--nr-medium-gray)" }}>
+                  <div style={{ padding: "80px 0", textAlign: "center", color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
                     <p style={{ fontSize: "1.25rem" }}>No projects found in this category.</p>
                     <button
                       onClick={() => setActiveCategory("All")}
@@ -125,7 +125,7 @@ export default function WorkPage() {
         </section>
 
         {/* 4. Closing Contact CTA */}
-        <section style={{ padding: "120px 0", background: "var(--nr-deep-navy)", color: "var(--nr-white)", textAlign: "center" }}>
+        <section style={{ padding: "120px 0", background: "var(--nr-dark-section, var(--nr-deep-navy))", color: "var(--nr-white)", textAlign: "center" }}>
           <div className="container">
             <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 4vw, 3.75rem)", fontWeight: 700, marginBottom: "24px", letterSpacing: "-0.03em" }}>
               Have a product or project in mind?

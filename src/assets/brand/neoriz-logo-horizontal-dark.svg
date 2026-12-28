@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" fill="none">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700&amp;family=Inter:wght@500&amp;display=swap');
+    </style>
+  </defs>
+  <g transform="translate(10, 10) scale(0.42)">
+    <polygon points="95,98 95,21 71,5 71,69 5,25 5,38" fill="#08C8B0"/>
+    <polygon points="5,44 5,121 29,137 29,73 95,117 95,104" fill="#2858F0"/>
+  </g>
+  <text x="70" y="44" font-family="'Outfit', system-ui, sans-serif" font-weight="700" font-size="28" fill="#FFFFFF" letter-spacing="0.05em">NEORIZ</text>
+  <text x="72" y="64" font-family="'Inter', system-ui, sans-serif" font-weight="500" font-size="13" fill="#A1A1AA" letter-spacing="0.2em">Solutions</text>
+</svg>

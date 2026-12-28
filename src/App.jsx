@@ -27,6 +27,7 @@ export default function App() {
       <ThemeProvider>
         <CookieConsentProvider>
           <Router>
+            <div className="site-square-grid-bg" aria-hidden="true" />
             <Suspense fallback={<div role="status" aria-label="Loading page" style={{ minHeight: "100vh" }} />}>
               <Routes>
                 <Route path="/" element={<Home />} />

@@ -74,11 +74,6 @@ export default function Hero() {
           initial="hidden"
           animate="show"
         >
-          <motion.div variants={fadeUpVariants} className="hero-eyebrow-pill">
-            <span className="hero-eyebrow-dot" aria-hidden="true" />
-            <span>Digital Engineering Studio &middot; Websites, Apps &amp; Platforms</span>
-          </motion.div>
-
           <h1 className="hero-headline-white hero-headline-landscape" aria-label="WE BUILD WHAT MOVES BUSINESS FORWARD.">
             {headlineLines.map((line) => (
               <span key={line.text} className="hero-headline-line-wrapper">
@@ -239,15 +234,6 @@ export default function Hero() {
                 <span className="hero-metric-sub">Workflows &amp; AI</span>
               </div>
             </div>
-          </motion.div>
-
-          <motion.div
-            className="hero-float-chip hero-float-chip-top"
-            animate={shouldReduceMotion ? undefined : { y: [0, -9, 0], x: [0, 4, 0] }}
-            transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <span className="hero-chip-dot" />
-            <span>Production-Ready Architecture</span>
           </motion.div>
 
           <motion.div

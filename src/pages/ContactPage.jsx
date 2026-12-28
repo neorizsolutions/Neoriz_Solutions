@@ -105,7 +105,7 @@ export default function ContactPage() {
     fontWeight: "700",
     textTransform: "uppercase",
     letterSpacing: "0.05em",
-    color: "var(--nr-medium-gray)",
+    color: "var(--nr-text-muted, var(--nr-medium-gray))",
     marginBottom: "8px",
     display: "block"
   };
@@ -327,7 +327,7 @@ export default function ContactPage() {
                       </div>
 
                       <div>
-                        <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", fontSize: "0.875rem", color: "var(--nr-medium-gray)", cursor: "pointer", lineHeight: 1.5 }}>
+                        <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", fontSize: "0.875rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", cursor: "pointer", lineHeight: 1.5 }}>
                           <input
                             type="checkbox"
                             checked={privacyAccepted}
@@ -359,7 +359,7 @@ export default function ContactPage() {
                             disabled={isSubmitting}
                             style={{ 
                               width: "100%", 
-                              background: isSubmitting ? "var(--nr-medium-gray)" : "var(--nr-deep-navy)", 
+                              background: isSubmitting ? "var(--nr-text-muted, var(--nr-medium-gray))" : "var(--nr-blue)", 
                               color: "var(--nr-white)", 
                               padding: "12px 28px", 
                               borderRadius: "var(--nr-radius-full)", 
@@ -403,10 +403,10 @@ export default function ContactPage() {
                       <div style={{ width: "80px", height: "80px", background: "var(--nr-blue)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 32px" }}>
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                       </div>
-                      <h2 style={{ fontSize: "2rem", fontWeight: 700, color: "var(--nr-deep-navy)", marginBottom: "16px", letterSpacing: "-0.02em" }}>
+                      <h2 style={{ fontSize: "2rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "16px", letterSpacing: "-0.02em" }}>
                         MESSAGE RECEIVED.
                       </h2>
-                      <p style={{ color: "var(--nr-medium-gray)", fontSize: "1.125rem", lineHeight: 1.6, marginBottom: "40px" }}>
+                      <p style={{ color: "var(--nr-text-muted, var(--nr-medium-gray))", fontSize: "1.125rem", lineHeight: 1.6, marginBottom: "40px" }}>
                         Thank you &mdash; your inquiry has been sent successfully. We will review your message and get back to you as soon as possible.
                       </p>
                     </div>
@@ -416,7 +416,7 @@ export default function ContactPage() {
                           setIsSubmitted(false);
                           setFormData({ name: "", email: "", company: "", projectType: "", budget: "", timeline: "", message: "" });
                         }}
-                        style={{ background: "transparent", border: "1px solid var(--nr-deep-navy)", color: "var(--nr-deep-navy)", padding: "12px 28px", borderRadius: "var(--nr-radius-full)", fontWeight: 600, cursor: "pointer", fontSize: "0.875rem", letterSpacing: "0.02em" }}
+                        style={{ background: "transparent", border: "1px solid var(--nr-border-strong, var(--nr-deep-navy))", color: "var(--nr-heading-color, var(--nr-deep-navy))", padding: "12px 28px", borderRadius: "var(--nr-radius-full)", fontWeight: 600, cursor: "pointer", fontSize: "0.875rem", letterSpacing: "0.02em" }}
                       >
                         Send Another Inquiry
                       </button>

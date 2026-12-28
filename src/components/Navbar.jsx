@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, Link, useNavigate } from "react-router-dom";
 import logo from "../assets/brand/neoriz-logo-horizontal.svg";
+import logoDark from "../assets/brand/neoriz-logo-horizontal-dark.svg";
 import useYearEndOffer from "../hooks/useYearEndOffer";
 import { useTheme } from "../context/ThemeContext";
 import { servicesData } from "../data/portfolioData";
@@ -136,11 +137,11 @@ export default function Navbar({ onToggleMenu, isMenuOpen }) {
           {/* LOGO */}
           {isHome ? (
             <a href="#hero" className="nav-logo-premium" aria-label="Neoriz Solutions Home">
-              <img src={logo} alt="Neoriz Solutions" />
+              <img src={isDark ? logoDark : logo} alt="Neoriz Solutions" />
             </a>
           ) : (
             <Link to="/" className="nav-logo-premium" aria-label="Neoriz Solutions Home">
-              <img src={logo} alt="Neoriz Solutions" />
+              <img src={isDark ? logoDark : logo} alt="Neoriz Solutions" />
             </Link>
           )}
 

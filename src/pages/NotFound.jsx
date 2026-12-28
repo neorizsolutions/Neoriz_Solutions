@@ -26,7 +26,7 @@ export default function NotFound() {
           alignItems: "center",
           justifyContent: "center",
           minHeight: "100vh",
-          background: "var(--nr-soft-white)",
+          background: "var(--nr-surface-alt, var(--nr-soft-white))",
           color: "var(--nr-black)",
           padding: "40px",
           textAlign: "center"
@@ -54,14 +54,14 @@ export default function NotFound() {
               letterSpacing: "-0.04em",
               lineHeight: "1.05",
               marginBottom: "24px",
-              color: "var(--nr-deep-navy)"
+              color: "var(--nr-heading-color, var(--nr-deep-navy))"
             }}
           >
             Page Not Found.
           </h1>
           <p
             style={{
-              color: "var(--nr-medium-gray)",
+              color: "var(--nr-text-muted, var(--nr-medium-gray))",
               fontSize: "1.25rem",
               lineHeight: "1.6",
               marginBottom: "40px"

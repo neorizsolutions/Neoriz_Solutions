@@ -52,19 +52,19 @@ export default function AboutPage() {
         </section>
 
         {/* 2. The NEORIZ Perspective */}
-        <section style={{ background: "var(--nr-white)", padding: "80px 0" }}>
+        <section style={{ background: "var(--nr-surface, var(--nr-white))", padding: "80px 0" }}>
           <div className="container">
             <div className="grid-system grid-2-col">
               <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-                <h2 style={{ fontSize: "clamp(2rem, 3vw, 2.5rem)", fontWeight: 700, color: "var(--nr-deep-navy)", lineHeight: 1.2, letterSpacing: "-0.02em" }}>
+                <h2 style={{ fontSize: "clamp(2rem, 3vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", lineHeight: 1.2, letterSpacing: "-0.02em" }}>
                   Technology should not exist just for appearance.
                 </h2>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}>
-                <p style={{ fontSize: "1.25rem", color: "var(--nr-medium-gray)", lineHeight: 1.6, marginBottom: "24px" }}>
+                <p style={{ fontSize: "1.25rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.6, marginBottom: "24px" }}>
                   It must solve real problems, simplify operations, and support growth. At Neoriz Solutions, we believe in creating digital experiences that create measurable business value.
                 </p>
-                <p style={{ fontSize: "1.125rem", color: "var(--nr-medium-gray)", lineHeight: 1.6 }}>
+                <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.6 }}>
                   Our approach combines deep technical engineering with premium aesthetic design to deliver scalable, intelligent digital systems.
                 </p>
               </motion.div>
@@ -73,7 +73,7 @@ export default function AboutPage() {
         </section>
 
         {/* 3. Built Around Real Problems */}
-        <section style={{ background: "var(--nr-deep-navy)", color: "var(--nr-white)", overflow: "hidden", padding: "80px 0" }}>
+        <section style={{ background: "var(--nr-dark-section, var(--nr-deep-navy))", color: "var(--nr-white)", overflow: "hidden", padding: "80px 0" }}>
           <div className="container" style={{ position: "relative" }}>
             <div style={{ position: "absolute", top: 0, right: "-10%", width: "40vw", height: "40vw", border: "1px solid rgba(255,255,255,0.05)", borderRadius: "50%", opacity: 0.5 }}></div>
             
@@ -112,10 +112,10 @@ export default function AboutPage() {
         </section>
 
         {/* 4. Company Values */}
-        <section style={{ background: "var(--nr-soft-white)", padding: "80px 0" }}>
+        <section style={{ background: "var(--nr-surface-alt, var(--nr-soft-white))", padding: "80px 0" }}>
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
-              <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 4vw, 3.5rem)", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em" }}>
+              <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 4vw, 3.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em" }}>
                 Our Principles.
               </h2>
             </div>
@@ -129,12 +129,12 @@ export default function AboutPage() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   className="value-card"
-                  style={{ display: "flex", flexWrap: "wrap", gap: "24px", alignItems: "baseline", padding: "40px", background: "var(--nr-white)", borderRadius: "16px", border: "1px solid var(--nr-light-gray)" }}
+                  style={{ display: "flex", flexWrap: "wrap", gap: "24px", alignItems: "baseline", padding: "40px", background: "var(--nr-surface, var(--nr-white))", borderRadius: "16px", border: "1px solid var(--nr-border-color, var(--nr-light-gray))" }}
                 >
                   <div style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--nr-blue)" }}>{val.id}</div>
                   <div style={{ flex: "1 1 250px" }}>
-                    <h3 style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--nr-deep-navy)", marginBottom: "12px" }}>{val.title}</h3>
-                    <p style={{ fontSize: "1.125rem", color: "var(--nr-medium-gray)", lineHeight: 1.6, margin: 0 }}>{val.desc}</p>
+                    <h3 style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "12px" }}>{val.title}</h3>
+                    <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.6, margin: 0 }}>{val.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -142,9 +142,9 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section style={{ background: "var(--nr-white)", textAlign: "center", padding: "80px 0" }}>
+        <section style={{ background: "var(--nr-surface, var(--nr-white))", textAlign: "center", padding: "80px 0" }}>
           <div className="container">
-            <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 4vw, 3.5rem)", fontWeight: 700, color: "var(--nr-deep-navy)", marginBottom: "36px", letterSpacing: "-0.03em" }}>
+            <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 4vw, 3.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "36px", letterSpacing: "-0.03em" }}>
               Ready to elevate your digital presence?
             </h2>
             <Link to="/contact" className="btn-primary-white">

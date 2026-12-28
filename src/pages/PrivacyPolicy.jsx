@@ -24,18 +24,18 @@ export default function PrivacyPolicy() {
       <Navbar onToggleMenu={() => setIsMenuOpen(!isMenuOpen)} isMenuOpen={isMenuOpen} />
       <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
-      <main style={{ paddingTop: "100px", background: "var(--nr-white)", minHeight: "100vh" }}>
+      <main style={{ paddingTop: "100px", background: "var(--nr-surface, var(--nr-white))", minHeight: "100vh" }}>
         
         {/* Header Hero */}
-        <section className="bg-grid-pattern bg-radial-gradient" style={{ padding: "40px 0 40px 0", borderBottom: "1px solid var(--nr-light-gray)" }}>
+        <section className="bg-grid-pattern bg-radial-gradient" style={{ padding: "40px 0 40px 0", borderBottom: "1px solid var(--nr-border-color, var(--nr-light-gray))" }}>
           <div className="container" style={{ maxWidth: "860px" }}>
             <div style={{ color: "var(--nr-blue)", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "16px", fontSize: "0.8125rem" }}>
               Legal Documentation
             </div>
-            <h1 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 5vw, 3.75rem)", fontWeight: 700, color: "var(--nr-deep-navy)", lineHeight: 1.1, letterSpacing: "-0.03em", marginBottom: "20px" }}>
+            <h1 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 5vw, 3.75rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", lineHeight: 1.1, letterSpacing: "-0.03em", marginBottom: "20px" }}>
               Privacy Policy
             </h1>
-            <p style={{ color: "var(--nr-medium-gray)", fontSize: "1rem", lineHeight: 1.6, margin: 0 }}>
+            <p style={{ color: "var(--nr-text-muted, var(--nr-medium-gray))", fontSize: "1rem", lineHeight: 1.6, margin: 0 }}>
               Last Updated: October 16, 2026 &bull; Effective Date: October 16, 2026
             </p>
           </div>
@@ -44,16 +44,16 @@ export default function PrivacyPolicy() {
         {/* Content Document */}
         <section style={{ padding: "60px 0 96px 0" }}>
           <div className="container" style={{ maxWidth: "860px" }}>
-            <div className="legal-article" style={{ color: "var(--nr-dark-navy)", fontSize: "1.0625rem", lineHeight: 1.8 }}>
+            <div className="legal-article" style={{ color: "var(--nr-text-color, var(--nr-dark-navy))", fontSize: "1.0625rem", lineHeight: 1.8 }}>
               
-              <div style={{ background: "var(--nr-soft-white)", border: "1px solid var(--nr-light-gray)", borderRadius: "16px", padding: "28px 32px", marginBottom: "48px" }}>
-                <p style={{ margin: 0, color: "var(--nr-medium-gray)", fontSize: "1rem", lineHeight: 1.7 }}>
+              <div style={{ background: "var(--nr-surface-alt, var(--nr-soft-white))", border: "1px solid var(--nr-border-color, var(--nr-light-gray))", borderRadius: "16px", padding: "28px 32px", marginBottom: "48px" }}>
+                <p style={{ margin: 0, color: "var(--nr-text-muted, var(--nr-medium-gray))", fontSize: "1rem", lineHeight: 1.7 }}>
                   <strong>Summary:</strong> At Neoriz Solutions, we respect your privacy and handle all communications with strict confidentiality. This policy outlines how information submitted through our website and project enquiry channels is collected, processed, and safeguarded.
                 </p>
               </div>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   1. Introduction & Scope
                 </h2>
                 <p style={{ marginBottom: "16px" }}>
@@ -65,7 +65,7 @@ export default function PrivacyPolicy() {
               </section>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   2. Information We Collect
                 </h2>
                 <p style={{ marginBottom: "16px" }}>
@@ -86,13 +86,13 @@ export default function PrivacyPolicy() {
                     <a href="/applicant-privacy-notice" style={{ color: "var(--nr-blue)", textDecoration: "underline" }}>Applicant Privacy Notice</a>.
                   </li>
                 </ul>
-                <p style={{ margin: 0, color: "var(--nr-medium-gray)", fontSize: "0.9375rem" }}>
+                <p style={{ margin: 0, color: "var(--nr-text-muted, var(--nr-medium-gray))", fontSize: "0.9375rem" }}>
                   <em>Note: Our website does not require public user account registration, password creation, or online consumer payment processing.</em>
                 </p>
               </section>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   3. How We Use Submitted Information
                 </h2>
                 <p style={{ marginBottom: "16px" }}>
@@ -107,7 +107,7 @@ export default function PrivacyPolicy() {
               </section>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   4. Third-Party Service Providers
                 </h2>
                 <p style={{ marginBottom: "16px" }}>
@@ -124,7 +124,7 @@ export default function PrivacyPolicy() {
               </section>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   5. Data Retention & Security Practices
                 </h2>
                 <p style={{ marginBottom: "16px" }}>
@@ -136,7 +136,7 @@ export default function PrivacyPolicy() {
               </section>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   6. Your Privacy Rights
                 </h2>
                 <p style={{ marginBottom: "16px" }}>
@@ -150,7 +150,7 @@ export default function PrivacyPolicy() {
               </section>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   7. Policy Updates
                 </h2>
                 <p style={{ margin: 0 }}>
@@ -158,19 +158,19 @@ export default function PrivacyPolicy() {
                 </p>
               </section>
 
-              <section style={{ borderTop: "1px solid var(--nr-light-gray)", paddingTop: "40px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+              <section style={{ borderTop: "1px solid var(--nr-border-color, var(--nr-light-gray))", paddingTop: "40px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   8. Contact Information
                 </h2>
                 <p style={{ marginBottom: "16px" }}>
                   For questions concerning this Privacy Policy, our data handling practices, or to exercise applicable privacy rights, please reach out directly:
                 </p>
-                <div style={{ background: "var(--nr-soft-white)", border: "1px solid var(--nr-light-gray)", borderRadius: "12px", padding: "20px 24px" }}>
-                  <p style={{ margin: "0 0 8px 0", fontWeight: 700, color: "var(--nr-deep-navy)" }}>Neoriz Solutions</p>
-                  <p style={{ margin: "0 0 8px 0", color: "var(--nr-medium-gray)" }}>
+                <div style={{ background: "var(--nr-surface-alt, var(--nr-soft-white))", border: "1px solid var(--nr-border-color, var(--nr-light-gray))", borderRadius: "12px", padding: "20px 24px" }}>
+                  <p style={{ margin: "0 0 8px 0", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>Neoriz Solutions</p>
+                  <p style={{ margin: "0 0 8px 0", color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
                     Email: <a href="mailto:hello@neorizsolutions.com" style={{ color: "var(--nr-blue)", fontWeight: 600 }}>hello@neorizsolutions.com</a>
                   </p>
-                  <p style={{ margin: 0, color: "var(--nr-medium-gray)" }}>
+                  <p style={{ margin: 0, color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
                     Location: Kochi Infopark, Kerala, India
                   </p>
                 </div>

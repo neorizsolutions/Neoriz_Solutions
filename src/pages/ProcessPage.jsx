@@ -36,7 +36,7 @@ export default function ProcessPage() {
       <Navbar onToggleMenu={() => setIsMenuOpen(!isMenuOpen)} isMenuOpen={isMenuOpen} />
       <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
-      <main style={{ paddingTop: "100px", background: "var(--nr-white)" }}>
+      <main style={{ paddingTop: "100px", background: "var(--nr-surface, var(--nr-white))" }}>
         
         {/* Process Hero */}
         <section className="bg-grid-pattern bg-radial-gradient" style={{ padding: "40px 0 60px 0" }}>
@@ -45,10 +45,10 @@ export default function ProcessPage() {
               <div style={{ color: "var(--nr-blue)", fontWeight: 600, letterSpacing: "0.25em", textTransform: "uppercase", marginBottom: "24px", fontSize: "0.8125rem" }}>
                 Our Methodology
               </div>
-              <h1 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(3.5rem, 6vw, 5rem)", fontWeight: 700, color: "var(--nr-deep-navy)", lineHeight: 1.1, letterSpacing: "-0.04em", marginBottom: "32px" }}>
+              <h1 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(3.5rem, 6vw, 5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", lineHeight: 1.1, letterSpacing: "-0.04em", marginBottom: "32px" }}>
                 How we move from problem to solution.
               </h1>
-              <p style={{ fontSize: "1.25rem", color: "var(--nr-medium-gray)", lineHeight: 1.6, letterSpacing: "0.01em" }}>
+              <p style={{ fontSize: "1.25rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.6, letterSpacing: "0.01em" }}>
                 Our process is designed to eliminate ambiguity. We combine strategic clarity with rigorous technical execution to build platforms that scale.
               </p>
             </motion.div>
@@ -77,7 +77,7 @@ export default function ProcessPage() {
                     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "50px", flexShrink: 0 }}>
                       <div style={{ 
                         width: "48px", height: "48px", borderRadius: "50%", 
-                        background: "var(--nr-deep-navy)", color: "var(--nr-white)",
+                        background: "var(--nr-dark-section, var(--nr-deep-navy))", color: "var(--nr-white)",
                         display: "flex", alignItems: "center", justifyContent: "center",
                         fontWeight: 700, fontSize: "1.125rem",
                         boxShadow: "0 0 0 10px var(--nr-white)"
@@ -88,13 +88,13 @@ export default function ProcessPage() {
                     
                     {/* Content */}
                     <div style={{ paddingTop: "8px" }}>
-                      <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3vw, 2.5rem)", fontWeight: 700, color: "var(--nr-deep-navy)", marginBottom: "16px", lineHeight: 1.1, letterSpacing: "-0.03em" }}>
+                      <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "16px", lineHeight: 1.1, letterSpacing: "-0.03em" }}>
                         {step.title}
                       </h2>
                       <h3 style={{ fontSize: "1.25rem", color: "var(--nr-teal)", marginBottom: "16px", fontWeight: 600 }}>
                         {step.subtitle}
                       </h3>
-                      <p style={{ fontSize: "1.125rem", color: "var(--nr-medium-gray)", lineHeight: 1.6 }}>
+                      <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.6 }}>
                         {step.desc}
                       </p>
                     </div>
@@ -107,9 +107,9 @@ export default function ProcessPage() {
         </section>
 
         {/* Cross-Page CTA */}
-        <section style={{ padding: "80px 0", background: "var(--nr-soft-white)", textAlign: "center" }}>
+        <section style={{ padding: "80px 0", background: "var(--nr-surface-alt, var(--nr-soft-white))", textAlign: "center" }}>
           <div className="container">
-            <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 4vw, 3.5rem)", fontWeight: 700, color: "var(--nr-deep-navy)", marginBottom: "36px", letterSpacing: "-0.03em" }}>
+            <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 4vw, 3.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "36px", letterSpacing: "-0.03em" }}>
               See the results of our process.
             </h2>
             <MagneticButton>

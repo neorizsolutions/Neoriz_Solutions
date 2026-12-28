@@ -24,18 +24,18 @@ export default function TermsOfUse() {
       <Navbar onToggleMenu={() => setIsMenuOpen(!isMenuOpen)} isMenuOpen={isMenuOpen} />
       <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
-      <main style={{ paddingTop: "100px", background: "var(--nr-white)", minHeight: "100vh" }}>
+      <main style={{ paddingTop: "100px", background: "var(--nr-surface, var(--nr-white))", minHeight: "100vh" }}>
         
         {/* Header Hero */}
-        <section className="bg-grid-pattern bg-radial-gradient" style={{ padding: "40px 0 40px 0", borderBottom: "1px solid var(--nr-light-gray)" }}>
+        <section className="bg-grid-pattern bg-radial-gradient" style={{ padding: "40px 0 40px 0", borderBottom: "1px solid var(--nr-border-color, var(--nr-light-gray))" }}>
           <div className="container" style={{ maxWidth: "860px" }}>
             <div style={{ color: "var(--nr-blue)", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "16px", fontSize: "0.8125rem" }}>
               Legal Documentation
             </div>
-            <h1 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 5vw, 3.75rem)", fontWeight: 700, color: "var(--nr-deep-navy)", lineHeight: 1.1, letterSpacing: "-0.03em", marginBottom: "20px" }}>
+            <h1 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 5vw, 3.75rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", lineHeight: 1.1, letterSpacing: "-0.03em", marginBottom: "20px" }}>
               Terms of Use
             </h1>
-            <p style={{ color: "var(--nr-medium-gray)", fontSize: "1rem", lineHeight: 1.6, margin: 0 }}>
+            <p style={{ color: "var(--nr-text-muted, var(--nr-medium-gray))", fontSize: "1rem", lineHeight: 1.6, margin: 0 }}>
               Last Updated: October 16, 2026 &bull; Effective Date: October 16, 2026
             </p>
           </div>
@@ -44,16 +44,16 @@ export default function TermsOfUse() {
         {/* Content Document */}
         <section style={{ padding: "60px 0 96px 0" }}>
           <div className="container" style={{ maxWidth: "860px" }}>
-            <div className="legal-article" style={{ color: "var(--nr-dark-navy)", fontSize: "1.0625rem", lineHeight: 1.8 }}>
+            <div className="legal-article" style={{ color: "var(--nr-text-color, var(--nr-dark-navy))", fontSize: "1.0625rem", lineHeight: 1.8 }}>
               
-              <div style={{ background: "var(--nr-soft-white)", border: "1px solid var(--nr-light-gray)", borderRadius: "16px", padding: "28px 32px", marginBottom: "48px" }}>
-                <p style={{ margin: 0, color: "var(--nr-medium-gray)", fontSize: "1rem", lineHeight: 1.7 }}>
+              <div style={{ background: "var(--nr-surface-alt, var(--nr-soft-white))", border: "1px solid var(--nr-border-color, var(--nr-light-gray))", borderRadius: "16px", padding: "28px 32px", marginBottom: "48px" }}>
+                <p style={{ margin: 0, color: "var(--nr-text-muted, var(--nr-medium-gray))", fontSize: "1rem", lineHeight: 1.7 }}>
                   <strong>Important Notice:</strong> These Terms of Use govern your browsing and informational access to the Neoriz Solutions website. Formal software engineering, design consulting, or development contracts are governed by independent, bilateral client service agreements.
                 </p>
               </div>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   1. Acceptance of Terms
                 </h2>
                 <p style={{ marginBottom: "16px" }}>
@@ -65,7 +65,7 @@ export default function TermsOfUse() {
               </section>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   2. Permitted Use of the Website
                 </h2>
                 <p style={{ marginBottom: "16px" }}>
@@ -80,7 +80,7 @@ export default function TermsOfUse() {
               </section>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   3. Intellectual Property & Brand Assets
                 </h2>
                 <p style={{ marginBottom: "16px" }}>
@@ -92,7 +92,7 @@ export default function TermsOfUse() {
               </section>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   4. Project Inquiries & Service Engagements
                 </h2>
                 <p style={{ marginBottom: "16px" }}>
@@ -104,7 +104,7 @@ export default function TermsOfUse() {
               </section>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   5. Accuracy of Information & External Links
                 </h2>
                 <p style={{ marginBottom: "16px" }}>
@@ -116,7 +116,7 @@ export default function TermsOfUse() {
               </section>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   6. Limitation of Liability
                 </h2>
                 <p style={{ margin: 0 }}>
@@ -125,7 +125,7 @@ export default function TermsOfUse() {
               </section>
 
               <section style={{ marginBottom: "48px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   7. Governing Law & Dispute Resolution
                 </h2>
                 <p style={{ margin: 0 }}>
@@ -133,19 +133,19 @@ export default function TermsOfUse() {
                 </p>
               </section>
 
-              <section style={{ borderTop: "1px solid var(--nr-light-gray)", paddingTop: "40px" }}>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-deep-navy)", letterSpacing: "-0.02em", marginBottom: "18px" }}>
+              <section style={{ borderTop: "1px solid var(--nr-border-color, var(--nr-light-gray))", paddingTop: "40px" }}>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.75rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.02em", marginBottom: "18px" }}>
                   8. Contact & Legal Notices
                 </h2>
                 <p style={{ marginBottom: "16px" }}>
                   For inquiries or official legal notices regarding these Terms of Use, please contact:
                 </p>
-                <div style={{ background: "var(--nr-soft-white)", border: "1px solid var(--nr-light-gray)", borderRadius: "12px", padding: "20px 24px" }}>
-                  <p style={{ margin: "0 0 8px 0", fontWeight: 700, color: "var(--nr-deep-navy)" }}>Neoriz Solutions</p>
-                  <p style={{ margin: "0 0 8px 0", color: "var(--nr-medium-gray)" }}>
+                <div style={{ background: "var(--nr-surface-alt, var(--nr-soft-white))", border: "1px solid var(--nr-border-color, var(--nr-light-gray))", borderRadius: "12px", padding: "20px 24px" }}>
+                  <p style={{ margin: "0 0 8px 0", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>Neoriz Solutions</p>
+                  <p style={{ margin: "0 0 8px 0", color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
                     Email: <a href="mailto:hello@neorizsolutions.com" style={{ color: "var(--nr-blue)", fontWeight: 600 }}>hello@neorizsolutions.com</a>
                   </p>
-                  <p style={{ margin: 0, color: "var(--nr-medium-gray)" }}>
+                  <p style={{ margin: 0, color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
                     Location: Kochi Infopark, Kerala, India
                   </p>
                 </div>

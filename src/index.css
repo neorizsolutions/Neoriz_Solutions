@@ -4241,10 +4241,6 @@ h6 {
   border-bottom-color: var(--nr-border-strong);
 }
 
-[data-theme="dark"] .nav-logo-premium img {
-  filter: brightness(0) invert(1);
-}
-
 [data-theme="dark"] .nav-link-premium {
   color: var(--nr-text-color);
 }
@@ -4336,16 +4332,50 @@ h6 {
 [data-theme="dark"] .nr-showcase-section,
 [data-theme="dark"] .about {
   background: var(--nr-surface-alt) !important;
+  border-color: var(--nr-border-color) !important;
+}
+
+[data-theme="dark"] .marquee-item,
+[data-theme="dark"] .premium-text {
+  color: var(--nr-heading-color);
 }
 
 [data-theme="dark"] .services-main-title,
 [data-theme="dark"] .section-title,
-[data-theme="dark"] .vision-mission-title {
+[data-theme="dark"] .vision-mission-title,
+[data-theme="dark"] .about-statement,
+[data-theme="dark"] .about-statement-minimal,
+[data-theme="dark"] .pathway-title,
+[data-theme="dark"] .process-title-minimal,
+[data-theme="dark"] .nr-showcase-main-title,
+[data-theme="dark"] .nav-services-dropdown-title {
   color: var(--nr-heading-color);
 }
 
-[data-theme="dark"] .section-description {
+[data-theme="dark"] .section-description,
+[data-theme="dark"] .about-supporting-text,
+[data-theme="dark"] .about-desc-minimal,
+[data-theme="dark"] .pathway-desc,
+[data-theme="dark"] .process-text-minimal,
+[data-theme="dark"] .nr-showcase-main-subtitle {
   color: var(--nr-text-muted);
+}
+
+[data-theme="dark"] .legal-article,
+[data-theme="dark"] .legal-article p,
+[data-theme="dark"] .legal-article li {
+  color: var(--nr-text-color);
+}
+
+[data-theme="dark"] .legal-article h2,
+[data-theme="dark"] .legal-article h3,
+[data-theme="dark"] .legal-article strong {
+  color: var(--nr-heading-color);
+}
+
+[data-theme="dark"] .btn-contact-final {
+  background: var(--nr-heading-color);
+  color: var(--nr-surface);
 }
 
 [data-theme="dark"] .nr-service-card {
@@ -4402,20 +4432,38 @@ h6 {
 }
 
 [data-theme="dark"] .nr-card-title-link,
-[data-theme="dark"] .nr-showcase-title {
+[data-theme="dark"] .nr-card-action-link,
+[data-theme="dark"] .nr-showcase-title,
+[data-theme="dark"] .nr-video-work-section .nr-showcase-project-title,
+[data-theme="dark"] .nr-video-work-section .nr-showcase-project-title a,
+[data-theme="dark"] .nr-video-work-section .nr-showcase-cta-secondary,
+[data-theme="dark"] .nr-video-work-section .nr-showcase-nav-btn:hover {
   color: var(--nr-heading-color);
 }
 
 [data-theme="dark"] .nr-card-description,
-[data-theme="dark"] .nr-showcase-desc {
+[data-theme="dark"] .nr-showcase-desc,
+[data-theme="dark"] .nr-video-work-section .nr-showcase-meta-industry,
+[data-theme="dark"] .nr-video-work-section .nr-showcase-project-desc {
   color: var(--nr-text-muted);
 }
 
 [data-theme="dark"] .nr-card-badge,
+[data-theme="dark"] .nr-card-tag,
 [data-theme="dark"] .nr-video-work-section .nr-showcase-tech-tag {
   background: rgba(255, 255, 255, 0.06);
   color: var(--nr-text-color);
   border-color: var(--nr-border-color);
+}
+
+[data-theme="dark"] .nr-card-category {
+  color: var(--nr-text-muted);
+}
+
+[data-theme="dark"] .nr-card-live-link {
+  color: #93C5FD;
+  background: rgba(40, 88, 240, 0.16);
+  border-color: rgba(147, 197, 253, 0.28);
 }
 
 [data-theme="dark"] .nr-showcase-nav-btn {
@@ -4436,6 +4484,24 @@ h6 {
 [data-theme="dark"] .bg-grid-pattern {
   background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.site-square-grid-bg {
+  position: fixed;
+  inset: -56px;
+  pointer-events: none;
+  z-index: 5;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: heroGridDrift 18s linear infinite;
+}
+
+[data-theme="dark"] .site-square-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
 /* ============================================

@@ -41,10 +41,10 @@ export default function CaseStudy() {
       <Navbar onToggleMenu={() => setIsMenuOpen(!isMenuOpen)} isMenuOpen={isMenuOpen} />
       <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
-      <main style={{ paddingTop: "100px", background: "var(--nr-white)", minHeight: "100vh" }}>
+      <main style={{ paddingTop: "100px", background: "var(--nr-surface, var(--nr-white))", minHeight: "100vh" }}>
         
         {/* 1. Project Hero Header */}
-        <section style={{ padding: "40px 0 48px 0", background: "var(--nr-soft-white)", borderBottom: "1px solid var(--nr-light-gray)" }}>
+        <section style={{ padding: "40px 0 48px 0", background: "var(--nr-surface-alt, var(--nr-soft-white))", borderBottom: "1px solid var(--nr-border-color, var(--nr-light-gray))" }}>
           <div className="container">
             <Link 
               to="/work" 
@@ -52,7 +52,7 @@ export default function CaseStudy() {
                 display: "inline-flex", 
                 alignItems: "center", 
                 gap: "8px", 
-                color: "var(--nr-medium-gray)", 
+                color: "var(--nr-text-muted, var(--nr-medium-gray))", 
                 textDecoration: "none", 
                 marginBottom: "24px", 
                 fontSize: "0.875rem", 
@@ -70,16 +70,16 @@ export default function CaseStudy() {
                   {project.category}
                 </span>
                 <span style={{ width: "24px", height: "1px", background: "var(--nr-light-gray)" }} />
-                <span style={{ fontSize: "0.875rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--nr-medium-gray)", fontWeight: 600 }}>
+                <span style={{ fontSize: "0.875rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--nr-text-muted, var(--nr-medium-gray))", fontWeight: 600 }}>
                   {project.industry}
                 </span>
               </div>
 
-              <h1 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(3rem, 6vw, 5.25rem)", fontWeight: 700, color: "var(--nr-deep-navy)", lineHeight: 1.05, letterSpacing: "-0.035em", marginBottom: "28px" }}>
+              <h1 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(3rem, 6vw, 5.25rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", lineHeight: 1.05, letterSpacing: "-0.035em", marginBottom: "28px" }}>
                 {project.name}
               </h1>
 
-              <p style={{ fontSize: "clamp(1.125rem, 2vw, 1.375rem)", color: "var(--nr-medium-gray)", lineHeight: 1.6, maxWidth: "780px", marginBottom: "40px" }}>
+              <p style={{ fontSize: "clamp(1.125rem, 2vw, 1.375rem)", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.6, maxWidth: "780px", marginBottom: "40px" }}>
                 {project.tagline || project.description}
               </p>
 
@@ -107,7 +107,7 @@ export default function CaseStudy() {
         {project.image && (
           <section style={{ padding: "60px 0 80px 0" }}>
             <div className="container">
-              <div className="nr-project-media-container" style={{ borderRadius: "24px", overflow: "hidden", background: "var(--nr-light-gray)", border: "1px solid var(--nr-light-gray)", boxShadow: "0 20px 50px rgba(0,0,0,0.06)", position: "relative" }}>
+              <div className="nr-project-media-container" style={{ borderRadius: "24px", overflow: "hidden", background: "var(--nr-light-gray)", border: "1px solid var(--nr-border-color, var(--nr-light-gray))", boxShadow: "0 20px 50px rgba(0,0,0,0.06)", position: "relative" }}>
                 <PortfolioImage
                   src={project.image} 
                   alt={`${project.name} primary interface screenshot`} 
@@ -135,7 +135,7 @@ export default function CaseStudy() {
                       borderRadius: "20px", 
                       overflow: "hidden", 
                       background: "var(--nr-light-gray)", 
-                      border: "1px solid var(--nr-light-gray)", 
+                      border: "1px solid var(--nr-border-color, var(--nr-light-gray))", 
                       boxShadow: "0 10px 30px rgba(0,0,0,0.04)",
                       position: "relative"
                     }}
@@ -158,12 +158,12 @@ export default function CaseStudy() {
         {/* 3. Project Metadata Bar */}
         <section style={{ paddingBottom: "80px" }}>
           <div className="container">
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "48px", borderTop: "1px solid var(--nr-light-gray)", borderBottom: "1px solid var(--nr-light-gray)", padding: "40px 0" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "48px", borderTop: "1px solid var(--nr-border-color, var(--nr-light-gray))", borderBottom: "1px solid var(--nr-border-color, var(--nr-light-gray))", padding: "40px 0" }}>
               <div style={{ flex: "1 1 200px" }}>
                 <div style={{ fontSize: "0.8125rem", color: "var(--nr-blue)", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 700, marginBottom: "8px" }}>
                   Classification
                 </div>
-                <div style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--nr-deep-navy)" }}>
+                <div style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>
                   {project.category}
                 </div>
               </div>
@@ -172,7 +172,7 @@ export default function CaseStudy() {
                 <div style={{ fontSize: "0.8125rem", color: "var(--nr-blue)", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 700, marginBottom: "8px" }}>
                   Industry
                 </div>
-                <div style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--nr-deep-navy)" }}>
+                <div style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>
                   {project.industry}
                 </div>
               </div>
@@ -184,7 +184,7 @@ export default function CaseStudy() {
                   </div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                     {project.techStack.map((tech) => (
-                      <span key={tech} style={{ padding: "6px 14px", background: "var(--nr-soft-white)", border: "1px solid var(--nr-light-gray)", borderRadius: "100px", fontSize: "0.875rem", color: "var(--nr-deep-navy)", fontWeight: 600 }}>
+                      <span key={tech} style={{ padding: "6px 14px", background: "var(--nr-surface-alt, var(--nr-soft-white))", border: "1px solid var(--nr-border-color, var(--nr-light-gray))", borderRadius: "100px", fontSize: "0.875rem", color: "var(--nr-heading-color, var(--nr-deep-navy))", fontWeight: 600 }}>
                         {tech}
                       </span>
                     ))}
@@ -207,10 +207,10 @@ export default function CaseStudy() {
                     01 — Context
                   </div>
                   <div>
-                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-deep-navy)", marginBottom: "20px", letterSpacing: "-0.02em" }}>
+                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "20px", letterSpacing: "-0.02em" }}>
                       The Overview
                     </h2>
-                    <p style={{ fontSize: "1.25rem", color: "var(--nr-medium-gray)", lineHeight: 1.7, margin: 0 }}>
+                    <p style={{ fontSize: "1.25rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, margin: 0 }}>
                       {project.overview}
                     </p>
                   </div>
@@ -224,13 +224,13 @@ export default function CaseStudy() {
                     02 — Challenge
                   </div>
                   <div>
-                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-deep-navy)", marginBottom: "20px", letterSpacing: "-0.02em" }}>
+                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "20px", letterSpacing: "-0.02em" }}>
                       The Requirements
                     </h2>
-                    <p style={{ fontSize: "1.125rem", color: "var(--nr-medium-gray)", lineHeight: 1.7, marginBottom: "20px" }}>
+                    <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, marginBottom: "20px" }}>
                       <strong>Business Requirement:</strong> {project.challenge.requirements}
                     </p>
-                    <p style={{ fontSize: "1.125rem", color: "var(--nr-medium-gray)", lineHeight: 1.7, margin: 0 }}>
+                    <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, margin: 0 }}>
                       <strong>Core Problem:</strong> {project.challenge.businessProblem}
                     </p>
                   </div>
@@ -244,13 +244,13 @@ export default function CaseStudy() {
                     03 — Strategy
                   </div>
                   <div>
-                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-deep-navy)", marginBottom: "20px", letterSpacing: "-0.02em" }}>
+                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "20px", letterSpacing: "-0.02em" }}>
                       The Solution
                     </h2>
-                    <p style={{ fontSize: "1.125rem", color: "var(--nr-medium-gray)", lineHeight: 1.7, marginBottom: "20px" }}>
+                    <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, marginBottom: "20px" }}>
                       {project.strategy.uxPlanning}
                     </p>
-                    <p style={{ fontSize: "1.125rem", color: "var(--nr-medium-gray)", lineHeight: 1.7, margin: 0 }}>
+                    <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, margin: 0 }}>
                       {project.strategy.designDecisions}
                     </p>
                   </div>
@@ -264,16 +264,16 @@ export default function CaseStudy() {
                     04 — Features
                   </div>
                   <div>
-                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-deep-navy)", marginBottom: "28px", letterSpacing: "-0.02em" }}>
+                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "28px", letterSpacing: "-0.02em" }}>
                       Core Capabilities
                     </h2>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "28px" }}>
                       {project.features.map((feat, fIdx) => (
-                        <div key={fIdx} style={{ background: "var(--nr-soft-white)", padding: "28px", borderRadius: "16px", border: "1px solid var(--nr-light-gray)" }}>
-                          <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--nr-deep-navy)", marginBottom: "12px" }}>
+                        <div key={fIdx} style={{ background: "var(--nr-surface-alt, var(--nr-soft-white))", padding: "28px", borderRadius: "16px", border: "1px solid var(--nr-border-color, var(--nr-light-gray))" }}>
+                          <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "12px" }}>
                             {feat.title}
                           </h3>
-                          <p style={{ fontSize: "1rem", color: "var(--nr-medium-gray)", lineHeight: 1.6, margin: 0 }}>
+                          <p style={{ fontSize: "1rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.6, margin: 0 }}>
                             {feat.desc}
                           </p>
                         </div>
@@ -290,15 +290,15 @@ export default function CaseStudy() {
                     05 — Objectives
                   </div>
                   <div>
-                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-deep-navy)", marginBottom: "16px", letterSpacing: "-0.02em" }}>
+                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "16px", letterSpacing: "-0.02em" }}>
                       {project.intendedOutcomes.title}
                     </h2>
-                    <p style={{ fontSize: "1.125rem", color: "var(--nr-medium-gray)", lineHeight: 1.6, marginBottom: "28px" }}>
+                    <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.6, marginBottom: "28px" }}>
                       {project.intendedOutcomes.description}
                     </p>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "24px" }}>
                       {project.intendedOutcomes.points.map((pt, pIdx) => (
-                        <div key={pIdx} style={{ background: "var(--nr-deep-navy)", color: "var(--nr-white)", padding: "28px", borderRadius: "16px" }}>
+                        <div key={pIdx} style={{ background: "var(--nr-dark-section, var(--nr-deep-navy))", color: "var(--nr-white)", padding: "28px", borderRadius: "16px" }}>
                           <h3 style={{ fontSize: "1.125rem", fontWeight: 700, color: "var(--nr-teal)", marginBottom: "10px" }}>
                             {pt.title}
                           </h3>
@@ -323,7 +323,7 @@ export default function CaseStudy() {
         <RelatedProjects currentProject={project} allProjects={projectsData} />
 
         {/* 7. Closing CTA */}
-        <section style={{ padding: "100px 0", background: "var(--nr-deep-navy)", color: "var(--nr-white)", textAlign: "center" }}>
+        <section style={{ padding: "100px 0", background: "var(--nr-dark-section, var(--nr-deep-navy))", color: "var(--nr-white)", textAlign: "center" }}>
           <div className="container">
             <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, marginBottom: "20px", letterSpacing: "-0.02em" }}>
               Interested in a similar deployment?
