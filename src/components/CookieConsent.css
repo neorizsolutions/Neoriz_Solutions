@@ -137,7 +137,7 @@
 }
 
 .nr-cookie-btn-save {
-  background: var(--nr-deep-navy);
+  background: var(--nr-dark-section, #09090B);
   color: #FFFFFF;
   border: 1.5px solid var(--nr-deep-navy);
 }

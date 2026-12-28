@@ -12,6 +12,7 @@ export default function Navbar({ onToggleMenu, isMenuOpen }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const closeTimerRef = useRef(null);
   const location = useLocation();
   const [prevPath, setPrevPath] = useState(location.pathname + location.hash);
   const navigate = useNavigate();
@@ -51,6 +52,28 @@ export default function Navbar({ onToggleMenu, isMenuOpen }) {
       window.removeEventListener("keydown", handleEscape);
     };
   }, [servicesOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
+  const openServicesMenu = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setServicesOpen(true);
+  };
+
+  const scheduleCloseServicesMenu = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setServicesOpen(false);
+      closeTimerRef.current = null;
+    }, 180);
+  };
 
   const handleServiceSelect = (slug) => {
     setServicesOpen(false);
@@ -153,8 +176,8 @@ export default function Navbar({ onToggleMenu, isMenuOpen }) {
             <div
               className="nav-dropdown-wrapper"
               ref={dropdownRef}
-              onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
+              onMouseEnter={openServicesMenu}
+              onMouseLeave={scheduleCloseServicesMenu}
             >
               <button
                 type="button"

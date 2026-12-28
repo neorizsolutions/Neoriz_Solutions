@@ -78,7 +78,7 @@ export default class ErrorBoundary extends React.Component {
                 display: "inline-flex",
                 alignItems: "center",
                 padding: "12px 28px",
-                background: "var(--nr-deep-navy)",
+                background: "var(--nr-dark-section, #09090B)",
                 color: "var(--nr-white)",
                 fontSize: "0.875rem",
                 fontWeight: "600",

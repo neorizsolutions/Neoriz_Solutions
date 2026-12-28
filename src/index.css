@@ -31,6 +31,7 @@
   --nr-medium-gray: #475569;
   --nr-dark-navy: #0F172A;
   --nr-near-black: #0B0F19;
+  --nr-dark-section: #09090B;
 
   /* NEORIZ Gradients */
   --nr-gradient-primary: linear-gradient(135deg, var(--nr-blue) 0%, var(--nr-teal) 100%);
@@ -705,7 +706,7 @@ section {
   --spotlight-y: 50%;
 }
 
-/* Cursor-following sky-blue spotlight — brighter, more visible translucent accent */
+/* Light theme: dark cursor-following spotlight */
 .nr-service-card::before {
   content: "";
   position: absolute;
@@ -716,25 +717,22 @@ section {
   transition: opacity 0.45s cubic-bezier(0.25, 1, 0.5, 1);
   background: radial-gradient(
     340px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
-    rgba(56, 189, 248, 0.55)  0%,
-    rgba(125, 211, 252, 0.35) 35%,
-    rgba(186, 230, 253, 0.15) 60%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 35%,
     transparent 80%
   );
   z-index: 1;
 }
 
-/* Vibrant sky-blue gradient hover — richer and more luminous than pale-blue */
+/* Light theme hover: dark/black card */
 .nr-service-card:hover,
 .nr-service-card:focus-visible {
-  background: linear-gradient(135deg, #BAE6FD 0%, #7DD3FC 100%);
-  border-color: #38BDF8;
+  background: linear-gradient(135deg, #18181B 0%, #09090B 100%);
+  border-color: #09090B;
   transform: translateY(-4px);
   box-shadow:
-    0 0  0 1px rgba(56, 189, 248, 0.5),
-    0 8px 24px rgba(56, 189, 248, 0.35),
-    0 20px 48px rgba(14, 165, 233, 0.25),
-    0 0  40px rgba(125, 211, 252, 0.2);
+    0 12px 32px rgba(0, 0, 0, 0.22),
+    0 24px 48px rgba(0, 0, 0, 0.14);
 }
 
 .nr-service-card:hover::before,
@@ -743,7 +741,7 @@ section {
 }
 
 .nr-service-card:focus-visible {
-  outline: 3px solid #0284C7;
+  outline: 3px solid #09090B;
   outline-offset: 3px;
 }
 
@@ -787,16 +785,16 @@ section {
   transition: stroke 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Icon Container on Hover: Turns crisp white with deep-blue icon for maximum contrast */
+/* Icon Container on Hover in Light Theme: Crisp white with dark icon */
 .nr-service-card:hover .nr-service-icon-wrap,
 .nr-service-card:focus-visible .nr-service-icon-wrap {
-  background: rgba(255, 255, 255, 0.9);
-  color: #0369A1;
+  background: #FFFFFF;
+  color: #09090B;
   transform: scale(1.06);
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
-/* Service Title: Preserves existing dark navy for crisp readability */
+/* Service Title */
 .nr-service-title {
   font-family: var(--nr-font-display);
   font-size: clamp(1.2rem, 1.5vw, 1.45rem);
@@ -810,10 +808,10 @@ section {
 
 .nr-service-card:hover .nr-service-title,
 .nr-service-card:focus-visible .nr-service-title {
-  color: #082F49;
+  color: #FAFAFA;
 }
 
-/* Service Description: Slate gray default, high-contrast dark navy on light sky-blue hover */
+/* Service Description & Meta */
 .nr-service-desc {
   font-family: var(--nr-font-primary);
   font-size: 0.925rem;
@@ -824,12 +822,37 @@ section {
   transition: color 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.nr-service-card:hover .nr-service-desc,
-.nr-service-card:focus-visible .nr-service-desc {
-  color: #0C4A6E;
+.nr-service-meta {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  margin-bottom: 16px;
+  color: #475569;
+  transition: color 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Diagonal light-sweep layer — replicates the project image sweep animation */
+.nr-service-meta strong {
+  color: var(--nr-deep-navy);
+  transition: color 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nr-service-card:hover .nr-service-desc,
+.nr-service-card:focus-visible .nr-service-desc,
+.nr-service-card:hover .nr-service-meta,
+.nr-service-card:focus-visible .nr-service-meta {
+  color: #D4D4D8;
+}
+
+.nr-service-card:hover .nr-service-meta strong,
+.nr-service-card:focus-visible .nr-service-meta strong {
+  color: #FFFFFF;
+}
+
+.nr-service-card:hover a,
+.nr-service-card:focus-visible a {
+  color: #93C5FD !important;
+}
+
+/* Diagonal light-sweep layer */
 .nr-service-card-sweep {
   position: absolute;
   top: 0;
@@ -839,9 +862,9 @@ section {
   background: linear-gradient(
     115deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.06) 38%,
-    rgba(255, 255, 255, 0.48) 50%,
-    rgba(186, 230, 253, 0.40) 56%,
+    rgba(255, 255, 255, 0.04) 38%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.06) 56%,
     transparent 72%
   );
   transform: skewX(-20deg);
@@ -3264,7 +3287,7 @@ h6 {
 }
 
 .nr-video-work-section .nr-showcase-media-frame {
-  background: #0B0F19;
+  background: #09090B;
   border: 1px solid rgba(0, 0, 0, 0.06);
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
 }
@@ -4005,6 +4028,16 @@ h6 {
   z-index: 1100;
 }
 
+/* Invisible hover bridge across the 14px gap so moving from trigger to menu never closes it */
+.nav-services-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 0;
+  right: 0;
+  height: 18px;
+}
+
 .nav-services-dropdown-header {
   display: flex;
   align-items: center;
@@ -4383,17 +4416,82 @@ h6 {
   border-color: var(--nr-border-color);
 }
 
+[data-theme="dark"] .nr-service-icon-wrap {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--nr-heading-color);
+}
+
 [data-theme="dark"] .nr-service-title {
   color: var(--nr-heading-color);
 }
 
-[data-theme="dark"] .nr-service-desc {
+[data-theme="dark"] .nr-service-desc,
+[data-theme="dark"] .nr-service-meta {
   color: var(--nr-text-muted);
 }
 
-[data-theme="dark"] .nr-service-card:hover .nr-service-title,
-[data-theme="dark"] .nr-service-card:hover .nr-service-desc {
+[data-theme="dark"] .nr-service-meta strong {
+  color: var(--nr-heading-color);
+}
+
+/* Dark theme hover: crisp white card + white spotlight + white sweep */
+[data-theme="dark"] .nr-service-card::before {
+  background: radial-gradient(
+    340px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.35) 40%,
+    transparent 80%
+  );
+}
+
+[data-theme="dark"] .nr-service-card:hover,
+[data-theme="dark"] .nr-service-card:focus-visible {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4F4F5 100%);
+  border-color: #FFFFFF;
+  box-shadow:
+    0 12px 36px rgba(255, 255, 255, 0.14),
+    0 20px 48px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .nr-service-card:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+[data-theme="dark"] .nr-service-card:hover .nr-service-icon-wrap,
+[data-theme="dark"] .nr-service-card:focus-visible .nr-service-icon-wrap {
+  background: rgba(9, 9, 11, 0.08);
   color: #09090B;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .nr-service-card:hover .nr-service-title,
+[data-theme="dark"] .nr-service-card:focus-visible .nr-service-title,
+[data-theme="dark"] .nr-service-card:hover .nr-service-meta strong,
+[data-theme="dark"] .nr-service-card:focus-visible .nr-service-meta strong {
+  color: #09090B;
+}
+
+[data-theme="dark"] .nr-service-card:hover .nr-service-desc,
+[data-theme="dark"] .nr-service-card:focus-visible .nr-service-desc,
+[data-theme="dark"] .nr-service-card:hover .nr-service-meta,
+[data-theme="dark"] .nr-service-card:focus-visible .nr-service-meta {
+  color: #3F3F46;
+}
+
+[data-theme="dark"] .nr-service-card:hover a,
+[data-theme="dark"] .nr-service-card:focus-visible a {
+  color: var(--nr-blue) !important;
+}
+
+[data-theme="dark"] .nr-service-card-sweep {
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 38%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.25) 56%,
+    transparent 72%
+  );
 }
 
 [data-theme="dark"] .vision-card {

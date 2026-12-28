@@ -100,7 +100,7 @@ export default function Services() {
                   {service.description}
                 </p>
 
-                <div style={{ fontSize: "0.84rem", lineHeight: 1.55, marginBottom: "16px", opacity: 0.9 }}>
+                <div className="nr-service-meta">
                   <div style={{ marginBottom: "4px" }}>
                     <strong>Benefits:</strong> {service.benefits}
                   </div>

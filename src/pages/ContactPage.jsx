@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import MobileMenu from "../components/MobileMenu";
 import CustomCursor from "../components/CustomCursor";
 import MagneticButton from "../components/MagneticButton";
+import { servicesData } from "../data/portfolioData";
 
 import useSEO from "../hooks/useSEO";
 
@@ -174,7 +175,7 @@ export default function ContactPage() {
             </div>
 
             {/* Right Column: Form */}
-            <div style={{ background: "var(--nr-surface-elevated, var(--nr-white))", border: "1px solid var(--nr-border-color, var(--nr-light-gray))", borderRadius: "24px", padding: "48px", boxShadow: "var(--nr-shadow-xl)" }}>
+            <div id="contact-form-card" style={{ background: "var(--nr-surface-elevated, var(--nr-white))", border: "1px solid var(--nr-border-color, var(--nr-light-gray))", borderRadius: "24px", padding: "48px", boxShadow: "var(--nr-shadow-xl)", scrollMarginTop: "110px" }}>
               
               <AnimatePresence mode="wait">
                 {!isSubmitted ? (
@@ -185,7 +186,7 @@ export default function ContactPage() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.4 }}
                   >
-                    <h2 style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--nr-deep-navy)", marginBottom: "32px", letterSpacing: "-0.02em" }}>Project Inquiry</h2>
+                    <h2 style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "32px", letterSpacing: "-0.02em" }}>Project Inquiry</h2>
                     
                     <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "24px" }} noValidate>
                       
@@ -307,6 +308,45 @@ export default function ContactPage() {
                         </div>
                       </div>
 
+                      {(() => {
+                        const selectedService = servicesData.find(
+                          (s) => s.name === formData.projectType
+                        );
+                        if (!selectedService) return null;
+                        return (
+                          <div
+                            aria-live="polite"
+                            style={{
+                              padding: "18px 20px",
+                              borderRadius: "14px",
+                              background: "var(--nr-surface-alt, var(--nr-soft-white))",
+                              border: "1px solid var(--nr-border-color, var(--nr-light-gray))",
+                              display: "flex",
+                              flexDirection: "column",
+                              gap: "8px"
+                            }}
+                          >
+                            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+                              <span style={{ fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--nr-blue)" }}>
+                                Service Overview
+                              </span>
+                              <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>
+                                {selectedService.name}
+                              </span>
+                            </div>
+                            <p style={{ margin: 0, fontSize: "0.9rem", lineHeight: 1.55, color: "var(--nr-text-color, var(--nr-dark-navy))" }}>
+                              {selectedService.description}
+                            </p>
+                            <div style={{ fontSize: "0.82rem", lineHeight: 1.5, color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
+                              <strong style={{ color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>Benefits:</strong> {selectedService.benefits}
+                            </div>
+                            <div style={{ fontSize: "0.82rem", lineHeight: 1.5, color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
+                              <strong style={{ color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>Suitable for:</strong> {selectedService.suitableFor}
+                            </div>
+                          </div>
+                        );
+                      })()}
+
                       <div>
                         <label htmlFor="contact_message" style={labelStyle}>Project Details *</label>
                         <textarea 
@@ -427,6 +467,91 @@ export default function ContactPage() {
             </div>
 
           </div>
+
+          {/* Services Explanation Section */}
+          <section
+            aria-label="Services Explanation"
+            style={{
+              marginTop: "96px",
+              paddingTop: "64px",
+              borderTop: "1px solid var(--nr-border-color, var(--nr-light-gray))"
+            }}
+          >
+            <div style={{ maxWidth: "680px", marginBottom: "40px" }}>
+              <div style={{ color: "var(--nr-blue)", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: "12px", fontSize: "0.78rem" }}>
+                What We Deliver
+              </div>
+              <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.025em", margin: "0 0 12px 0" }}>
+                Service Explanations
+              </h2>
+              <p style={{ margin: 0, fontSize: "1.02rem", lineHeight: 1.65, color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
+                Not sure which option to pick? Review what each service includes or select one directly to prefill your inquiry.
+              </p>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "20px" }}>
+              {servicesData.map((service) => {
+                const isSelected = formData.projectType === service.name;
+                return (
+                  <div
+                    key={service.id}
+                    style={{
+                      background: "var(--nr-surface-elevated, var(--nr-white))",
+                      border: isSelected
+                        ? "1.5px solid var(--nr-blue)"
+                        : "1px solid var(--nr-border-color, var(--nr-light-gray))",
+                      borderRadius: "16px",
+                      padding: "26px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "10px"
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
+                      <h3 style={{ margin: 0, fontFamily: "var(--nr-font-display)", fontSize: "1.12rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>
+                        {service.name}
+                      </h3>
+                      <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
+                        {service.id}
+                      </span>
+                    </div>
+                    <p style={{ margin: 0, fontSize: "0.9rem", lineHeight: 1.6, color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
+                      {service.description}
+                    </p>
+                    <div style={{ fontSize: "0.82rem", lineHeight: 1.5, color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
+                      <strong style={{ color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>Benefits:</strong> {service.benefits}
+                    </div>
+                    <div style={{ fontSize: "0.82rem", lineHeight: 1.5, color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
+                      <strong style={{ color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>Suitable for:</strong> {service.suitableFor}
+                    </div>
+                    <div style={{ marginTop: "auto", paddingTop: "8px" }}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormData((prev) => ({ ...prev, projectType: service.name }));
+                          setIsSubmitted(false);
+                          const formEl = document.getElementById("contact-form-card");
+                          if (formEl) formEl.scrollIntoView({ behavior: "smooth" });
+                        }}
+                        style={{
+                          padding: "8px 14px",
+                          borderRadius: "9999px",
+                          border: isSelected ? "1px solid var(--nr-blue)" : "1px solid var(--nr-border-color, var(--nr-light-gray))",
+                          background: isSelected ? "var(--nr-blue)" : "transparent",
+                          color: isSelected ? "#FFFFFF" : "var(--nr-heading-color, var(--nr-deep-navy))",
+                          fontSize: "0.8rem",
+                          fontWeight: 600,
+                          cursor: "pointer"
+                        }}
+                      >
+                        {isSelected ? "Selected for Inquiry" : "Select This Service ↑"}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
         </div>
       </motion.div>
       
