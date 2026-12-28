@@ -30,7 +30,7 @@ export default function Industries() {
             <div className="section-label" style={{ color: "var(--nr-teal)", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "16px", fontSize: "0.875rem" }}>
               Domain Expertise
             </div>
-            <h2 className="section-title" style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 4vw, 3.5rem)", fontWeight: 700, color: "var(--nr-deep-navy)", lineHeight: 1.1, letterSpacing: "-0.02em" }}>
+            <h2 className="section-title" style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 4vw, 3.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", lineHeight: 1.1, letterSpacing: "-0.02em" }}>
               Cross-industry intelligence.
             </h2>
           </motion.div>
@@ -47,11 +47,11 @@ export default function Industries() {
                 whileHover={{ y: -2 }}
                 style={{ 
                   padding: "16px 32px", 
-                  background: "var(--nr-white)", 
-                  border: "1px solid var(--nr-light-gray)", 
+                  background: "var(--nr-surface-elevated, var(--nr-white))", 
+                  border: "1px solid var(--nr-border-color, var(--nr-light-gray))", 
                   borderRadius: "100px", 
                   fontSize: "1.125rem", 
-                  color: "var(--nr-deep-navy)",
+                  color: "var(--nr-heading-color, var(--nr-deep-navy))",
                   fontWeight: 500,
                   boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
                 }}

@@ -458,37 +458,57 @@ export const servicesData = [
     id: "01",
     name: "Website Development",
     slug: "website-development",
-    description: "We build business websites that are structured for Google from the ground up. Clean code, fast loading, and content organised the way your customers think."
+    description: "Custom business websites, e-commerce platforms, and website revamps engineered for speed, SEO structure, and clear conversion paths.",
+    benefits: "Fast page loads, search-friendly architecture, and responsive layouts across all devices.",
+    suitableFor: "Growing businesses, hospitality & retail brands, and organizations modernizing their web presence."
   },
   {
     id: "02",
-    name: "Mobile App Development",
-    slug: "mobile-app-development",
-    description: "We build mobile applications that are fast, intuitive, and structured for real user engagement across iOS and Android."
+    name: "Mobile Application Development",
+    slug: "mobile-application-development",
+    description: "Fast, intuitive mobile applications and progressive web experiences structured for reliable user engagement across iOS and Android.",
+    benefits: "Seamless mobile workflows, responsive performance, and direct customer accessibility.",
+    suitableFor: "Service businesses, consumer platforms, and teams launching mobile-first products."
   },
   {
     id: "03",
-    name: "UI/UX Designing",
-    slug: "ui-ux-designing",
-    description: "We design interfaces that are clear, conversion-focused, and aligned with how your customers actually think and act."
+    name: "Custom Software Development",
+    slug: "custom-software-development",
+    description: "Tailored web applications, internal portals, POS/ordering systems, and API integrations built around your exact operational needs.",
+    benefits: "Eliminates manual workarounds, connects disparate tools, and scales with your team.",
+    suitableFor: "Businesses with specialized workflows, multi-location operations, or proprietary product ideas."
   },
   {
     id: "04",
-    name: "Software Development",
-    slug: "software-development",
-    description: "We build custom software that automates workflows, connects teams, and scales with your business goals."
+    name: "Digital Marketing",
+    slug: "digital-marketing",
+    description: "Search engine optimization (SEO), performance-focused landing experiences, and digital visibility strategies that attract qualified leads.",
+    benefits: "Stronger organic discoverability, clearer customer messaging, and measurable lead generation.",
+    suitableFor: "Companies looking to grow inbound enquiries and strengthen their online market reach."
   },
   {
     id: "05",
-    name: "Ecommerce",
-    slug: "ecommerce",
-    description: "We build ecommerce experiences that load fast, convert visitors, and make product discovery effortless on every device."
+    name: "Branding and Graphic Design",
+    slug: "branding-and-graphic-design",
+    description: "Cohesive brand identities, visual guidelines, marketing collateral, and digital assets that communicate credibility at every touchpoint.",
+    benefits: "Consistent brand recognition, polished presentation, and stronger customer trust.",
+    suitableFor: "New ventures launching a market identity or established businesses refreshing their brand."
   },
   {
     id: "06",
-    name: "Website Revamp",
-    slug: "website-revamp",
-    description: "We modernize outdated websites with better design, stronger SEO, faster performance, and clearer conversion paths."
+    name: "UI/UX Design",
+    slug: "ui-ux-design",
+    description: "Human-centered interface design, wireframing, and design systems crafted for clarity, usability, and conversion.",
+    benefits: "Reduced user friction, higher task completion, and intuitive product onboarding.",
+    suitableFor: "Product teams, SaaS platforms, and businesses redesigning customer-facing applications."
+  },
+  {
+    id: "07",
+    name: "Business Automation",
+    slug: "business-automation",
+    description: "Automated enquiry routing, WhatsApp & notification workflows, inventory/order sync, and operational tooling that save team hours.",
+    benefits: "Faster response times, fewer manual errors, and streamlined day-to-day operations.",
+    suitableFor: "Teams handling repetitive customer follow-ups, bookings, or multi-step operational tasks."
   }
 ];
 

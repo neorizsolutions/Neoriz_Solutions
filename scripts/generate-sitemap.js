@@ -19,7 +19,8 @@ const staticRoutes = [
   '/contact',
   '/privacy-policy',
   '/terms-of-use',
-  '/cookie-policy'
+  '/cookie-policy',
+  '/applicant-privacy-notice'
 ];
 
 function generateSitemap() {
@@ -46,9 +47,9 @@ function generateSitemap() {
     }
   });
 
-  // Add dynamic careers routes
+  // Add dynamic open careers routes
   careersData.forEach((job) => {
-    if (job.slug) {
+    if (job.slug && job.status === 'open') {
       xml += `  <url>\n`;
       xml += `    <loc>${BASE_URL}/careers/${job.slug}</loc>\n`;
       xml += `    <changefreq>monthly</changefreq>\n`;

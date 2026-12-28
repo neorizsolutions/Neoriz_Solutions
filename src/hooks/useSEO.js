@@ -1,12 +1,13 @@
 import { useEffect } from "react";
 
-export default function useSEO({ 
-  title, 
-  description, 
-  url, 
-  image, 
+export default function useSEO({
+  title,
+  description,
+  url,
+  image,
   type = "website",
-  robots = "index, follow"
+  robots = "index, follow",
+  jsonLd = null
 }) {
   useEffect(() => {
     const originalTitle = document.title;
@@ -43,8 +44,7 @@ export default function useSEO({
       return { element, previousValue, created };
     };
 
-    // Enforce no trailing slash on URLs except root
-    const formattedUrl = url ? (url.endsWith('/') && url.length > 30 ? url.slice(0, -1) : url) : null;
+    const formattedUrl = url ? (url.endsWith("/") && url.length > 30 ? url.slice(0, -1) : url) : null;
     const defaultImage = "/images/projects/tablo-self-ordering-1.png.jpeg";
     let finalImage = image || defaultImage;
     if (finalImage.startsWith("/")) {
@@ -52,7 +52,7 @@ export default function useSEO({
     }
 
     if (title) document.title = title;
-    
+
     if (description && metaDescription) {
       metaDescription.setAttribute("content", description);
     }
@@ -68,10 +68,18 @@ export default function useSEO({
     const twTitle = setMetaTag("name", "twitter:title", title);
     const twDesc = setMetaTag("name", "twitter:description", description);
     const twImage = setMetaTag("name", "twitter:image", finalImage);
-    
-    const robotsMeta = setMetaTag("name", "robots", robots);
 
+    const robotsMeta = setMetaTag("name", "robots", robots);
     const canonical = setLinkTag("canonical", formattedUrl);
+
+    let jsonLdScript = null;
+    if (jsonLd) {
+      jsonLdScript = document.createElement("script");
+      jsonLdScript.type = "application/ld+json";
+      jsonLdScript.setAttribute("data-dynamic-seo", "true");
+      jsonLdScript.textContent = JSON.stringify(jsonLd);
+      document.head.appendChild(jsonLdScript);
+    }
 
     return () => {
       if (title) document.title = originalTitle;
@@ -107,6 +115,7 @@ export default function useSEO({
       cleanMeta(twImage);
       cleanMeta(robotsMeta);
       cleanLink(canonical);
+      if (jsonLdScript) jsonLdScript.remove();
     };
-  }, [title, description, url, image, type, robots]);
+  }, [title, description, url, image, type, robots, jsonLd]);
 }

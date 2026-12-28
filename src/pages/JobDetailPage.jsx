@@ -1,51 +1,98 @@
-import { useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useState, useEffect, useMemo } from "react";
+import { useParams, Link, useLocation } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import MobileMenu from "../components/MobileMenu";
 import CustomCursor from "../components/CustomCursor";
 import Footer from "../sections/Footer";
 import NotFound from "./NotFound";
-import MagneticButton from "../components/MagneticButton";
+import JobApplicationForm from "../components/JobApplicationForm";
 import { getJobBySlug } from "../data/careersData";
 import useSEO from "../hooks/useSEO";
+import "../components/Careers.css";
 
 export default function JobDetailPage() {
   const { slug } = useParams();
+  const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const job = getJobBySlug(slug);
+  const canonicalUrl = job ? `https://neorizsolutions.com/careers/${job.slug}` : "";
+
+  // JobPosting structured data ONLY when status is "open"
+  const jobJsonLd = useMemo(() => {
+    if (!job || job.status !== "open") return null;
+
+    const employmentType = job.type?.toLowerCase().includes("part-time")
+      ? "PART_TIME"
+      : job.type?.toLowerCase().includes("intern")
+        ? "INTERN"
+        : "CONTRACTOR";
+
+    return {
+      "@context": "https://schema.org",
+      "@type": "JobPosting",
+      title: job.title,
+      description: `${job.companyDescription} ${job.roleDescription}`,
+      datePosted: job.postedDate || "2026-10-16",
+      ...(job.closingDate ? { validThrough: job.closingDate } : {}),
+      employmentType,
+      hiringOrganization: {
+        "@type": "Organization",
+        name: "Neoriz Solutions",
+        sameAs: "https://neorizsolutions.com",
+        logo: "https://neorizsolutions.com/favicon.svg"
+      },
+      jobLocationType: "TELECOMMUTE",
+      applicantLocationRequirements: {
+        "@type": "Country",
+        name: "India"
+      }
+    };
+  }, [job]);
 
   useSEO({
-    title: job 
-      ? `${job.title} (${job.arrangement.split("/")[0].trim()}) | Careers — Neoriz Solutions` 
+    title: job
+      ? `${job.title} (${job.arrangement}) | Careers — Neoriz Solutions`
       : "Job Opening Not Found — Neoriz Solutions",
-    description: job 
-      ? `${job.title} opening at Neoriz Solutions. ${job.type}, ${job.arrangement}. Work on client projects and in-house digital products with experienced developers.` 
+    description: job
+      ? `${job.title} at Neoriz Solutions. ${job.type}, ${job.arrangement}. ${job.compensation}.`
       : "Careers opening details for Neoriz Solutions.",
-    url: job ? `https://neorizsolutions.com/careers/${slug}` : ""
+    url: canonicalUrl,
+    jsonLd: jobJsonLd
   });
 
   useEffect(() => {
+    if (location.hash === "#apply") {
+      const timer = setTimeout(() => {
+        const el = document.getElementById("apply");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 120);
+      return () => clearTimeout(timer);
+    }
     window.scrollTo(0, 0);
-  }, [slug]);
+  }, [slug, location.hash]);
 
   if (!job) return <NotFound />;
 
-  // Email mailto URL with subject line only
-  const emailSubject = encodeURIComponent(`Job Application: ${job.title}`);
-  const mailtoUrl = `mailto:${job.applyEmail}?subject=${emailSubject}`;
+  const shareUrl =
+    typeof window !== "undefined" ? `${window.location.origin}/careers/${job.slug}` : canonicalUrl;
+  const shareText = encodeURIComponent(`${job.title} at Neoriz Solutions (${job.arrangement})`);
+  const encodedShareUrl = encodeURIComponent(shareUrl);
 
-  const handleApplyClick = (e) => {
-    if (job.applyMode === "linkedin" && job.linkedInUrl) {
-      // Allow default link navigation to live LinkedIn URL
-      return;
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Fallback
     }
-    if (job.applyMode === "opening_soon" || job.status === "opening_soon") {
-      e.preventDefault();
-      return;
-    }
-    // For email application, open candidate's email client directly
-    window.location.href = mailtoUrl;
+  };
+
+  const scrollToApply = () => {
+    const el = document.getElementById("apply");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -54,258 +101,243 @@ export default function JobDetailPage() {
       <Navbar onToggleMenu={() => setIsMenuOpen(!isMenuOpen)} isMenuOpen={isMenuOpen} />
       <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
-      <main style={{ paddingTop: "100px", background: "var(--nr-white)", minHeight: "100vh" }}>
-        
-        {/* 1. Header / Breadcrumb & Title Section */}
-        <section style={{ padding: "40px 0 48px 0", background: "var(--nr-soft-white)", borderBottom: "1px solid var(--nr-light-gray)" }}>
-          <div className="container" style={{ maxWidth: "920px" }}>
-            
-            {/* Breadcrumb Navigation */}
-            <nav aria-label="Breadcrumb" style={{ marginBottom: "20px" }}>
-              <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", alignItems: "center", gap: "8px", fontSize: "0.875rem" }}>
+      <main className="nr-careers-main">
+        {/* Header / Breadcrumb & Meta */}
+        <section className="nr-careers-hero bg-grid-pattern bg-radial-gradient" style={{ padding: "48px 0 44px" }}>
+          <div className="container" style={{ maxWidth: "940px" }}>
+            <nav aria-label="Breadcrumb" style={{ marginBottom: "18px" }}>
+              <ol
+                style={{
+                  listStyle: "none",
+                  padding: 0,
+                  margin: 0,
+                  display: "flex",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: "8px",
+                  fontSize: "0.875rem"
+                }}
+              >
                 <li>
-                  <Link to="/" style={{ color: "var(--nr-medium-gray)", textDecoration: "none" }}>Home</Link>
+                  <Link to="/" style={{ color: "var(--nr-text-muted)" }}>
+                    Home
+                  </Link>
                 </li>
-                <li style={{ color: "var(--nr-medium-gray)" }}>/</li>
+                <li style={{ color: "var(--nr-text-muted)" }}>/</li>
                 <li>
-                  <Link to="/careers" style={{ color: "var(--nr-medium-gray)", textDecoration: "none" }}>Careers</Link>
+                  <Link to="/careers" style={{ color: "var(--nr-text-muted)" }}>
+                    Careers
+                  </Link>
                 </li>
-                <li style={{ color: "var(--nr-medium-gray)" }}>/</li>
-                <li aria-current="page" style={{ color: "var(--nr-deep-navy)", fontWeight: 600 }}>
+                <li style={{ color: "var(--nr-text-muted)" }}>/</li>
+                <li aria-current="page" style={{ fontWeight: 600 }}>
                   {job.title}
                 </li>
               </ol>
             </nav>
 
-            {/* Role Title */}
-            <h1 style={{ 
-              fontFamily: "var(--nr-font-display)", 
-              fontSize: "clamp(2.2rem, 4.5vw, 3.4rem)", 
-              fontWeight: 800, 
-              color: "var(--nr-deep-navy)", 
-              letterSpacing: "-0.03em",
-              lineHeight: 1.15,
-              margin: "0 0 20px 0"
-            }}>
+            <span className="nr-job-dept">{job.department}</span>
+            <h1 className="nr-careers-h1" style={{ fontSize: "clamp(2rem, 4.2vw, 3.25rem)", marginBottom: "18px" }}>
               {job.title}
             </h1>
 
-            {/* Badges / Work Arrangement & Location Meta */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}>
-              {/* Highlighted Remote Pill */}
-              <span style={{ 
-                display: "inline-flex", 
-                alignItems: "center", 
-                gap: "6px", 
-                background: "rgba(40, 88, 240, 0.1)", 
-                color: "var(--nr-blue)", 
-                padding: "8px 16px", 
-                borderRadius: "var(--nr-radius-full)", 
-                fontSize: "0.875rem", 
-                fontWeight: 700,
-                border: "1px solid rgba(40, 88, 240, 0.2)"
-              }}>
-                <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--nr-blue)" }} />
-                100% {job.arrangement}
-              </span>
-
-              <span style={{ 
-                display: "inline-flex", 
-                alignItems: "center", 
-                gap: "6px", 
-                background: "var(--nr-white)", 
-                color: "var(--nr-medium-gray)", 
-                padding: "8px 16px", 
-                borderRadius: "var(--nr-radius-full)", 
-                fontSize: "0.875rem", 
-                fontWeight: 600,
-                border: "1px solid var(--nr-light-gray)"
-              }}>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
-                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-                </svg>
-                {job.type}
-              </span>
-
-              <span style={{ 
-                display: "inline-flex", 
-                alignItems: "center", 
-                gap: "6px", 
-                background: "var(--nr-white)", 
-                color: "var(--nr-medium-gray)", 
-                padding: "8px 16px", 
-                borderRadius: "var(--nr-radius-full)", 
-                fontSize: "0.875rem", 
-                fontWeight: 600,
-                border: "1px solid var(--nr-light-gray)"
-              }}>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                {job.location}
-              </span>
+            {/* Badges */}
+            <div className="nr-job-badges" style={{ marginBottom: "22px" }}>
+              {(job.badges || []).map((badge) => {
+                const lower = badge.toLowerCase();
+                const variant = lower.includes("hiring")
+                  ? "hiring"
+                  : lower.includes("commission")
+                    ? "commission"
+                    : "";
+                return (
+                  <span key={badge} className={`nr-badge ${variant}`}>
+                    {badge}
+                  </span>
+                );
+              })}
             </div>
 
+            {/* Commission-only condition clearly displayed at beginning of vacancy */}
+            {job.isCommissionOnly && (
+              <div className="nr-commission-callout" role="note" style={{ marginBottom: "22px" }}>
+                {job.compensationNotice}
+              </div>
+            )}
+
+            {/* Quick Apply & Share Actions */}
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px" }}>
+              <div className="nr-job-actions">
+                {job.status === "open" ? (
+                  <>
+                    <button type="button" className="nr-btn-primary" onClick={scrollToApply}>
+                      Apply on Website
+                    </button>
+                    {job.linkedInUrl && (
+                      <a
+                        href={job.linkedInUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="nr-btn-secondary"
+                      >
+                        Apply via LinkedIn &rarr;
+                      </a>
+                    )}
+                  </>
+                ) : (
+                  <span className="nr-badge">Applications Closed</span>
+                )}
+              </div>
+
+              <div className="nr-share-row" aria-label="Share this job">
+                <button type="button" className="nr-share-btn" onClick={handleCopyLink}>
+                  {copied ? "✓ Link Copied" : "Copy Job Link"}
+                </button>
+                <a
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedShareUrl}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nr-share-btn"
+                  aria-label="Share on LinkedIn"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href={`https://twitter.com/intent/tweet?text=${shareText}&url=${encodedShareUrl}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nr-share-btn"
+                  aria-label="Share on X"
+                >
+                  X
+                </a>
+                <a
+                  href={`https://wa.me/?text=${shareText}%20${encodedShareUrl}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nr-share-btn"
+                  aria-label="Share on WhatsApp"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* 2. Main Job Details Body */}
-        <section style={{ padding: "64px 0 96px 0", background: "var(--nr-white)" }}>
-          <div className="container" style={{ maxWidth: "920px" }}>
-            
-            <div style={{ display: "flex", flexDirection: "column", gap: "56px" }}>
-
-              {/* Section 1: Company Description */}
-              <div style={{ borderBottom: "1px solid var(--nr-light-gray)", paddingBottom: "48px" }}>
-                <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--nr-blue)", letterSpacing: "0.15em", textTransform: "uppercase", display: "block", marginBottom: "12px" }}>
-                  About Neoriz
-                </span>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(1.5rem, 2.5vw, 1.85rem)", fontWeight: 700, color: "var(--nr-deep-navy)", margin: "0 0 16px 0", letterSpacing: "-0.02em" }}>
-                  Company Description
-                </h2>
-                <p style={{ color: "#334155", fontSize: "1.05rem", lineHeight: 1.75, margin: 0 }}>
-                  {job.companyDescription}
-                </p>
+        {/* Job Details Body + Application Form */}
+        <section style={{ padding: "56px 0 96px" }}>
+          <div className="container" style={{ maxWidth: "940px", display: "flex", flexDirection: "column", gap: "44px" }}>
+            {/* Role Overview Metadata */}
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                gap: "16px",
+                padding: "24px",
+                borderRadius: "18px",
+                background: "var(--nr-surface-alt, #F8FAFC)",
+                border: "1px solid var(--nr-border-color, #E2E8F0)"
+              }}
+            >
+              <div>
+                <div className="nr-field-label">Company</div>
+                <div style={{ fontWeight: 600, marginTop: "4px" }}>{job.company || "Neoriz Solutions"}</div>
               </div>
+              <div>
+                <div className="nr-field-label">Location</div>
+                <div style={{ fontWeight: 600, marginTop: "4px" }}>{job.location}</div>
+              </div>
+              <div>
+                <div className="nr-field-label">Work Schedule</div>
+                <div style={{ fontWeight: 600, marginTop: "4px" }}>{job.type}</div>
+              </div>
+              <div>
+                <div className="nr-field-label">Compensation</div>
+                <div style={{ fontWeight: 600, marginTop: "4px" }}>{job.compensation}</div>
+              </div>
+              {job.experience && (
+                <div>
+                  <div className="nr-field-label">Experience</div>
+                  <div style={{ fontWeight: 600, marginTop: "4px" }}>{job.experience}</div>
+                </div>
+              )}
+              {job.engagement && (
+                <div>
+                  <div className="nr-field-label">Engagement</div>
+                  <div style={{ fontWeight: 600, marginTop: "4px" }}>{job.engagement}</div>
+                </div>
+              )}
+            </div>
 
-              {/* Section 2: Role Description */}
-              <div style={{ borderBottom: "1px solid var(--nr-light-gray)", paddingBottom: "48px" }}>
-                <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--nr-blue)", letterSpacing: "0.15em", textTransform: "uppercase", display: "block", marginBottom: "12px" }}>
-                  What You'll Do
-                </span>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(1.5rem, 2.5vw, 1.85rem)", fontWeight: 700, color: "var(--nr-deep-navy)", margin: "0 0 16px 0", letterSpacing: "-0.02em" }}>
-                  Role Description
+            {/* About Neoriz Solutions */}
+            <div style={{ borderBottom: "1px solid var(--nr-border-color, #E2E8F0)", paddingBottom: "36px" }}>
+              <span className="nr-job-dept">About Neoriz Solutions</span>
+              <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.65rem", fontWeight: 700, margin: "0 0 12px" }}>
+                Who We Are
+              </h2>
+              <p style={{ color: "var(--nr-text-muted)", fontSize: "1.02rem", lineHeight: 1.75, margin: 0 }}>
+                {job.companyDescription}
+              </p>
+            </div>
+
+            {/* About the Opportunity */}
+            <div style={{ borderBottom: "1px solid var(--nr-border-color, #E2E8F0)", paddingBottom: "36px" }}>
+              <span className="nr-job-dept">About the Opportunity</span>
+              <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.65rem", fontWeight: 700, margin: "0 0 12px" }}>
+                Key Responsibilities
+              </h2>
+              <p style={{ color: "var(--nr-text-muted)", fontSize: "1.02rem", lineHeight: 1.75, margin: "0 0 20px" }}>
+                {job.roleDescription}
+              </p>
+              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "12px" }}>
+                {job.responsibilities.map((item, idx) => (
+                  <li key={idx} style={{ display: "flex", gap: "12px", alignItems: "flex-start", lineHeight: 1.65 }}>
+                    <span style={{ color: "var(--nr-blue)", fontWeight: 700 }}>&bull;</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Qualifications */}
+            <div style={{ borderBottom: "1px solid var(--nr-border-color, #E2E8F0)", paddingBottom: "36px" }}>
+              <span className="nr-job-dept">Requirements</span>
+              <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.65rem", fontWeight: 700, margin: "0 0 16px" }}>
+                Qualifications
+              </h2>
+              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "12px" }}>
+                {job.qualifications.map((item, idx) => (
+                  <li key={idx} style={{ display: "flex", gap: "12px", alignItems: "flex-start", lineHeight: 1.65 }}>
+                    <span style={{ color: "var(--nr-teal)", fontWeight: 700 }}>✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Compensation & Work Arrangement */}
+            {job.compensationAndArrangement && (
+              <div style={{ borderBottom: "1px solid var(--nr-border-color, #E2E8F0)", paddingBottom: "36px" }}>
+                <span className="nr-job-dept">Terms &amp; Structure</span>
+                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.65rem", fontWeight: 700, margin: "0 0 16px" }}>
+                  Compensation and Work Arrangement
                 </h2>
-                
-                <p style={{ color: "#334155", fontSize: "1.05rem", lineHeight: 1.75, marginBottom: "24px" }}>
-                  {job.roleDescription}
-                </p>
-
-                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "16px" }}>
-                  {job.responsibilities.map((item, idx) => (
-                    <li key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "14px", color: "#334155", fontSize: "1rem", lineHeight: 1.65 }}>
-                      <span style={{ color: "var(--nr-blue)", fontSize: "1.2rem", lineHeight: 1, marginTop: "2px", fontWeight: "bold" }}>•</span>
+                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
+                  {job.compensationAndArrangement.map((item, idx) => (
+                    <li key={idx} style={{ display: "flex", gap: "12px", alignItems: "flex-start", lineHeight: 1.65 }}>
+                      <span style={{ color: "var(--nr-blue)", fontWeight: 700 }}>&bull;</span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
+            )}
 
-              {/* Section 3: Qualifications */}
-              <div style={{ borderBottom: "1px solid var(--nr-light-gray)", paddingBottom: "48px" }}>
-                <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--nr-blue)", letterSpacing: "0.15em", textTransform: "uppercase", display: "block", marginBottom: "12px" }}>
-                  What We're Looking For
-                </span>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(1.5rem, 2.5vw, 1.85rem)", fontWeight: 700, color: "var(--nr-deep-navy)", margin: "0 0 16px 0", letterSpacing: "-0.02em" }}>
-                  Qualifications
-                </h2>
-
-                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "16px" }}>
-                  {job.qualifications.map((item, idx) => (
-                    <li key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "14px", color: "#334155", fontSize: "1rem", lineHeight: 1.65 }}>
-                      <span style={{ color: "var(--nr-teal)", fontSize: "1.2rem", lineHeight: 1, marginTop: "2px", fontWeight: "bold" }}>✓</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Section 4: APPLICATION */}
-              <div style={{ 
-                background: "var(--nr-soft-white)", 
-                borderRadius: "24px", 
-                border: "1px solid var(--nr-light-gray)", 
-                padding: "44px 40px",
-                boxShadow: "0 4px 24px rgba(0, 0, 0, 0.02)"
-              }}>
-                <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--nr-blue)", letterSpacing: "0.15em", textTransform: "uppercase", display: "block", marginBottom: "8px" }}>
-                  Join Our Team
-                </span>
-                <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(1.6rem, 2.8vw, 2.1rem)", fontWeight: 800, color: "var(--nr-deep-navy)", margin: "0 0 16px 0", letterSpacing: "-0.02em" }}>
-                  Ready to Apply?
-                </h2>
-                
-                <p style={{ color: "var(--nr-medium-gray)", fontSize: "1rem", lineHeight: 1.6, marginBottom: "28px", maxWidth: "680px" }}>
-                  Click below to submit your application directly to our hiring team via <strong style={{ color: "var(--nr-deep-navy)" }}>{job.applyEmail}</strong>.
-                </p>
-
-                {/* Application Button Area */}
-                <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap", marginBottom: "28px" }}>
-                  {job.applyMode === "opening_soon" || job.status === "opening_soon" ? (
-                    <div style={{ 
-                      display: "inline-flex", 
-                      alignItems: "center", 
-                      padding: "12px 28px", 
-                      background: "#E2E8F0", 
-                      color: "#64748B", 
-                      borderRadius: "var(--nr-radius-full)", 
-                      fontSize: "0.875rem", 
-                      fontWeight: 600,
-                      letterSpacing: "0.02em"
-                    }}>
-                      Applications opening soon
-                    </div>
-                  ) : job.applyMode === "linkedin" && job.linkedInUrl ? (
-                    <MagneticButton>
-                      <a 
-                        href={job.linkedInUrl} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="btn-primary"
-                        onClick={handleApplyClick}
-                      >
-                        Apply on LinkedIn
-                      </a>
-                    </MagneticButton>
-                  ) : (
-                    <MagneticButton>
-                      <a 
-                        href={mailtoUrl}
-                        className="btn-primary"
-                        onClick={handleApplyClick}
-                      >
-                        Apply Now
-                      </a>
-                    </MagneticButton>
-                  )}
-                </div>
-
-                {/* Required Note Below Application Button */}
-                <div style={{ 
-                  background: "var(--nr-white)", 
-                  borderRadius: "14px", 
-                  padding: "20px 24px", 
-                  border: "1px solid rgba(40, 88, 240, 0.15)",
-                  display: "flex",
-                  gap: "14px",
-                  alignItems: "flex-start"
-                }}>
-                  <div style={{ color: "var(--nr-blue)", marginTop: "2px", flexShrink: 0 }}>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="10"/>
-                      <line x1="12" y1="16" x2="12" y2="12"/>
-                      <line x1="12" y1="8" x2="12.01" y2="8"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <strong style={{ display: "block", color: "var(--nr-deep-navy)", fontSize: "0.875rem", marginBottom: "4px" }}>
-                      Application Instructions
-                    </strong>
-                    <p style={{ color: "#475569", fontSize: "0.9375rem", lineHeight: 1.6, margin: 0 }}>
-                      {job.applicationNote}
-                    </p>
-                  </div>
-                </div>
-
-              </div>
-
-            </div>
-
+            {/* Application Form */}
+            {job.status === "open" && <JobApplicationForm job={job} />}
           </div>
         </section>
-
       </main>
 
       <Footer />

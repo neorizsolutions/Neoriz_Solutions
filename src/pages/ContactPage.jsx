@@ -11,18 +11,21 @@ import useSEO from "../hooks/useSEO";
 export default function ContactPage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
-  const isDiscovery = new URLSearchParams(location.search).get("type") === "discovery";
+  const params = new URLSearchParams(location.search);
+  const isDiscovery = params.get("type") === "discovery";
+  const preselectedService = params.get("service") || "";
 
-  const [formData, setFormData] = useState({ 
-    name: "", 
-    email: "", 
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
     company: "",
-    projectType: isDiscovery ? "Discovery Call / Consultation" : "", 
+    projectType: isDiscovery ? "Discovery Call / Consultation" : preselectedService,
     budget: "",
     timeline: "",
     message: "",
     bot_field: ""
   });
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -53,6 +56,7 @@ export default function ContactPage() {
     if (!formData.name.trim()) newErrors.name = "Please enter your name.";
     if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = "Please enter a valid email address.";
     if (!formData.message.trim()) newErrors.message = "Please tell us about your project.";
+    if (!privacyAccepted) newErrors.privacy = "Please acknowledge our Privacy Policy to submit your enquiry.";
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -88,12 +92,12 @@ export default function ContactPage() {
     padding: "16px 20px",
     border: error ? "1px solid #FF3333" : "1px solid #EAEAEA",
     borderRadius: "12px",
-    background: "#FFFFFF",
+    background: "var(--nr-surface-elevated, #FFFFFF)",
     fontSize: "1rem",
     outline: "none",
     transition: "all 0.3s ease",
     fontFamily: "var(--font-primary)",
-    color: "var(--nr-deep-navy)"
+    color: "var(--nr-heading-color, var(--nr-deep-navy))"
   });
 
   const labelStyle = {
@@ -117,7 +121,7 @@ export default function ContactPage() {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.6 }}
-        style={{ background: "#FFFFFF", color: "#000000", minHeight: "100vh", paddingTop: "115px", paddingBottom: "80px" }}
+        style={{ background: "var(--nr-surface, #FFFFFF)", color: "var(--nr-text-color, #000000)", minHeight: "100vh", paddingTop: "115px", paddingBottom: "80px" }}
         className="bg-grid-pattern bg-radial-gradient"
       >
         <div className="container">
@@ -129,48 +133,48 @@ export default function ContactPage() {
               <div style={{ color: "var(--nr-blue)", fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "24px", fontSize: "0.875rem" }}>
                 Start a Conversation
               </div>
-              <h1 className="section-title" style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 5vw, 4rem)", letterSpacing: "-0.04em", marginBottom: "32px", lineHeight: "1.1", color: "var(--nr-deep-navy)" }}>
+              <h1 className="section-title" style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 5vw, 4rem)", letterSpacing: "-0.04em", marginBottom: "32px", lineHeight: "1.1", color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>
                 WHAT ARE YOU<br />READY TO BUILD?
               </h1>
-              <p className="section-description" style={{ color: "var(--nr-medium-gray)", fontSize: "1.25rem", lineHeight: 1.6, marginBottom: "60px", maxWidth: "480px" }}>
+              <p className="section-description" style={{ color: "var(--nr-text-muted, var(--nr-medium-gray))", fontSize: "1.25rem", lineHeight: 1.6, marginBottom: "60px", maxWidth: "480px" }}>
                 Whether you have a clear plan or just the beginning of an idea, NEORIZ can help turn it into an engineered digital solution. Let's discuss your objectives.
               </p>
 
               <div style={{ display: "flex", flexDirection: "column", gap: "40px" }}>
                 <div style={{ display: "flex", alignItems: "start", gap: "20px" }}>
-                  <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "var(--nr-soft-white)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--nr-blue)" }}>
+                  <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "var(--nr-surface-alt, var(--nr-soft-white))", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--nr-blue)" }}>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                   </div>
                   <div>
-                    <div style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--nr-medium-gray)", marginBottom: "4px" }}>Email Inquiry</div>
-                    <a href="mailto:hello@neorizsolutions.com" style={{ fontSize: "1.25rem", fontWeight: "500", color: "var(--nr-deep-navy)", textDecoration: "none" }}>hello@neorizsolutions.com</a>
+                    <div style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--nr-text-muted, var(--nr-medium-gray))", marginBottom: "4px" }}>Email Inquiry</div>
+                    <a href="mailto:hello@neorizsolutions.com" style={{ fontSize: "1.25rem", fontWeight: "500", color: "var(--nr-heading-color, var(--nr-deep-navy))", textDecoration: "none" }}>hello@neorizsolutions.com</a>
                   </div>
                 </div>
 
                 <div style={{ display: "flex", alignItems: "start", gap: "20px" }}>
-                  <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "var(--nr-soft-white)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--nr-blue)" }}>
+                  <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "var(--nr-surface-alt, var(--nr-soft-white))", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--nr-blue)" }}>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                   </div>
                   <div>
-                    <div style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--nr-medium-gray)", marginBottom: "4px" }}>WhatsApp / Direct</div>
-                    <a href="https://wa.me/919447261739" target="_blank" rel="noopener noreferrer" style={{ fontSize: "1.25rem", fontWeight: "500", color: "var(--nr-deep-navy)", textDecoration: "none" }}>+91 9447261739</a>
+                    <div style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--nr-text-muted, var(--nr-medium-gray))", marginBottom: "4px" }}>WhatsApp / Direct</div>
+                    <a href="https://wa.me/919447261739" target="_blank" rel="noopener noreferrer" style={{ fontSize: "1.25rem", fontWeight: "500", color: "var(--nr-heading-color, var(--nr-deep-navy))", textDecoration: "none" }}>+91 9447261739</a>
                   </div>
                 </div>
 
                 <div style={{ display: "flex", alignItems: "start", gap: "20px" }}>
-                  <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "var(--nr-soft-white)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--nr-blue)" }}>
+                  <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "var(--nr-surface-alt, var(--nr-soft-white))", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--nr-blue)" }}>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                   </div>
                   <div>
-                    <div style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--nr-medium-gray)", marginBottom: "4px" }}>Headquarters</div>
-                    <div style={{ fontSize: "1.25rem", fontWeight: "500", color: "var(--nr-deep-navy)" }}>Kochi / Infopark, Kerala, India</div>
+                    <div style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--nr-text-muted, var(--nr-medium-gray))", marginBottom: "4px" }}>Headquarters</div>
+                    <div style={{ fontSize: "1.25rem", fontWeight: "500", color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>Kochi / Infopark, Kerala, India</div>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Right Column: Form */}
-            <div style={{ background: "var(--nr-white)", border: "1px solid var(--nr-light-gray)", borderRadius: "24px", padding: "48px", boxShadow: "var(--nr-shadow-xl)" }}>
+            <div style={{ background: "var(--nr-surface-elevated, var(--nr-white))", border: "1px solid var(--nr-border-color, var(--nr-light-gray))", borderRadius: "24px", padding: "48px", boxShadow: "var(--nr-shadow-xl)" }}>
               
               <AnimatePresence mode="wait">
                 {!isSubmitted ? (
@@ -265,13 +269,16 @@ export default function ContactPage() {
                             onBlur={(e) => e.target.style.borderColor = "#EAEAEA"}
                             disabled={isSubmitting}
                           >
-                            <option value="">Select an option...</option>
+                            <option value="">Select a service or enquiry type...</option>
+                            <option value="Project Enquiry">Project Enquiry</option>
                             <option value="Discovery Call / Consultation">Discovery Call / Consultation</option>
-                            <option value="Website / Digital Experience">Website / Digital Experience</option>
-                            <option value="Web Application">Web Application</option>
-                            <option value="Business Platform">Business Platform</option>
-                            <option value="Custom Software">Custom Software</option>
+                            <option value="Website Development">Website Development</option>
+                            <option value="Mobile Application Development">Mobile Application Development</option>
+                            <option value="Custom Software Development">Custom Software Development</option>
+                            <option value="Digital Marketing">Digital Marketing</option>
+                            <option value="Branding and Graphic Design">Branding and Graphic Design</option>
                             <option value="UI/UX Design">UI/UX Design</option>
+                            <option value="Business Automation">Business Automation</option>
                             <option value="Other">Other</option>
                           </select>
                         </div>
@@ -317,6 +324,26 @@ export default function ContactPage() {
                           aria-describedby={errors.message ? "message-error" : undefined}
                         />
                         {errors.message && <span id="message-error" style={{ fontSize: "0.75rem", color: "#FF3333", marginTop: "6px", display: "block" }}>{errors.message}</span>}
+                      </div>
+
+                      <div>
+                        <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", fontSize: "0.875rem", color: "var(--nr-medium-gray)", cursor: "pointer", lineHeight: 1.5 }}>
+                          <input
+                            type="checkbox"
+                            checked={privacyAccepted}
+                            onChange={(e) => {
+                              setPrivacyAccepted(e.target.checked);
+                              if (errors.privacy) setErrors({ ...errors, privacy: "" });
+                            }}
+                            style={{ marginTop: "3px", width: "16px", height: "16px", flexShrink: 0 }}
+                            disabled={isSubmitting}
+                          />
+                          <span>
+                            I agree to Neoriz Solutions processing my enquiry details in accordance with the{" "}
+                            <a href="/privacy-policy" style={{ color: "var(--nr-blue)", textDecoration: "underline" }}>Privacy Policy</a>. *
+                          </span>
+                        </label>
+                        {errors.privacy && <span style={{ fontSize: "0.75rem", color: "#FF3333", marginTop: "6px", display: "block" }}>{errors.privacy}</span>}
                       </div>
 
                       {submitError && (

@@ -9,10 +9,9 @@ import FeaturedWork from "../sections/FeaturedWork";
 import ScrollingMarquee from "../components/ScrollingMarquee";
 import Process from "../sections/Process";
 import WhyChooseUs from "../sections/WhyChooseUs";
+import FAQSection from "../components/FAQSection";
 import Contact from "../sections/Contact";
 import Footer from "../sections/Footer";
-
-
 import useSEO from "../hooks/useSEO";
 
 export default function Home() {
@@ -23,10 +22,10 @@ export default function Home() {
 
   useSEO({
     title: "Neoriz Solutions | Digital Products, Websites & Platforms",
-    description: "Neoriz Solutions builds premium custom web applications, digital platforms, and business systems focused on performance and seamless user experiences.",
+    description:
+      "Neoriz Solutions builds premium custom web applications, mobile apps, digital platforms, UI/UX design, digital marketing, and business automation systems.",
     url: "https://neorizsolutions.com"
   });
-
 
   useEffect(() => {
     if (window.location.hash) {
@@ -43,47 +42,26 @@ export default function Home() {
 
   return (
     <>
-
-      {/* Premium custom cursor */}
       <CustomCursor />
-
-
-      {/* Navigation */}
       <Navbar onToggleMenu={toggleMenu} isMenuOpen={isMenuOpen} />
       <MobileMenu isOpen={isMenuOpen} onClose={closeMenu} />
 
-      {/* Main Content */}
       <main style={{ position: "relative" }}>
-        
-        {/* 02. Hero */}
         <Hero />
-        
-        {/* 03. Services (Core Capabilities) - Redesigned immediately after Hero */}
         <Services />
-        
-        {/* 04. Vision & Mission Section */}
         <VisionMission />
-        
-        {/* 05. Selected Work */}
         <FeaturedWork />
-        
-        {/* 06. Technology Marquee Section */}
+
         <section className="marquee-section" style={{ background: "var(--nr-soft-white)" }}>
           <ScrollingMarquee />
         </section>
 
-        {/* 07. Process / How We Work */}
         <Process />
-        
-        {/* 08. Why NEORIZ */}
         <WhyChooseUs />
-        
-        {/* 10. Final Call To Action */}
+        <FAQSection />
         <Contact />
-        
       </main>
 
-      {/* 11. Premium Footer */}
       <Footer />
     </>
   );

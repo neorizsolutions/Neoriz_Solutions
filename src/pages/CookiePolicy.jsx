@@ -4,9 +4,11 @@ import MobileMenu from "../components/MobileMenu";
 import CustomCursor from "../components/CustomCursor";
 import Footer from "../sections/Footer";
 import useSEO from "../hooks/useSEO";
+import { useCookieConsent } from "../context/CookieConsentContext";
 
 export default function CookiePolicy() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { openPreferences } = useCookieConsent();
 
   useSEO({
     title: "Cookie Policy | Neoriz Solutions",
@@ -129,9 +131,24 @@ export default function CookiePolicy() {
                   <li>Configure your browser to reject all cookies automatically.</li>
                   <li>Clear all cookies and local data whenever you close your browser.</li>
                 </ul>
-                <p style={{ margin: 0, color: "var(--nr-medium-gray)", fontSize: "0.9375rem" }}>
-                  To adjust these settings, consult your browser's Help documentation (e.g., Chrome, Safari, Firefox, or Edge). Because Neoriz Solutions does not rely on tracking cookies, disabling non-essential cookies will not impair your ability to browse our portfolio or submit inquiries.
+                <p style={{ margin: "0 0 16px 0", color: "var(--nr-medium-gray)", fontSize: "0.9375rem" }}>
+                  To adjust these settings, you can use our Cookie Preferences panel at any time or consult your browser&apos;s Help documentation. Job applications and contact forms continue to work fully even when all optional cookies are rejected.
                 </p>
+                <button
+                  type="button"
+                  onClick={openPreferences}
+                  style={{
+                    padding: "10px 20px",
+                    borderRadius: "9999px",
+                    background: "var(--nr-blue)",
+                    color: "#FFFFFF",
+                    fontWeight: 600,
+                    fontSize: "0.875rem",
+                    cursor: "pointer"
+                  }}
+                >
+                  Manage Cookie Preferences
+                </button>
               </section>
 
               <section style={{ marginBottom: "48px" }}>

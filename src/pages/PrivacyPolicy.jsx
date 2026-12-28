@@ -79,7 +79,11 @@ export default function PrivacyPolicy() {
                     <strong>Direct Communications:</strong> Information provided when communicating directly with our engineering or advisory team via email (<code>hello@neorizsolutions.com</code>) or messaging channels.
                   </li>
                   <li>
-                    <strong>Technical & Server Log Data:</strong> Basic HTTP request data automatically transmitted by web browsers, including IP addresses, browser user agents, and referral timestamps recorded for system security, abuse prevention, and network debugging.
+                    <strong>Technical &amp; Server Log Data:</strong> Basic HTTP request data automatically transmitted by web browsers, including IP addresses, browser user agents, and referral timestamps recorded for system security, abuse prevention, and network debugging.
+                  </li>
+                  <li>
+                    <strong>Recruitment &amp; Job Applications:</strong> When you apply for a role through our Careers portal, we collect your contact details, city/state, résumé (PDF/DOCX), screening responses, and optional portfolio/LinkedIn links as detailed in our{" "}
+                    <a href="/applicant-privacy-notice" style={{ color: "var(--nr-blue)", textDecoration: "underline" }}>Applicant Privacy Notice</a>.
                   </li>
                 </ul>
                 <p style={{ margin: 0, color: "var(--nr-medium-gray)", fontSize: "0.9375rem" }}>

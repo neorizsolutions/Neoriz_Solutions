@@ -26,7 +26,7 @@ export default function Process() {
             <div className="section-label" style={{ color: "var(--nr-teal)", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "16px", fontSize: "0.875rem" }}>
               How We Work
             </div>
-            <h2 className="section-title" style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 4vw, 4rem)", fontWeight: 700, color: "var(--nr-deep-navy)", lineHeight: 1.1, letterSpacing: "-0.02em" }}>
+            <h2 className="section-title" style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 4vw, 4rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", lineHeight: 1.1, letterSpacing: "-0.02em" }}>
               Engineered for success.
             </h2>
           </motion.div>
@@ -36,7 +36,7 @@ export default function Process() {
           {/* Connecting Line (Desktop only) */}
           <div className="process-line-bg hidden md:block" style={{ 
             position: "absolute", top: "40px", left: "10%", right: "10%", height: "1px", 
-            background: "var(--nr-light-gray)" 
+            background: "var(--nr-border-color, var(--nr-light-gray))" 
           }}></div>
           <motion.div className="process-line-active hidden md:block" 
             initial={{ scaleX: 0 }}
@@ -68,8 +68,8 @@ export default function Process() {
                 
                 <div style={{ textAlign: "center" }} className="process-content">
                   <div style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--nr-teal)", marginBottom: "8px" }}>{step.id}</div>
-                  <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--nr-deep-navy)", marginBottom: "12px" }}>{step.title}</h3>
-                  <p style={{ fontSize: "0.9375rem", color: "var(--nr-medium-gray)", lineHeight: 1.6 }}>{step.desc}</p>
+                  <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "12px" }}>{step.title}</h3>
+                  <p style={{ fontSize: "0.9375rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.6 }}>{step.desc}</p>
                 </div>
               </motion.div>
             ))}

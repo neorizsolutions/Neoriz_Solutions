@@ -25,7 +25,7 @@ export default function WhyChooseUs() {
   const isInView = useInView(containerRef, { once: true, amount: 0.1 });
 
   return (
-    <section ref={containerRef} className="why" id="why" style={{ padding: "96px 0", background: "var(--nr-deep-navy)", color: "var(--nr-white)" }}>
+    <section ref={containerRef} className="why" id="why" style={{ padding: "96px 0", background: "var(--nr-dark-section, var(--nr-deep-navy))", color: "var(--nr-white)" }}>
       <div className="container">
         
         <div className="grid-system grid-2-col" style={{ alignItems: "start" }}>

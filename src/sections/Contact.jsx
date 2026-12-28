@@ -8,7 +8,7 @@ export default function Contact() {
   const isInView = useInView(containerRef, { once: true, amount: 0.1 });
 
   return (
-    <section ref={containerRef} className="contact bg-grid-pattern-dark" id="contact" style={{ background: "var(--nr-deep-navy)", textAlign: "center", position: "relative", overflow: "hidden", padding: "96px 0" }}>
+    <section ref={containerRef} className="contact bg-grid-pattern-dark" id="contact" style={{ background: "var(--nr-dark-section, var(--nr-deep-navy))", textAlign: "center", position: "relative", overflow: "hidden", padding: "96px 0" }}>
       {/* Subtle Glow */}
       <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: "100%", height: "100%", background: "radial-gradient(circle at center, rgba(8, 200, 176, 0.08) 0%, rgba(40, 88, 240, 0.06) 40%, transparent 70%)", pointerEvents: "none", zIndex: 0 }} />
       
