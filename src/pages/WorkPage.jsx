@@ -50,9 +50,6 @@ export default function WorkPage() {
         <section className="bg-grid-pattern bg-radial-gradient" style={{ padding: "40px 0 30px 0" }}>
           <div className="container">
             <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} style={{ maxWidth: "900px" }}>
-              <div style={{ color: "var(--nr-blue)", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "20px", fontSize: "0.8125rem" }}>
-                Selected Portfolio
-              </div>
               <h1 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(3.25rem, 6.5vw, 5.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", lineHeight: 1.05, letterSpacing: "-0.035em", marginBottom: "28px" }}>
                 PROPRIETARY PRODUCTS.<br />
                 ENGINEERED EXPERIENCES.
@@ -66,7 +63,6 @@ export default function WorkPage() {
 
         {/* 2. Interactive Featured Project Showcase Slider (Fedgix inspired) */}
         <ProjectShowcaseSlider
-          eyebrow="FLAGSHIP SHOWCASE"
           title="Interactive Project Gallery"
           subtitle="Explore our active proprietary platforms and client engagements through an immersive slider."
         />
@@ -78,9 +74,6 @@ export default function WorkPage() {
 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "24px", marginBottom: "48px" }}>
               <div>
-                <div style={{ fontSize: "0.8125rem", textTransform: "uppercase", letterSpacing: "0.15em", color: "var(--nr-blue)", fontWeight: 700, marginBottom: "8px" }}>
-                  Browse Work
-                </div>
                 <h2 style={{ fontSize: "clamp(2rem, 3.5vw, 2.75rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", margin: 0, letterSpacing: "-0.02em" }}>
                   Active Engagements
                 </h2>

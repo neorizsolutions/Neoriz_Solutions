@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import MobileMenu from "../components/MobileMenu";
 import CustomCursor from "../components/CustomCursor";
 import MagneticButton from "../components/MagneticButton";
+import { industriesData } from "../data/industriesData";
 import { servicesData } from "../data/portfolioData";
 
 import useSEO from "../hooks/useSEO";
@@ -14,16 +15,17 @@ export default function ContactPage() {
   const location = useLocation();
   const params = new URLSearchParams(location.search);
   const isDiscovery = params.get("type") === "discovery";
-  const preselectedService = params.get("service") || "";
+  const preselectedService = servicesData.find(({ name }) => name === params.get("service"));
+  const industry = industriesData.find(({ name }) => name === params.get("industry"));
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
-    projectType: isDiscovery ? "Discovery Call / Consultation" : preselectedService,
+    projectType: isDiscovery ? "Discovery Call / Consultation" : preselectedService?.name || (industry ? "Project Enquiry" : ""),
     budget: "",
     timeline: "",
-    message: "",
+    message: industry ? `I would like to discuss solutions for ${industry.name}. ` : "",
     bot_field: ""
   });
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
@@ -77,12 +79,12 @@ export default function ContactPage() {
       const data = await response.json();
       
       if (!response.ok || !data.success) {
-        throw new Error(data.message || "We couldn't send your inquiry right now. Please try again or email us directly at support@neorizsolutions.com.");
+        throw new Error(data.message || "We couldn't send your inquiry right now. Please try again or email us directly at hello@neorizsolutions.com.");
       }
       
       setIsSubmitted(true);
     } catch (err) {
-      setSubmitError(err.message || "We couldn't send your inquiry right now. Please try again or email us directly at support@neorizsolutions.com.");
+      setSubmitError(err.message || "We couldn't send your inquiry right now. Please try again or email us directly at hello@neorizsolutions.com.");
     } finally {
       setIsSubmitting(false);
     }
@@ -131,9 +133,6 @@ export default function ContactPage() {
             
             {/* Left Column: Details */}
             <div>
-              <div style={{ color: "var(--nr-blue)", fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "24px", fontSize: "0.875rem" }}>
-                Start a Conversation
-              </div>
               <h1 className="section-title" style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 5vw, 4rem)", letterSpacing: "-0.04em", marginBottom: "32px", lineHeight: "1.1", color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>
                 WHAT ARE YOU<br />READY TO BUILD?
               </h1>
@@ -273,13 +272,9 @@ export default function ContactPage() {
                             <option value="">Select a service or enquiry type...</option>
                             <option value="Project Enquiry">Project Enquiry</option>
                             <option value="Discovery Call / Consultation">Discovery Call / Consultation</option>
-                            <option value="Website Development">Website Development</option>
-                            <option value="Mobile Application Development">Mobile Application Development</option>
-                            <option value="Custom Software Development">Custom Software Development</option>
-                            <option value="Digital Marketing">Digital Marketing</option>
-                            <option value="Branding and Graphic Design">Branding and Graphic Design</option>
-                            <option value="UI/UX Design">UI/UX Design</option>
-                            <option value="Business Automation">Business Automation</option>
+                            {servicesData.map(({ slug, name }) => (
+                              <option key={slug} value={name}>{name}</option>
+                            ))}
                             <option value="Other">Other</option>
                           </select>
                         </div>
@@ -478,9 +473,6 @@ export default function ContactPage() {
             }}
           >
             <div style={{ maxWidth: "680px", marginBottom: "40px" }}>
-              <div style={{ color: "var(--nr-blue)", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: "12px", fontSize: "0.78rem" }}>
-                What We Deliver
-              </div>
               <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", letterSpacing: "-0.025em", margin: "0 0 12px 0" }}>
                 Service Explanations
               </h2>
@@ -507,14 +499,9 @@ export default function ContactPage() {
                       gap: "10px"
                     }}
                   >
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
-                      <h3 style={{ margin: 0, fontFamily: "var(--nr-font-display)", fontSize: "1.12rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>
-                        {service.name}
-                      </h3>
-                      <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
-                        {service.id}
-                      </span>
-                    </div>
+                    <h3 style={{ margin: 0, fontFamily: "var(--nr-font-display)", fontSize: "1.12rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))" }}>
+                      {service.name}
+                    </h3>
                     <p style={{ margin: 0, fontSize: "0.9rem", lineHeight: 1.6, color: "var(--nr-text-muted, var(--nr-medium-gray))" }}>
                       {service.description}
                     </p>
@@ -531,7 +518,7 @@ export default function ContactPage() {
                           setFormData((prev) => ({ ...prev, projectType: service.name }));
                           setIsSubmitted(false);
                           const formEl = document.getElementById("contact-form-card");
-                          if (formEl) formEl.scrollIntoView({ behavior: "smooth" });
+                          if (formEl) formEl.scrollIntoView();
                         }}
                         style={{
                           padding: "8px 14px",

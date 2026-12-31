@@ -28,7 +28,6 @@ export default function YearEndOffer() {
       <div className="container">
         {!active ? (
           <div className="offer-expired">
-            <p className="offer-eyebrow">YEAR-END WEBSITE OFFER 2026</p>
             <h2 id="offer-heading">This offer has ended.</h2>
             <p>Tell us about your business for a current website quote.</p>
             <Link to="/contact" className="offer-button">Discuss your website <span aria-hidden="true">↗</span></Link>
@@ -37,7 +36,6 @@ export default function YearEndOffer() {
           <>
             <div className="offer-heading-row">
               <div>
-                <p className="offer-eyebrow"><span className="offer-dot" /> LIMITED-TIME · YEAR-END 2026</p>
                 <h2 id="offer-heading">Your next chapter.<br /><span>A website that means business.</span></h2>
                 <p className="offer-intro">Professional websites from ₹3,499. Choose your plan and start building your online presence.</p>
               </div>

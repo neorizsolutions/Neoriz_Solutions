@@ -6,7 +6,6 @@ const INITIAL_VISIBLE_COUNT = 5;
 
 export default function FAQSection({
   title = "Frequently Asked Questions",
-  eyebrow = "FAQ",
   subtitle = "",
   fixedCategory = null,
   id = "faq"
@@ -27,13 +26,10 @@ export default function FAQSection({
   return (
     <section className="nr-faq-section" id={id}>
       <div className="container" style={{ maxWidth: "880px" }}>
-        <div className="nr-faq-header">
-          <div>
-            {eyebrow && <span className="nr-faq-eyebrow">{eyebrow}</span>}
-            <h2 className="nr-faq-title">{title}</h2>
-            {subtitle && <p className="nr-faq-subtitle">{subtitle}</p>}
-          </div>
-        </div>
+        <header className="nr-faq-header">
+          <h2 className="nr-faq-title">{title}</h2>
+          {subtitle && <p className="nr-faq-subtitle">{subtitle}</p>}
+        </header>
 
         <div className="nr-faq-list">
           {visibleItems.map((item) => {

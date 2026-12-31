@@ -38,7 +38,7 @@ return (<>
                   <Link
                     to={`/project/${project.slug}`}
                     className="nr-showcase-cta-primary"
-                    aria-label={`View full case study for ${project.name}`}
+                    aria-label={`View Case Study for ${project.name}`}
                   >
                     <span>View Case Study</span>
                     <span className="nr-showcase-arrow" aria-hidden="true">→</span>
@@ -50,7 +50,7 @@ return (<>
                       target="_blank"
                       rel="noopener noreferrer"
                       className="nr-showcase-cta-secondary"
-                      aria-label={`Open live project for ${project.name} in a new tab`}
+                      aria-label={`${project.ctaLabel || "Live Demo"} for ${project.name} (opens in a new tab)`}
                     >
                       <span>{project.ctaLabel || "Live Demo"}</span>
                       <span className="nr-showcase-ext" aria-hidden="true">↗</span>

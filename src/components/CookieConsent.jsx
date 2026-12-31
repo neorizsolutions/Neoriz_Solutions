@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   useCookieConsent,
@@ -21,6 +21,22 @@ export default function CookieConsent() {
   } = useCookieConsent();
 
   const [draft, setDraft] = useState(preferences);
+  const bannerRef = useRef(null);
+
+  // The consent notice wraps differently as the viewport and font size change.
+  useLayoutEffect(() => {
+    const banner = bannerRef.current;
+    if (!banner) return;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty("--nr-cookie-height", banner.offsetHeight + "px");
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(banner);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--nr-cookie-height");
+    };
+  }, [showBanner]);
 
   useEffect(() => {
     if (!showPreferences) return;
@@ -48,6 +64,7 @@ export default function CookieConsent() {
     <>
       {showBanner && (
         <aside
+          ref={bannerRef}
           className="nr-cookie-banner"
           role="dialog"
           aria-live="polite"
@@ -113,12 +130,9 @@ export default function CookieConsent() {
             aria-labelledby="nr-cookie-modal-title"
           >
             <div className="nr-cookie-modal-header">
-              <div>
-                <span className="nr-cookie-modal-eyebrow">Privacy Controls &bull; v{CONSENT_VERSION}</span>
-                <h2 id="nr-cookie-modal-title" className="nr-cookie-modal-title">
-                  Cookie Preferences
-                </h2>
-              </div>
+              <h2 id="nr-cookie-modal-title" className="nr-cookie-modal-title">
+                Cookie Preferences
+              </h2>
               <button
                 type="button"
                 className="nr-cookie-modal-close"
@@ -234,6 +248,9 @@ export default function CookieConsent() {
                     Cookie Policy
                   </Link>{" "}
                   for full details.
+                </p>
+                <p className="nr-cookie-audit-note">
+                  Consent version {CONSENT_VERSION}
                 </p>
               </div>
             </div>

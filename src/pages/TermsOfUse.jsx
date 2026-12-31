@@ -29,9 +29,6 @@ export default function TermsOfUse() {
         {/* Header Hero */}
         <section className="bg-grid-pattern bg-radial-gradient" style={{ padding: "40px 0 40px 0", borderBottom: "1px solid var(--nr-border-color, var(--nr-light-gray))" }}>
           <div className="container" style={{ maxWidth: "860px" }}>
-            <div style={{ color: "var(--nr-blue)", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "16px", fontSize: "0.8125rem" }}>
-              Legal Documentation
-            </div>
             <h1 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 5vw, 3.75rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", lineHeight: 1.1, letterSpacing: "-0.03em", marginBottom: "20px" }}>
               Terms of Use
             </h1>

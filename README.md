@@ -296,13 +296,16 @@ cp .env.example .env.local
 Populate the required secrets:
 
 ```env
-# Resend API Key (Required for /api/contact)
+# Server-side Resend key for both /api/contact and /api/apply
 RESEND_API_KEY=re_your_api_key_here
 
 # Recipient address for project inquiries
 CONTACT_EMAIL=hello@neorizsolutions.com
 
-# Verified sender address
+# Recipient address for job applications
+CAREERS_EMAIL=hradmin@neorizsolutions.com
+
+# Local test sender. Configure a verified sender for production.
 EMAIL_FROM=NEORIZ Solutions <onboarding@resend.dev>
 ```
 
@@ -320,12 +323,10 @@ EMAIL_FROM=NEORIZ Solutions <onboarding@resend.dev>
 
 ## Deployment
 
-The project is pre-configured for seamless zero-config deployment on **Vercel**:
-
-1. **SPA Routing**: `vercel.json` provides rewrite rules (`/* -> /index.html`) ensuring deep links and sub-routes reload cleanly.
-2. **Serverless Functions**: The `api/` directory is automatically recognized by Vercel as serverless server endpoints without custom build configuration.
-3. **Build Command**: Set build command to `npm run build` and output directory to `dist`.
-4. **Environment Variables**: Add `RESEND_API_KEY`, `CONTACT_EMAIL`, and `EMAIL_FROM` in your Vercel Project Settings under **Environment Variables**.
+1. Use the project root for the Vercel deployment. Include `api/`, `vercel.json`, `public/`, `scripts/` and the Vite source. Uploading only `dist/` omits the contact and application handlers.
+2. Run `npm ci`, `npm run lint` and `npm run build`. The build regenerates the sitemap and robots file. The output directory is `dist`.
+3. Configure `RESEND_API_KEY`, `CONTACT_EMAIL`, `CAREERS_EMAIL` and a verified production `EMAIL_FROM` in the hosting environment. Keep these values server-side. Leave `VITE_HERO_VIDEO_URL` unset for the bundled desktop and mobile videos.
+4. Use `npm run preview` for local frontend checks. Check the homepage, direct project URLs, service links and both forms. Production email delivery needs the hosted API handlers and configured sender.
 
 ---
 

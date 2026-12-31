@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import MobileMenu from "../components/MobileMenu";
-import CustomCursor from "../components/CustomCursor";
 import Hero from "../sections/Hero";
+import ClientLogoMarquee from "../components/ClientLogoMarquee";
+import EnterpriseTrust from "../sections/EnterpriseTrust";
 import Services from "../sections/Services";
+import Industries from "../sections/Industries";
 import VisionMission from "../sections/VisionMission";
 import FeaturedWork from "../sections/FeaturedWork";
-import ScrollingMarquee from "../components/ScrollingMarquee";
 import Process from "../sections/Process";
 import WhyChooseUs from "../sections/WhyChooseUs";
 import FAQSection from "../components/FAQSection";
@@ -27,34 +29,29 @@ export default function Home() {
     url: "https://neorizsolutions.com"
   });
 
+  const location = useLocation();
   useEffect(() => {
-    if (window.location.hash) {
-      const id = window.location.hash.substring(1);
-      const element = document.getElementById(id);
-      if (element) {
-        const timer = setTimeout(() => {
-          element.scrollIntoView({ behavior: "smooth" });
-        }, 100);
-        return () => clearTimeout(timer);
-      }
-    }
-  }, []);
+    if (!location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: still ? "instant" : "smooth" });
+  }, [location]);
 
   return (
     <>
-      <CustomCursor />
       <Navbar onToggleMenu={toggleMenu} isMenuOpen={isMenuOpen} />
       <MobileMenu isOpen={isMenuOpen} onClose={closeMenu} />
 
       <main style={{ position: "relative" }}>
         <Hero />
+        <ClientLogoMarquee />
+        <EnterpriseTrust />
         <Services />
+        <Industries />
         <VisionMission />
         <FeaturedWork />
-
-        <section className="marquee-section" style={{ background: "var(--nr-soft-white)" }}>
-          <ScrollingMarquee />
-        </section>
 
         <Process />
         <WhyChooseUs />

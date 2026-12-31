@@ -32,9 +32,6 @@ export default function ApplicantPrivacyNotice() {
           style={{ padding: "40px 0", borderBottom: "1px solid var(--nr-border-color, var(--nr-light-gray))" }}
         >
           <div className="container" style={{ maxWidth: "860px" }}>
-            <div style={{ color: "var(--nr-blue)", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "16px", fontSize: "0.8125rem" }}>
-              Recruitment &amp; Privacy
-            </div>
             <h1 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.2rem, 4.6vw, 3.4rem)", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.03em", marginBottom: "16px" }}>
               Applicant Privacy Notice
             </h1>

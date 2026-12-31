@@ -6,6 +6,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 import { CookieConsentProvider } from "./context/CookieConsentContext";
 import CookieConsent from "./components/CookieConsent";
 import ScrollToTopButton from "./components/ScrollToTopButton";
+import Preloader from "./components/Preloader";
 
 const OffersPage = lazy(() => import("./pages/OffersPage"));
 const CaseStudy = lazy(() => import("./pages/CaseStudy"));
@@ -27,7 +28,7 @@ export default function App() {
       <ThemeProvider>
         <CookieConsentProvider>
           <Router>
-            <div className="site-square-grid-bg" aria-hidden="true" />
+            <Preloader />
             <Suspense fallback={<div role="status" aria-label="Loading page" style={{ minHeight: "100vh" }} />}>
               <Routes>
                 <Route path="/" element={<Home />} />

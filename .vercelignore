@@ -1,0 +1,13 @@
+# Local configuration, tool caches and generated output
+.env
+.env.*
+.npm-cache/
+node_modules/
+dist/
+
+# Local reports and screenshots at the repository root
+/*.jpg
+/*report*.html
+/*report*.json
+/mobile-*.json
+/portfolio-*.json

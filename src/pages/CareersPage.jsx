@@ -96,7 +96,6 @@ export default function CareersPage() {
         <section className="nr-why-section">
           <div className="container">
             <div className="nr-why-card">
-              <span className="nr-job-dept">Why Work With Us</span>
               <h2
                 style={{
                   fontFamily: "var(--nr-font-display)",
@@ -140,7 +139,6 @@ export default function CareersPage() {
           <div className="container" style={{ maxWidth: "1040px" }}>
             <div className="nr-openings-header">
               <div>
-                <span className="nr-job-dept">Current Openings</span>
                 <h2
                   style={{
                     fontFamily: "var(--nr-font-display)",
@@ -227,7 +225,6 @@ export default function CareersPage() {
           <div className="container" style={{ maxWidth: "1000px" }}>
             <div className="nr-general-app-card">
               <div style={{ maxWidth: "600px" }}>
-                <span className="nr-job-dept">General Application</span>
                 <h2
                   style={{
                     fontFamily: "var(--nr-font-display)",

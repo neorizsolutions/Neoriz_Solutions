@@ -272,7 +272,6 @@ export default function JobDetailPage() {
 
             {/* About Neoriz Solutions */}
             <div style={{ borderBottom: "1px solid var(--nr-border-color, #E2E8F0)", paddingBottom: "36px" }}>
-              <span className="nr-job-dept">About Neoriz Solutions</span>
               <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.65rem", fontWeight: 700, margin: "0 0 12px" }}>
                 Who We Are
               </h2>
@@ -283,7 +282,6 @@ export default function JobDetailPage() {
 
             {/* About the Opportunity */}
             <div style={{ borderBottom: "1px solid var(--nr-border-color, #E2E8F0)", paddingBottom: "36px" }}>
-              <span className="nr-job-dept">About the Opportunity</span>
               <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.65rem", fontWeight: 700, margin: "0 0 12px" }}>
                 Key Responsibilities
               </h2>
@@ -302,7 +300,6 @@ export default function JobDetailPage() {
 
             {/* Qualifications */}
             <div style={{ borderBottom: "1px solid var(--nr-border-color, #E2E8F0)", paddingBottom: "36px" }}>
-              <span className="nr-job-dept">Requirements</span>
               <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.65rem", fontWeight: 700, margin: "0 0 16px" }}>
                 Qualifications
               </h2>
@@ -319,7 +316,6 @@ export default function JobDetailPage() {
             {/* Compensation & Work Arrangement */}
             {job.compensationAndArrangement && (
               <div style={{ borderBottom: "1px solid var(--nr-border-color, #E2E8F0)", paddingBottom: "36px" }}>
-                <span className="nr-job-dept">Terms &amp; Structure</span>
                 <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "1.65rem", fontWeight: 700, margin: "0 0 16px" }}>
                   Compensation and Work Arrangement
                 </h2>

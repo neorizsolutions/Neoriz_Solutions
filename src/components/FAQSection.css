@@ -5,20 +5,7 @@
 }
 
 .nr-faq-header {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
   margin-bottom: 28px;
-}
-
-.nr-faq-eyebrow {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--nr-text-muted, var(--nr-medium-gray));
-  margin-bottom: 8px;
 }
 
 .nr-faq-title {

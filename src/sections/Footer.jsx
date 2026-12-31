@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import logoPrimary from "../assets/brand/neoriz-logo-horizontal-dark.svg";
 import { servicesData } from "../data/portfolioData";
 import { getActiveJobs } from "../data/careersData";
@@ -6,8 +6,6 @@ import { useCookieConsent } from "../context/CookieConsentContext";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const location = useLocation();
-  const isHome = location.pathname === "/";
   const { openPreferences } = useCookieConsent();
   const hasActiveVacancies = getActiveJobs().length > 0;
 
@@ -25,23 +23,17 @@ export default function Footer() {
         <div className="footer-main-grid">
           {/* Column 1: Brand Identity */}
           <div className="footer-col footer-col-brand">
-            {isHome ? (
-              <a href="#hero" className="footer-brand-logo-link" aria-label="Neoriz Solutions Home">
-                <img src={logoPrimary} alt="Neoriz Solutions" className="footer-brand-logo" />
-              </a>
-            ) : (
-              <Link to="/" className="footer-brand-logo-link" aria-label="Neoriz Solutions Home">
-                <img src={logoPrimary} alt="Neoriz Solutions" className="footer-brand-logo" />
-              </Link>
-            )}
+            <Link to="/#hero" className="footer-brand-logo-link" aria-label="Neoriz Solutions Home">
+              <img src={logoPrimary} alt="Neoriz Solutions" className="footer-brand-logo" />
+            </Link>
             <p className="footer-brand-tagline">
-              Building digital experiences, custom software, and business automation that move companies forward.
+              Custom software, cloud platforms and business automation from Kochi, India.
             </p>
           </div>
 
           {/* Column 2: Where to Find Us */}
           <div className="footer-col footer-col-contact">
-            <h4 className="footer-col-title">Contact Information</h4>
+            <h2 className="footer-col-title">Contact Information</h2>
             <ul className="footer-contact-list">
               <li className="footer-contact-item">
                 <div className="footer-icon-circle" aria-hidden="true">
@@ -97,14 +89,15 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Quick Links */}
+          {/* Column 3: Company & Insights */}
           <div className="footer-col footer-col-links">
-            <h4 className="footer-col-title">Quick Links</h4>
+            <h2 className="footer-col-title">Company</h2>
             <nav className="footer-nav-list" aria-label="Footer Quick Links">
-              {renderQuickLink("/", "Home")}
-              {renderQuickLink("/about", "About")}
-              {renderQuickLink("/process", "Process")}
-              {renderQuickLink("/work", "Work")}
+              {renderQuickLink("/#hero", "Home")}
+              {renderQuickLink("/about", "About Us")}
+              {renderQuickLink("/process", "Delivery Process")}
+              {renderQuickLink("/work", "Case Studies")}
+              {renderQuickLink("/#industries", "Industries")}
               {renderQuickLink(
                 "/careers",
                 "Careers",
@@ -116,21 +109,15 @@ export default function Footer() {
             </nav>
           </div>
 
-          {/* Column 4: Services */}
+          {/* Column 4: Center of Excellence */}
           <div className="footer-col footer-col-services">
-            <h4 className="footer-col-title">Services</h4>
+            <h2 className="footer-col-title">Capabilities</h2>
             <nav className="footer-nav-list" aria-label="Footer Services">
-              {servicesData.map((service) =>
-                isHome ? (
-                  <a key={service.id} href={`#service-${service.slug}`} className="footer-link-item">
-                    {service.name}
-                  </a>
-                ) : (
-                  <Link key={service.id} to="/#services" className="footer-link-item">
-                    {service.name}
-                  </Link>
-                )
-              )}
+              {servicesData.map((service) => (
+                <Link key={service.id} to={`/#service-${service.slug}`} className="footer-link-item">
+                  {service.name}
+                </Link>
+              ))}
             </nav>
           </div>
         </div>
@@ -225,10 +212,10 @@ export default function Footer() {
 
       <style>{`
         .footer-fedgix {
-          background: #000000;
+          background: var(--nr-deep-navy);
           color: #FFFFFF;
           padding: 96px 0 36px 0;
-          border-top: 1px solid rgba(255, 255, 255, 0.08);
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
           position: relative;
         }
         .footer-main-grid {

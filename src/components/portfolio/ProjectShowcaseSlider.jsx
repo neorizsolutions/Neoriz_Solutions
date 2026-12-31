@@ -52,7 +52,6 @@ const projectThemeMap = {
 const imageSpotlight = createSmoothSpotlight({ lerpFactor: 0.085 });
 
 export default function ProjectShowcaseSlider({
-  eyebrow = "SELECTED WORK",
   title = "Proprietary Products & Engineered Experiences",
   subtitle = "Explore our digital platforms and custom architectures built for operational performance."
 }) {
@@ -229,18 +228,9 @@ export default function ProjectShowcaseSlider({
       <div className="container">
         
         {/* Section Header */}
-        {(eyebrow || title) && (
+        {title && (
           <div className="nr-showcase-header">
-            {eyebrow && (
-              <div className="nr-showcase-eyebrow">
-                {eyebrow}
-              </div>
-            )}
-            {title && (
-              <h2 className="nr-showcase-main-title">
-                {title}
-              </h2>
-            )}
+            <h2 className="nr-showcase-main-title">{title}</h2>
             {subtitle && (
               <p className="nr-showcase-main-subtitle">
                 {subtitle}

@@ -54,7 +54,7 @@ export const additionalProjects = [
     industry: "Hospitality / Biriyani & Kerala Cafe Favourites",
     projectType: "client",
     featured: true,
-    website: "https://cafeserenity.neorizsolutions.com/",
+    website: "https://cafeserenity.in/",
     ctaLabel: "View Live Website",
     image: "/images/portfolio/cafe-serenity/mockups/cafe-serenity-hero.png",
     gallery: [

@@ -1,10 +1,8 @@
 .year-end-offer { padding: 100px 0; background: var(--nr-dark-section, #09090B); color: #fff; scroll-margin-top: 100px; }
 .offer-heading-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: end; margin-bottom: 44px; }
-.offer-eyebrow { display: flex; align-items: center; gap: 10px; color: #73e6d6; font-size: 12px; font-weight: 700; letter-spacing: .12em; margin-bottom: 20px; }
-.offer-dot { width: 7px; height: 7px; border-radius: 50%; background: #73e6d6; }
 .year-end-offer h2 { color: #fff; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.15; margin-bottom: 18px; }
 .year-end-offer h2 span { color: #aebdd2; }
-.offer-intro, .offer-expired > p:not(.offer-eyebrow) { color: #bcc9db; font-size: 15px; }
+.offer-intro, .offer-expired > p { color: #bcc9db; font-size: 15px; }
 .offer-deadline { justify-self: end; }
 .offer-deadline > p { font-size: 13px; margin-bottom: 12px; }
 .offer-countdown { display: flex; gap: 10px; }

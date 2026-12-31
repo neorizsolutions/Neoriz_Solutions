@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { createContext, useContext, useLayoutEffect, useState, useCallback } from "react";
 
 const ThemeContext = createContext(null);
 const THEME_STORAGE_KEY = "neoriz_theme";
@@ -21,7 +21,7 @@ function getInitialTheme() {
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(getInitialTheme);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-theme", theme);
     root.style.colorScheme = theme;

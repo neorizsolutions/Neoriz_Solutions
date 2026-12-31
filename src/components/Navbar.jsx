@@ -1,133 +1,112 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation, Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import logo from "../assets/brand/neoriz-logo-horizontal.svg";
 import logoDark from "../assets/brand/neoriz-logo-horizontal-dark.svg";
 import useYearEndOffer from "../hooks/useYearEndOffer";
 import { useTheme } from "../context/ThemeContext";
-import { servicesData } from "../data/portfolioData";
+import { navigationGroups } from "../data/navigation";
 import { getActiveJobs } from "../data/careersData";
 import "./OfferBanner.css";
 
-export default function Navbar({ onToggleMenu, isMenuOpen }) {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const dropdownRef = useRef(null);
-  const closeTimerRef = useRef(null);
-  const location = useLocation();
-  const [prevPath, setPrevPath] = useState(location.pathname + location.hash);
-  const navigate = useNavigate();
-  const { active: offerActive } = useYearEndOffer();
-  const { isDark, toggleTheme } = useTheme();
-  const isHome = location.pathname === "/";
-  const hasActiveVacancies = getActiveJobs().length > 0;
+function DesktopMenus() {
+  const [open, setOpen] = useState(null);
+  const menus = useRef(null);
+  const timer = useRef(null);
 
-  const currentPath = location.pathname + location.hash;
-  if (prevPath !== currentPath) {
-    setPrevPath(currentPath);
-    if (servicesOpen) setServicesOpen(false);
+  function select(id) {
+    clearTimeout(timer.current);
+    setOpen(id);
   }
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const closeOutside = (event) => {
+      if (!menus.current.contains(event.target)) select(null);
     };
+    const escape = (event) => {
+      if (event.key !== "Escape") return;
+      const trigger = menus.current.querySelector('[aria-expanded="true"]');
+      if (menus.current.contains(document.activeElement)) trigger?.focus();
+      select(null);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      clearTimeout(timer.current);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
+
+  return (
+    <div className="nav-menus" ref={menus}>
+      {navigationGroups.map(({ id, label, title, description, action, items }) => (
+        <div
+          className="nav-dropdown-wrapper nav-mega-wrapper"
+          key={id}
+          onPointerEnter={(event) => {
+            if (event.pointerType !== "mouse") return;
+            clearTimeout(timer.current);
+            // A quick click should toggle once, even when it also enters the trigger.
+            timer.current = setTimeout(() => select(id), 100);
+          }}
+          onPointerLeave={(event) => {
+            if (event.pointerType !== "mouse") return;
+            clearTimeout(timer.current);
+            if (event.currentTarget.querySelector(":focus-visible")) return;
+            timer.current = setTimeout(() => select(null), 180);
+          }}
+        >
+          <button
+            type="button"
+            className={`nav-link-premium nav-dropdown-trigger ${open === id ? "active" : ""}`}
+            aria-expanded={open === id}
+            aria-controls={`desktop-${id}`}
+            onClick={() => select(open === id ? null : id)}
+            onFocus={() => { if (open && open !== id) select(null); }}
+          >
+            {label}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+              className={`nav-dropdown-chevron ${open === id ? "open" : ""}`} aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          <div className="nav-mega-menu" id={`desktop-${id}`} inert={open !== id}>
+            <div className="nav-mega-summary">
+              <strong className="nav-mega-title">{title}</strong>
+              <p className="nav-mega-desc">{description}</p>
+              <Link to={`/#${id}`} className="nav-mega-primary-link" onClick={() => select(null)}>
+                {action} <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <div className="nav-mega-grid">
+              {items.map(({ to, name, summary }) => (
+                <Link key={to} to={to} className="nav-mega-item" onClick={() => select(null)}>
+                  <span className="nav-mega-item-title">{name}</span>
+                  <span className="nav-mega-item-desc">{summary}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function Navbar({ onToggleMenu, isMenuOpen }) {
+  const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 20);
+  const location = useLocation();
+  const { active: offerActive } = useYearEndOffer();
+  const { isDark, toggleTheme } = useTheme();
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  useEffect(() => {
-    if (!servicesOpen) return;
-    const handleOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setServicesOpen(false);
-      }
-    };
-    const handleEscape = (e) => {
-      if (e.key === "Escape") setServicesOpen(false);
-    };
-    document.addEventListener("mousedown", handleOutside);
-    window.addEventListener("keydown", handleEscape);
-    return () => {
-      document.removeEventListener("mousedown", handleOutside);
-      window.removeEventListener("keydown", handleEscape);
-    };
-  }, [servicesOpen]);
-
-  useEffect(() => {
-    return () => {
-      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    };
-  }, []);
-
-  const openServicesMenu = () => {
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
-    setServicesOpen(true);
-  };
-
-  const scheduleCloseServicesMenu = () => {
-    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    closeTimerRef.current = setTimeout(() => {
-      setServicesOpen(false);
-      closeTimerRef.current = null;
-    }, 180);
-  };
-
-  const handleServiceSelect = (slug) => {
-    setServicesOpen(false);
-    if (isHome) {
-      const el = document.getElementById(`service-${slug}`) || document.getElementById("services");
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-        window.history.pushState(null, "", `#service-${slug}`);
-      }
-    } else {
-      navigate(`/#services`);
-    }
-  };
-
-  const renderLink = (target, label, isAnchor = false, badge = null) => {
-    if (isAnchor && isHome) {
-      return (
-        <a
-          href={`#${target}`}
-          className="nav-link-premium"
-          onClick={(e) => {
-            e.preventDefault();
-            const el = document.getElementById(target);
-            if (el) {
-              el.scrollIntoView({ behavior: "smooth" });
-              window.history.pushState(null, "", `#${target}`);
-            }
-          }}
-        >
-          {label}
-        </a>
-      );
-    }
-
-    if (isAnchor && !isHome) {
-      return (
-        <Link to={`/#${target}`} className="nav-link-premium">
-          {label}
-        </Link>
-      );
-    }
-
-    const isActive =
-      target === "/careers"
-        ? location.pathname.startsWith("/careers")
-        : location.pathname === target;
-    const className = `nav-link-premium ${isActive ? "active" : ""}`;
-    return (
-      <Link to={target} className={className}>
-        <span>{label}</span>
-        {badge}
-      </Link>
-    );
-  };
 
   return (
     <>
@@ -153,98 +132,22 @@ export default function Navbar({ onToggleMenu, isMenuOpen }) {
 
       <nav
         className={`nav-premium ${isScrolled ? "scrolled" : ""}`}
-        style={offerActive ? { top: "44px" } : undefined}
         aria-label="Primary Navigation"
       >
         <div className="container nav-inner-premium">
-          {/* LOGO */}
-          {isHome ? (
-            <a href="#hero" className="nav-logo-premium" aria-label="Neoriz Solutions Home">
-              <img src={isDark ? logoDark : logo} alt="Neoriz Solutions" />
-            </a>
-          ) : (
-            <Link to="/" className="nav-logo-premium" aria-label="Neoriz Solutions Home">
-              <img src={isDark ? logoDark : logo} alt="Neoriz Solutions" />
-            </Link>
-          )}
+          <Link to="/#hero" className="nav-logo-premium" aria-label="Neoriz Solutions Home">
+            <img src={isDark ? logoDark : logo} alt="Neoriz Solutions" />
+          </Link>
 
-          {/* DESKTOP LINKS */}
           <div className="nav-links-premium">
-            {renderLink("/about", "About")}
-
-            {/* Services Dropdown */}
-            <div
-              className="nav-dropdown-wrapper"
-              ref={dropdownRef}
-              onMouseEnter={openServicesMenu}
-              onMouseLeave={scheduleCloseServicesMenu}
-            >
-              <button
-                type="button"
-                className={`nav-link-premium nav-dropdown-trigger ${servicesOpen ? "active" : ""}`}
-                aria-expanded={servicesOpen}
-                aria-haspopup="true"
-                onClick={() => setServicesOpen((prev) => !prev)}
-              >
-                <span>Services</span>
-                <svg
-                  width="13"
-                  height="13"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className={`nav-dropdown-chevron ${servicesOpen ? "open" : ""}`}
-                  aria-hidden="true"
-                >
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </button>
-
-              {servicesOpen && (
-                <div className="nav-services-dropdown" role="menu" aria-label="Services Menu">
-                  <div className="nav-services-dropdown-header">
-                    <span>Core Capabilities</span>
-                    <button
-                      type="button"
-                      className="nav-services-all-link"
-                      onClick={() => handleServiceSelect("")}
-                    >
-                      All Services &rarr;
-                    </button>
-                  </div>
-                  <div className="nav-services-dropdown-grid">
-                    {servicesData.map((srv) => (
-                      <button
-                        key={srv.id}
-                        type="button"
-                        role="menuitem"
-                        className="nav-services-dropdown-item"
-                        onClick={() => handleServiceSelect(srv.slug)}
-                      >
-                        <span className="nav-services-item-title">{srv.name}</span>
-                        <span className="nav-services-item-desc">{srv.benefits}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {renderLink("/work", "Work")}
-            {renderLink(
-              "/careers",
-              "Careers",
-              false,
-              hasActiveVacancies ? (
-                <span className="nav-hiring-badge" aria-label="Actively hiring">
-                  Hiring
-                </span>
-              ) : null
-            )}
-            {renderLink("contact", "Contact", true)}
+            <NavLink to="/about" className="nav-link-premium">About</NavLink>
+            <DesktopMenus key={location.key} />
+            <NavLink to="/work" className="nav-link-premium">Case Studies</NavLink>
+            <NavLink to="/careers" className="nav-link-premium">
+              Careers
+              {getActiveJobs().length > 0 && <span className="nav-hiring-badge">Hiring</span>}
+            </NavLink>
+            <Link to="/#contact" className="nav-link-premium">Contact</Link>
           </div>
 
           {/* RIGHT ACTIONS: THEME TOGGLE + CTA */}
@@ -276,7 +179,7 @@ export default function Navbar({ onToggleMenu, isMenuOpen }) {
             </button>
 
             <Link to="/contact" className="nav-cta-premium">
-              Get in Touch
+              Schedule Consultation
             </Link>
           </div>
 
@@ -312,6 +215,8 @@ export default function Navbar({ onToggleMenu, isMenuOpen }) {
               className={`nav-toggle-premium ${isMenuOpen ? "active" : ""}`}
               onClick={onToggleMenu}
               aria-label="Toggle Navigation"
+              aria-haspopup="dialog"
+              aria-controls={isMenuOpen ? "mobile-navigation" : undefined}
               aria-expanded={isMenuOpen}
             >
               <span></span>

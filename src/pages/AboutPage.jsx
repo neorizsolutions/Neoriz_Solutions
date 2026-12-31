@@ -41,9 +41,6 @@ export default function AboutPage() {
         <section className="about-hero bg-grid-pattern bg-radial-gradient" style={{ padding: "40px 0 60px 0" }}>
           <div className="container">
             <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-              <div className="section-label" style={{ marginBottom: "24px" }}>
-                Who is NEORIZ?
-              </div>
               <h1 className="hero-headline-white" style={{ maxWidth: "900px", marginBottom: "40px" }}>
                 We Build What Businesses Move Toward.
               </h1>
@@ -78,9 +75,6 @@ export default function AboutPage() {
             <div style={{ position: "absolute", top: 0, right: "-10%", width: "40vw", height: "40vw", border: "1px solid rgba(255,255,255,0.05)", borderRadius: "50%", opacity: 0.5 }}></div>
             
             <div style={{ maxWidth: "800px", marginBottom: "48px", position: "relative", zIndex: 2 }}>
-              <div className="section-label" style={{ color: "var(--nr-teal)" }}>
-                Built Around Real Problems
-              </div>
               <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 4vw, 3.5rem)", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
                 From Idea to System.
               </h2>

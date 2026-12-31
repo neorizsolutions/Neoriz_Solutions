@@ -458,6 +458,7 @@ export const servicesData = [
     id: "01",
     name: "Website Development",
     slug: "website-development",
+    summary: "Business sites and online stores",
     description: "Custom business websites, e-commerce platforms, and website revamps engineered for speed, SEO structure, and clear conversion paths.",
     benefits: "Fast page loads, search-friendly architecture, and responsive layouts across all devices.",
     suitableFor: "Growing businesses, hospitality & retail brands, and organizations modernizing their web presence."
@@ -466,6 +467,7 @@ export const servicesData = [
     id: "02",
     name: "Mobile Application Development",
     slug: "mobile-application-development",
+    summary: "iOS, Android and progressive web apps",
     description: "Fast, intuitive mobile applications and progressive web experiences structured for reliable user engagement across iOS and Android.",
     benefits: "Seamless mobile workflows, responsive performance, and direct customer accessibility.",
     suitableFor: "Service businesses, consumer platforms, and teams launching mobile-first products."
@@ -474,6 +476,7 @@ export const servicesData = [
     id: "03",
     name: "Custom Software Development",
     slug: "custom-software-development",
+    summary: "Custom portals, APIs and POS systems",
     description: "Tailored web applications, internal portals, POS/ordering systems, and API integrations built around your exact operational needs.",
     benefits: "Eliminates manual workarounds, connects disparate tools, and scales with your team.",
     suitableFor: "Businesses with specialized workflows, multi-location operations, or proprietary product ideas."
@@ -482,6 +485,7 @@ export const servicesData = [
     id: "04",
     name: "Digital Marketing",
     slug: "digital-marketing",
+    summary: "Search visibility and lead generation",
     description: "Search engine optimization (SEO), performance-focused landing experiences, and digital visibility strategies that attract qualified leads.",
     benefits: "Stronger organic discoverability, clearer customer messaging, and measurable lead generation.",
     suitableFor: "Companies looking to grow inbound enquiries and strengthen their online market reach."
@@ -490,6 +494,7 @@ export const servicesData = [
     id: "05",
     name: "Branding and Graphic Design",
     slug: "branding-and-graphic-design",
+    summary: "Brand identities and visual guidelines",
     description: "Cohesive brand identities, visual guidelines, marketing collateral, and digital assets that communicate credibility at every touchpoint.",
     benefits: "Consistent brand recognition, polished presentation, and stronger customer trust.",
     suitableFor: "New ventures launching a market identity or established businesses refreshing their brand."
@@ -498,6 +503,7 @@ export const servicesData = [
     id: "06",
     name: "UI/UX Design",
     slug: "ui-ux-design",
+    summary: "Wireframes and design systems",
     description: "Human-centered interface design, wireframing, and design systems crafted for clarity, usability, and conversion.",
     benefits: "Reduced user friction, higher task completion, and intuitive product onboarding.",
     suitableFor: "Product teams, SaaS platforms, and businesses redesigning customer-facing applications."
@@ -506,9 +512,19 @@ export const servicesData = [
     id: "07",
     name: "Business Automation",
     slug: "business-automation",
+    summary: "WhatsApp, order and inventory workflows",
     description: "Automated enquiry routing, WhatsApp & notification workflows, inventory/order sync, and operational tooling that save team hours.",
     benefits: "Faster response times, fewer manual errors, and streamlined day-to-day operations.",
     suitableFor: "Teams handling repetitive customer follow-ups, bookings, or multi-step operational tasks."
+  },
+  {
+    id: "08",
+    name: "AI & Cloud Engineering",
+    slug: "ai-cloud-engineering",
+    summary: "AI assistants and cloud deployments",
+    description: "AI-powered assistants, intelligent document & workflow pipelines, and cloud-native deployments engineered for security and reliability.",
+    benefits: "Scalable infrastructure, intelligent decision support, and resilient production deployments.",
+    suitableFor: "Organizations adopting AI workflows, modernizing legacy systems, or scaling cloud platforms."
   }
 ];
 

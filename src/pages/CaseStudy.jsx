@@ -198,116 +198,91 @@ export default function CaseStudy() {
         {/* 4. Deep Storytelling Breakdown */}
         <section style={{ paddingBottom: "120px" }}>
           <div className="container">
-            <div style={{ display: "flex", flexDirection: "column", gap: "96px", maxWidth: "900px", margin: "0 auto" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "96px", maxWidth: "760px", margin: "0 auto" }}>
               
               {/* Context / Overview */}
               {project.overview && (
-                <div style={{ display: "grid", gridTemplateColumns: "180px 1fr", gap: "40px" }} className="editorial-project-info">
-                  <div style={{ fontSize: "0.8125rem", color: "var(--nr-blue)", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", borderTop: "2px solid var(--nr-blue)", paddingTop: "12px" }}>
-                    01 — Context
-                  </div>
-                  <div>
-                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "20px", letterSpacing: "-0.02em" }}>
-                      The Overview
-                    </h2>
-                    <p style={{ fontSize: "1.25rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, margin: 0 }}>
-                      {project.overview}
-                    </p>
-                  </div>
+                <div>
+                  <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "20px", letterSpacing: "-0.02em" }}>
+                    The Overview
+                  </h2>
+                  <p style={{ fontSize: "1.25rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, margin: 0 }}>
+                    {project.overview}
+                  </p>
                 </div>
               )}
 
               {/* Challenge / Business Problem */}
               {project.challenge && (
-                <div style={{ display: "grid", gridTemplateColumns: "180px 1fr", gap: "40px" }} className="editorial-project-info">
-                  <div style={{ fontSize: "0.8125rem", color: "var(--nr-blue)", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", borderTop: "2px solid var(--nr-blue)", paddingTop: "12px" }}>
-                    02 — Challenge
-                  </div>
-                  <div>
-                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "20px", letterSpacing: "-0.02em" }}>
-                      The Requirements
-                    </h2>
-                    <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, marginBottom: "20px" }}>
-                      <strong>Business Requirement:</strong> {project.challenge.requirements}
-                    </p>
-                    <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, margin: 0 }}>
-                      <strong>Core Problem:</strong> {project.challenge.businessProblem}
-                    </p>
-                  </div>
+                <div>
+                  <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "20px", letterSpacing: "-0.02em" }}>
+                    The Requirements
+                  </h2>
+                  <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, marginBottom: "20px" }}>
+                    <strong>Business Requirement:</strong> {project.challenge.requirements}
+                  </p>
+                  <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, margin: 0 }}>
+                    <strong>Core Problem:</strong> {project.challenge.businessProblem}
+                  </p>
                 </div>
               )}
 
               {/* Strategy / Solution */}
               {project.strategy && (
-                <div style={{ display: "grid", gridTemplateColumns: "180px 1fr", gap: "40px" }} className="editorial-project-info">
-                  <div style={{ fontSize: "0.8125rem", color: "var(--nr-blue)", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", borderTop: "2px solid var(--nr-blue)", paddingTop: "12px" }}>
-                    03 — Strategy
-                  </div>
-                  <div>
-                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "20px", letterSpacing: "-0.02em" }}>
-                      The Solution
-                    </h2>
-                    <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, marginBottom: "20px" }}>
-                      {project.strategy.uxPlanning}
-                    </p>
-                    <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, margin: 0 }}>
-                      {project.strategy.designDecisions}
-                    </p>
-                  </div>
+                <div>
+                  <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "20px", letterSpacing: "-0.02em" }}>
+                    The Solution
+                  </h2>
+                  <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, marginBottom: "20px" }}>
+                    {project.strategy.uxPlanning}
+                  </p>
+                  <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.7, margin: 0 }}>
+                    {project.strategy.designDecisions}
+                  </p>
                 </div>
               )}
 
               {/* Main Features */}
               {project.features && project.features.length > 0 && (
-                <div style={{ display: "grid", gridTemplateColumns: "180px 1fr", gap: "40px" }} className="editorial-project-info">
-                  <div style={{ fontSize: "0.8125rem", color: "var(--nr-blue)", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", borderTop: "2px solid var(--nr-blue)", paddingTop: "12px" }}>
-                    04 — Features
-                  </div>
-                  <div>
-                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "28px", letterSpacing: "-0.02em" }}>
-                      Core Capabilities
-                    </h2>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "28px" }}>
-                      {project.features.map((feat, fIdx) => (
-                        <div key={fIdx} style={{ background: "var(--nr-surface-alt, var(--nr-soft-white))", padding: "28px", borderRadius: "16px", border: "1px solid var(--nr-border-color, var(--nr-light-gray))" }}>
-                          <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "12px" }}>
-                            {feat.title}
-                          </h3>
-                          <p style={{ fontSize: "1rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.6, margin: 0 }}>
-                            {feat.desc}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
+                <div>
+                  <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "28px", letterSpacing: "-0.02em" }}>
+                    Core Capabilities
+                  </h2>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "28px" }}>
+                    {project.features.map((feat, fIdx) => (
+                      <div key={fIdx} style={{ background: "var(--nr-surface-alt, var(--nr-soft-white))", padding: "28px", borderRadius: "16px", border: "1px solid var(--nr-border-color, var(--nr-light-gray))" }}>
+                        <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "12px" }}>
+                          {feat.title}
+                        </h3>
+                        <p style={{ fontSize: "1rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.6, margin: 0 }}>
+                          {feat.desc}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
 
               {/* Intended Business Outcomes (Factual, explicit architecture goals) */}
               {project.intendedOutcomes && (
-                <div style={{ display: "grid", gridTemplateColumns: "180px 1fr", gap: "40px" }} className="editorial-project-info">
-                  <div style={{ fontSize: "0.8125rem", color: "var(--nr-blue)", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", borderTop: "2px solid var(--nr-blue)", paddingTop: "12px" }}>
-                    05 — Objectives
-                  </div>
-                  <div>
-                    <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "16px", letterSpacing: "-0.02em" }}>
-                      {project.intendedOutcomes.title}
-                    </h2>
-                    <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.6, marginBottom: "28px" }}>
-                      {project.intendedOutcomes.description}
-                    </p>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "24px" }}>
-                      {project.intendedOutcomes.points.map((pt, pIdx) => (
-                        <div key={pIdx} style={{ background: "var(--nr-dark-section, var(--nr-deep-navy))", color: "var(--nr-white)", padding: "28px", borderRadius: "16px" }}>
-                          <h3 style={{ fontSize: "1.125rem", fontWeight: 700, color: "var(--nr-teal)", marginBottom: "10px" }}>
-                            {pt.title}
-                          </h3>
-                          <p style={{ fontSize: "0.9375rem", color: "rgba(255,255,255,0.8)", lineHeight: 1.6, margin: 0 }}>
-                            {pt.desc}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
+                <div>
+                  <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2rem, 3.5vw, 2.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", marginBottom: "16px", letterSpacing: "-0.02em" }}>
+                    {project.intendedOutcomes.title}
+                  </h2>
+                  <p style={{ fontSize: "1.125rem", color: "var(--nr-text-muted, var(--nr-medium-gray))", lineHeight: 1.6, marginBottom: "28px" }}>
+                    {project.intendedOutcomes.description}
+                  </p>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "24px" }}>
+                    {project.intendedOutcomes.points.map((pt, pIdx) => (
+                      <div key={pIdx} style={{ background: "var(--nr-dark-section, var(--nr-deep-navy))", color: "var(--nr-white)", padding: "28px", borderRadius: "16px" }}>
+                        <h3 style={{ fontSize: "1.125rem", fontWeight: 700, color: "var(--nr-teal)", marginBottom: "10px" }}>
+                          {pt.title}
+                        </h3>
+                        <p style={{ fontSize: "0.9375rem", color: "rgba(255,255,255,0.8)", lineHeight: 1.6, margin: 0 }}>
+                          {pt.desc}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}

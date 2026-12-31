@@ -1,67 +1,53 @@
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-
-const industries = [
-  "Healthcare",
-  "Hospitality",
-  "E-Commerce",
-  "Education",
-  "Creative Arts",
-  "Fashion",
-  "Consumer Electronics",
-  "Travel & Real Estate",
-  "Restaurant Technology"
-];
+import "./Industries.css";
+import { Link } from "react-router-dom";
+import { industriesData } from "../data/industriesData";
 
 export default function Industries() {
-  const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { once: true, amount: 0.1 });
-
   return (
-    <section ref={containerRef} className="industries" style={{ padding: "96px 0", background: "var(--nr-soft-white)" }}>
+    <section id="industries" tabIndex={-1} className="industries-enterprise-section" aria-labelledby="industries-heading">
       <div className="container">
-        
-        <div className="about-grid">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="section-label" style={{ color: "var(--nr-teal)", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "16px", fontSize: "0.875rem" }}>
-              Domain Expertise
-            </div>
-            <h2 className="section-title" style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(2.5rem, 4vw, 3.5rem)", fontWeight: 700, color: "var(--nr-heading-color, var(--nr-deep-navy))", lineHeight: 1.1, letterSpacing: "-0.02em" }}>
-              Cross-industry intelligence.
-            </h2>
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignContent: "flex-start" }}
-          >
-            {industries.map((ind) => (
-              <motion.div 
-                key={ind}
-                whileHover={{ y: -2 }}
-                style={{ 
-                  padding: "16px 32px", 
-                  background: "var(--nr-surface-elevated, var(--nr-white))", 
-                  border: "1px solid var(--nr-border-color, var(--nr-light-gray))", 
-                  borderRadius: "100px", 
-                  fontSize: "1.125rem", 
-                  color: "var(--nr-heading-color, var(--nr-deep-navy))",
-                  fontWeight: 500,
-                  boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
-                }}
-              >
-                {ind}
-              </motion.div>
-            ))}
-          </motion.div>
+        <header className="ind-header">
+          <h2 className="ind-title" id="industries-heading">Software built around your industry.</h2>
+          <p className="ind-subtitle">
+            See where connected platforms and automation can simplify daily work.
+          </p>
+        </header>
+
+        <div className="ind-grid">
+          {industriesData.map((ind) => (
+            <article
+              key={ind.slug}
+              id={`industry-${ind.slug}`}
+              className="ind-card"
+              tabIndex={-1}
+            >
+              <div className="ind-card-media">
+                <img
+                  src={ind.image}
+                  alt={ind.imageAlt}
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                  className="ind-card-img"
+                />
+              </div>
+
+              <div className="ind-card-body">
+                <span className="ind-card-tag">{ind.tag}</span>
+                <h3 className="ind-card-title">{ind.name}</h3>
+                <p className="ind-card-desc">{ind.desc}</p>
+                <Link
+                  to={`/contact?industry=${encodeURIComponent(ind.name)}`}
+                  className="ind-card-link"
+                >
+                  <span>Discuss {ind.name.split(" & ")[0]} Solutions</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
-        
       </div>
     </section>
   );

@@ -258,7 +258,6 @@ export default function JobApplicationForm({ job }) {
 
   return (
     <div className="nr-app-form-card" id="apply">
-      <span className="nr-job-dept">Apply on Website</span>
       <h2 style={{ fontFamily: "var(--nr-font-display)", fontSize: "clamp(1.5rem, 2.6vw, 2rem)", fontWeight: 800, margin: "0 0 12px" }}>
         Submit Your Application
       </h2>

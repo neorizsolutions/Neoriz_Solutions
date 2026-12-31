@@ -122,8 +122,8 @@ export function createSmoothSpotlight(options = {}) {
       el.style.setProperty(`${propertyPrefix}-x`, `${state.currentX.toFixed(2)}px`);
       el.style.setProperty(`${propertyPrefix}-y`, `${state.currentY.toFixed(2)}px`);
 
-      // Continue animating while hovered or until settled within fractional pixel
-      if (state.isHovered || Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
+      // Pointer movement restarts the loop once the glow has settled.
+      if (el.isConnected && (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1)) {
         state.rafId = requestAnimationFrame(tick);
       } else {
         state.rafId = null;
