@@ -127,7 +127,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="footer-bottom-bar">
           <div className="footer-copyright-text">
-            Neoriz Solutions &copy; {currentYear} All rights reserved
+            &copy; {currentYear} Neoriz Solutions. All rights reserved.
           </div>
 
           <div className="footer-legal-group" aria-label="Legal navigation">

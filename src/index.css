@@ -4790,88 +4790,38 @@ h6 {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #FFFFFF;
-  background-image:
-    linear-gradient(to right, rgba(10, 25, 47, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 25, 47, 0.03) 1px, transparent 1px);
-  background-size: 56px 56px;
-  opacity: 1;
-  transition: opacity 0.38s cubic-bezier(0.25, 1, 0.5, 1);
+  display: grid;
+  place-items: center;
+  background: var(--nr-white);
+  animation: nr-preloader-exit 240ms ease-in-out 560ms forwards;
 }
 
 [data-theme="dark"] .nr-preloader {
-  background-color: #0A192F;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-}
-
-.nr-preloader--fading {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.nr-preloader-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  width: 100%;
-  max-width: 340px;
-  padding: 16px;
-  text-align: center;
+  background: var(--nr-deep-navy);
 }
 
 .nr-preloader-logo {
-  height: 64px;
+  height: clamp(64px, 9vmin, 84px);
   width: auto;
-  display: block;
-  transform: translateX(14%);
+  overflow: visible;
 }
 
-.nr-preloader-track {
-  width: 210px;
-  height: 2px;
-  background: #E2E8F0;
-  border-radius: 2px;
-  overflow: hidden;
+.nr-preloader-logo polygon {
+  --entry-offset: 12% -12%;
+  animation: nr-preloader-assemble 420ms cubic-bezier(0.22, 0.8, 0.28, 1) both;
 }
 
-[data-theme="dark"] .nr-preloader-track {
-  background: rgba(255, 255, 255, 0.16);
+.nr-preloader-logo polygon:last-child {
+  --entry-offset: -12% 12%;
 }
 
-.nr-preloader-line {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, #0A192F 0%, #2858F0 65%, #08C8B0 100%);
-  transform-origin: left center;
-  animation: nr-loading 760ms ease-out both;
+@keyframes nr-preloader-assemble {
+  from { translate: var(--entry-offset); opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
 }
 
-[data-theme="dark"] .nr-preloader-line {
-  background: linear-gradient(90deg, #38BDF8 0%, #08C8B0 100%);
-}
-
-@keyframes nr-loading {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-.nr-preloader-caption {
-  font-family: var(--nr-font-primary);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #64748B;
-}
-
-[data-theme="dark"] .nr-preloader-caption {
-  color: #94A3B8;
+@keyframes nr-preloader-exit {
+  to { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

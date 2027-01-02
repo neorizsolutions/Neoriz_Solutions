@@ -1,7 +1,4 @@
 import { useLayoutEffect, useState } from "react";
-import logo from "../assets/brand/neoriz-logo-horizontal.svg";
-import logoDark from "../assets/brand/neoriz-logo-horizontal-dark.svg";
-import { useTheme } from "../context/ThemeContext";
 
 const PRELOADER_STORAGE_KEY = "neoriz_preloader_seen";
 
@@ -21,18 +18,10 @@ function shouldDisplayPreloader() {
 }
 
 export default function Preloader() {
-  const { isDark } = useTheme();
   const [visible, setVisible] = useState(shouldDisplayPreloader);
-  const [fading, setFading] = useState(false);
 
   useLayoutEffect(() => {
     if (!visible) return;
-
-    // Start the exit timer after the fade commits, even on a slow first paint.
-    if (fading) {
-      const timer = window.setTimeout(() => setVisible(false), 400);
-      return () => window.clearTimeout(timer);
-    }
 
     try {
       window.sessionStorage.setItem(PRELOADER_STORAGE_KEY, "1");
@@ -40,34 +29,33 @@ export default function Preloader() {
       // Storage can be disabled in privacy mode.
     }
 
-    const timer = window.setTimeout(() => setFading(true), 760);
-    return () => window.clearTimeout(timer);
-  }, [visible, fading]);
+    // Start the fallback at first paint so a slow mount doesn't cut off the fade.
+    let timer;
+    const frame = window.requestAnimationFrame(() => {
+      timer = window.setTimeout(() => setVisible(false), 1200);
+    });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, [visible]);
 
   if (!visible) return null;
 
   return (
     <div
-      className={`nr-preloader ${fading ? "nr-preloader--fading" : ""}`}
+      className="nr-preloader"
       role="status"
-      aria-live="polite"
       aria-label="Loading Neoriz Solutions"
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget) setVisible(false);
+      }}
     >
-      <div className="nr-preloader-inner">
-        <img
-          src={isDark ? logoDark : logo}
-          alt="Neoriz Solutions"
-          className="nr-preloader-logo"
-          width="196"
-          height="56"
-        />
-
-        <div className="nr-preloader-track" aria-hidden="true">
-          <div className="nr-preloader-line" />
-        </div>
-
-        <span className="nr-preloader-caption">Enterprise Digital Engineering</span>
-      </div>
+      {/* Inline neoriz-logo-symbol.svg so the two halves can move independently. */}
+      <svg className="nr-preloader-logo" viewBox="0 0 100 142" aria-hidden="true">
+        <polygon points="95,98 95,21 71,5 71,69 5,25 5,38" fill="var(--nr-teal)" />
+        <polygon points="5,44 5,121 29,137 29,73 95,117 95,104" fill="var(--nr-blue)" />
+      </svg>
     </div>
   );
 }

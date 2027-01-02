@@ -344,4 +344,4 @@ EMAIL_FROM=NEORIZ Solutions <onboarding@resend.dev>
 
 ---
 
-&copy; 2026 Neoriz Solutions. All rights reserved.
+&copy; 2027 Neoriz Solutions. All rights reserved.
